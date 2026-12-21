@@ -9,37 +9,37 @@
           "cls": "initial",
           "label": "sh",
           "out": "sh",
-          "weight": 3259.0
+          "weight": 3401.0
         },
         {
           "cls": "initial",
           "label": "s",
           "out": "s",
-          "weight": 4086.0
+          "weight": 4181.0
         },
         {
           "cls": "initial",
           "label": "t",
           "out": "t",
-          "weight": 3621.0
+          "weight": 3692.0
         },
         {
           "cls": "initial",
           "label": "l",
           "out": "l",
-          "weight": 4787.0
+          "weight": 4937.0
         },
         {
           "cls": "initial",
           "label": "n",
           "out": "n",
-          "weight": 10945.0
+          "weight": 11222.0
         },
         {
           "cls": "initial",
           "label": "ng",
           "out": "ng",
-          "weight": 11860.0
+          "weight": 12192.0
         }
       ],
       "right": [
@@ -47,19 +47,19 @@
           "cls": "initial",
           "label": "m",
           "out": "m",
-          "weight": 6253.0
+          "weight": 6489.0
         },
         {
           "cls": "initial",
           "label": "f",
           "out": "f",
-          "weight": 1885.0
+          "weight": 1933.0
         },
         {
           "cls": "initial",
           "label": "v",
           "out": "v",
-          "weight": 1439.0
+          "weight": 1493.0
         }
       ]
     },
@@ -69,19 +69,19 @@
           "cls": "initial",
           "label": "zh",
           "out": "zh",
-          "weight": 2203.0
+          "weight": 2258.0
         },
         {
           "cls": "initial",
           "label": "z",
           "out": "z",
-          "weight": 4728.0
+          "weight": 4867.0
         },
         {
           "cls": "initial",
           "label": "k",
           "out": "k",
-          "weight": 2030.0
+          "weight": 2059.0
         }
       ],
       "right": [
@@ -89,31 +89,31 @@
           "cls": "body",
           "label": "o",
           "out": "o",
-          "weight": 12035.0
+          "weight": 12293.0
         },
         {
           "cls": "body",
           "label": "i",
           "out": "i",
-          "weight": 32220.0
+          "weight": 33216.0
         },
         {
           "cls": "body",
           "label": "a",
           "out": "a",
-          "weight": 21522.0
+          "weight": 22167.0
         },
         {
           "cls": "body",
           "label": "u",
           "out": "u",
-          "weight": 17404.0
+          "weight": 18089.0
         },
         {
           "cls": "body",
           "label": "e",
           "out": "e",
-          "weight": 8500.0
+          "weight": 8792.0
         }
       ]
     },
@@ -128,31 +128,31 @@
           "cls": "initial",
           "label": "ch",
           "out": "ch",
-          "weight": 1610.0
+          "weight": 1647.0
         },
         {
           "cls": "initial",
           "label": "c",
           "out": "c",
-          "weight": 2908.0
+          "weight": 2966.0
         },
         {
           "cls": "initial",
           "label": "p",
           "out": "p",
-          "weight": 2016.0
+          "weight": 2088.0
         },
         {
           "cls": "initial",
           "label": "d",
           "out": "d",
-          "weight": 11051.0
+          "weight": 11357.0
         },
         {
           "cls": "initial",
           "label": "g",
           "out": "g",
-          "weight": 11973.0
+          "weight": 12403.0
         }
       ],
       "right": [
@@ -160,13 +160,13 @@
           "cls": "initial",
           "label": "b",
           "out": "b",
-          "weight": 4866.0
+          "weight": 4988.0
         },
         {
           "cls": "initial",
           "label": "h",
           "out": "h",
-          "weight": 3393.0
+          "weight": 3491.0
         },
         {
           "cls": "function",

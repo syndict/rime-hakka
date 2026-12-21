@@ -79,7 +79,8 @@ local function func(input, env)
   local o = state.get()
   local r = o.r == 1
   for cand in input:iter() do
-    local v = env.f and lookup(env, cand.text)
+    -- 已有注音的（普客混打裏客家話翻譯器的候選）不再查
+    local v = cand.comment == "" and env.f and lookup(env, cand.text)
     if v then
       local shown = v:gsub("[a-z]+", function(s) return state.display(state.transform(s, o), r) end)
       yield(ShadowCandidate(cand, cand.type, cand.text, shown))

@@ -1,0 +1,208 @@
+# wenbai.py 按廣韻攝規律判出的白讀（不帶調）。字	其餘讀音	白讀；gen.py 給普通話詞注音時不用白讀
+㱥	lin	len
+㵾	cin	cang
+㸸	eu keu	heu
+䁅	men	mang
+䂎	zon can	con
+䍌	feu	peu
+䍺	fan	fon
+䒀	fu	pu
+䕘	lin	liang
+䩶	chin	chen
+䰂	cai	coi
+䴅	fun	bun
+仃	den	dang
+令	lin	liang
+伍	ngu	ng
+伏	fug	pug
+伶	lin	lang
+侅	koi goi hai	hoi
+侮	vu	mu
+侹	ten	tang
+傾	kin	ken
+僝	can	con
+冥	min	men
+凭	pin	pen
+分	fun	bun
+務	vu	mu
+午	ngu	ng
+口	keu	heu
+叮	din	den
+吳	ngu	ng
+吾	ngu nga	ng
+命	min	miang
+唉	ai e	oi
+唪	fung	pung
+唻	lai	loi
+噎	ied	ed
+噟	in	en
+在	cai	coi
+坻	chi zhi	di
+垤	tied de	ted
+姘	pin	pang
+娗	tin	ten
+婦	fu kiu	bu
+嫇	min	men
+嫈	in	ang
+孚	fu	pu
+孵	fu	pu
+完	van ien	von
+定	tin	tang
+屑	sied sud	sed
+帛	ped	pag
+席	sid	ciag
+平	pin	piang
+彠	vog ved	vag
+彩	cai	coi
+待	tai dai	toi
+徑	gin	gang
+怐	gi keu geu	heu
+怠	tai	toi
+性	sin	siang
+態	tai	toi
+慶	kin	kiang
+憑	pin	pen
+憕	cang chin	chang
+應	in	en
+成	shin	shang chang
+扶	fu ku	pu
+挺	tin	ten
+掊	pau feu boi	peu beu
+揈	fen	fang
+搣	mied	med
+擎	kin	kiang
+擷	hied	hed
+攢	zan	zon
+支	zhi	gi
+放	fong	biong
+整	zhin gen	zhang
+无	vu	mo mu
+明	min	miang
+星	sen siang	sang
+暝	men	mang
+曖	ai	oi
+更	gen	gang
+枋	fong	biong
+枝	zhi	gi
+枳	zhi	gi
+核	hed fud	hag
+格	ged	gag
+梔	zhi	gi
+梡	fan kuan	fon
+梧	ngu	ng
+正	zhin	zhang
+武	vu	mu
+殸	kin	kang
+氓	men	mang
+汀	tin	ten
+浮	feu	peu
+淮	fai	foi
+清	cin	ciang
+溟	min	men
+滅	mied	med
+濎	din	dang
+瀣	hai	hoi
+瀴	min en	ang
+無	vu	mo
+營	in	iang
+爧	lin	lang
+爨	can	con
+爭	zen	zang
+牲	sen	sang
+犴	ngan	ngon
+琬	van	von
+瓠	fu	pu
+生	sen siang	sang
+番	fan pan	fon
+疐	zhi	di
+痡	fu	pu
+痱	fui	bui
+發	fad	bod
+盈	in	iang
+省	sen	sang
+睕	van vad	von
+瞑	min	men
+知	zhi	di
+砉	fed	fag
+祾	lin	len
+程	chin	chang
+穳	can	con
+笙	sen	sang
+符	fu	pu
+笭	lin	lang
+箏	zen	zang
+籊	ted	tag
+精	zin	ziang
+結	gied gad	ged
+綄	fan	fon
+綎	tin	ten
+經	gin gen	gang
+縫	fung	pung
+繃	ben	bang
+翻	fan pan	pon
+聖	shin	shang
+肎	ken	hen
+肯	ken	hen
+肺	fui	pui
+脙	kiu	hiu
+舞	vu	mu
+芃	fung	pung
+荊	gin	giang
+莛	tin	ten
+菁	zin ciang	ziang
+菐	fug	pug
+蓆	sid	ciag
+虰	chin den	chang
+虺	fai fui	foi
+蜅	fu	pu
+蜈	ngu	ng
+行	hong hen	hang
+裁	cai	coi
+複	fug	bug
+褮	in	ang
+覆	fug	pug
+覛	med	mag
+訂	din	dang
+詬	geu keu	heu
+譍	in	en
+豌	van	von
+豧	fu peu	pu
+豻	kan hon ngan	ngon
+貆	hien fan	fon
+賁	fun pun	bun
+跌	died	ded
+踜	lin	len
+蹶	kied	ked
+載	zai	zoi
+轘	fan	fon
+轛	zhui	dui
+迫	bed bid	bag
+追	zhui	dui
+逮	ti tai	toi
+酨	cai	coi
+釘	din	dang
+釜	fu	pu
+鈴	lin	lang
+鉎	sen	sang
+銘	min	men
+鋞	hin	hen
+鎣	in	en
+革	ged	gag
+靪	vi den	dang
+靬	gien kan	kon
+頂	din	dang
+頩	pin	pen
+顋	sai	soi
+飛	fui	bui
+馶	zhi ki shi	gi
+驚	gin	giang
+鮩	pin pid	pang
+黽	min mien	mang
+鼎	din	dang
+𢦩	shin	shang chang
+𢴲	hied	hed
+𣿐	cai ced	coi
+𤷇	fed	fag
+𥋝	men	mang
+𦜵	kiu	hiu
+𩛿	sin	siang

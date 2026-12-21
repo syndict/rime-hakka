@@ -24,7 +24,7 @@ EDGE_WIDTH = 68
 def tool_bar():
     h = BAR_HEIGHT
     return f"""# 候選欄工具條（無編碼時顯示；仿 Gboard）：
-# 由左到右＝設置、emoji、光標左右移動（兩格寬的一組，按住連續移動）、剪貼板、收起鍵盤，均勻鋪滿。
+# 由左到右＝設置、emoji、光標左右移動（兩格寬的一個膠囊，按住連續移動）、剪貼板、收起鍵盤，均勻鋪滿。
 # Trime 3.3.13：primary_button 固定在最左；buttons 第 1 個固定在最右，其餘從右向左排。
 # 原本的簡繁、全半角、編輯鍵盤按鈕都撤掉。⚙ 點開設置頁（腔調、客家話鍵盤、App 設置），長按直接開 App 設置。
 tool_bar:
@@ -67,30 +67,38 @@ tool_bar:
     foreground:
       style: "ic@clipboard_text_outline"
       normal: candidate_text_color
-      padding: 15
+      padding: 13 # 這個圖標字面比 ⚙ ☺ 小，留白少一點才一樣大
     action: liquid_keyboard_clipboard # option 必須用英文值 clipboard
-  # 光標模塊：兩個相鄰的圓角塊，合起來是一個兩格寬的鍵；Left／Right 是 repeatable，按住連續移動
+  # 光標模塊：一整個膠囊（2026-12-20 用戶：不要分成兩塊）。左右仍是兩個鈕（Left／Right 是 repeatable，按住連續移動），
+  # 中間不留縫；corner_radius 負數＝只圓外側半邊（引擎補丁 Kewen.toolCorners：−20 圓左邊、−1020 圓右邊）。
+  # 箭頭用自己畫的細線 PNG（theme/make_chevrons.py；MDI chevron 太粗），引擎補丁讓 PNG 也按 candidate_text_color 着色。
   cursor_left_button: &cursor_left_button
     size: [-1, {h}]
-    background: &cursor_bg
+    background:
       type: rectangle
-      corner_radius: 20
+      corner_radius: -20
       normal: bgn
       highlight: hilited_off_key_back_color
       vertical_inset: 9
-      horizontal_inset: 1
+      horizontal_inset: 0
     foreground:
-      style: "ic@menu_left"
+      style: "chev_left.png"
       normal: candidate_text_color
-      padding: 13
+      padding: 10
     action: Left
   cursor_right_button: &cursor_right_button
     size: [-1, {h}]
-    background: *cursor_bg
+    background:
+      type: rectangle
+      corner_radius: -1020
+      normal: bgn
+      highlight: hilited_off_key_back_color
+      vertical_inset: 9
+      horizontal_inset: 0
     foreground:
-      style: "ic@menu_right"
+      style: "chev_right.png"
       normal: candidate_text_color
-      padding: 13
+      padding: 10
     action: Right
   # 從右向左：收起（最右）、剪貼、→、←、emoji
   buttons: [ *hide_button, *clipboard_button, *cursor_right_button, *cursor_left_button, *emoji_button ]
@@ -99,9 +107,9 @@ tool_bar:
 
 
 # ── emoji 頁 ────────────────────────────────────────────────────────
-# 只要 emoji 和顏文字（不要 GIF、貼圖）。emoji 取 Unicode emoji-test 14.0 全部
-# fully-qualified 項（含 ZWJ 組合、國旗），去掉膚色變體和 Component 組；14.0 是 Android 13 起
-# 系統字體完整支持的版本，再新的在舊手機上會顯示成方框。
+# 只要 emoji 和顏文字（不要 GIF、貼圖）。emoji 取 Unicode emoji-test 18.0（2026-04，當時最新）全部
+# fully-qualified 項（含 ZWJ 組合、國旗），去掉膚色變體和 Component 組（膚色另做隱藏分頁，見 TONE_GROUP）。
+# 系統字體跟不上的手機（14.0 以後的新 emoji，Android 13 前的機子）會顯示成方框，收到的人手機舊也一樣。
 EMOJI_GROUPS = [  # (emoji-test 組名, 頁籤 ID, 頁籤上顯示的字)
     ("Smileys & Emotion", "e_smileys", "😀"),
     ("People & Body", "e_people", "👋"),
@@ -118,9 +126,14 @@ KAOMOJI_TAB = ":-)"
 SKIN_TONES = {0x1F3FB, 0x1F3FC, 0x1F3FD, 0x1F3FE, 0x1F3FF}
 
 
+def _norm(cps):
+    return tuple(c for c in cps if c != 0xFE0F)
+
+
 def load_emoji():
-    groups, cur = {}, None
-    for line in (HERE / "emoji-test-14.0.txt").read_text(encoding="utf-8").splitlines():
+    """各組 emoji（不含膚色變體），另回 {(去掉 FE0F 的碼位, 膚色): 該膚色版}（只收全員同一膚色的）。"""
+    groups, toned, cur = {}, {}, None
+    for line in (HERE / "emoji-test-18.0.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("# group:"):
             cur = line.split(":", 1)[1].strip()
             groups.setdefault(cur, [])
@@ -128,24 +141,49 @@ def load_emoji():
         if not line or line.startswith("#") or "; fully-qualified" not in line:
             continue
         cps = [int(x, 16) for x in line.split(";")[0].split()]
-        if SKIN_TONES & set(cps):
+        tones = SKIN_TONES & set(cps)
+        if tones:
+            if len(tones) == 1:
+                toned[(_norm([c for c in cps if c not in SKIN_TONES]), tones.pop())] = "".join(map(chr, cps))
             continue
         groups[cur].append("".join(map(chr, cps)))
-    return groups
+    return groups, toned
+
+
+# 膚色：People & Body 另有 6 個隱藏分頁（黃色原樣 + 5 種膚色，每個有膚色版的 emoji 都換成該膚色），
+# 頁籤名＝若干個 U+2060（不可見）＋👋，排在最後；引擎補丁 Kewen.java 讓頁籤欄不列它們、
+# 點底欄膚色鍵切過去並記住，之後點 👋 頁籤直接到選過的膚色頁。
+TONE_GROUP = "People & Body"
+TONE_KEYS = ["🟨"] + [chr(t) for t in sorted(SKIN_TONES)]   # 底欄膚色鍵鍵面：黃方塊＝默認黃色
+
+
+def tone_tab_label(k):
+    return "\\u2060" * (k + 1) + dict((g, l) for g, _, l in EMOJI_GROUPS)[TONE_GROUP]   # YAML 雙引號轉義
 
 
 def liquid_keyboard(yanwenzi_keys_line):
-    groups = load_emoji()
+    groups, toned = load_emoji()
     tabs = []
     for group, tab_id, label in EMOJI_GROUPS:
         items = groups[group]
         assert items, group
         keys = ", ".join(json.dumps(e, ensure_ascii=False) for e in items)
         tabs.append(f"  {tab_id}:\n    type: SINGLE\n    name: {json.dumps(label, ensure_ascii=False)}\n    keys: [{keys}]\n")
-    ids = ["history"] + [t for _, t, _ in EMOJI_GROUPS] + ["yanwenzi"]
+    tone_ids = []
+    base = groups[TONE_GROUP]
+    for k, tone in enumerate([None] + sorted(SKIN_TONES)):
+        items = [toned.get((_norm(map(ord, e)), tone), e) if tone else e for e in base]
+        if tone:
+            assert sum(a != b for a, b in zip(items, base)) > 300, "膚色版太少，emoji-test 格式變了？"
+        tab_id = f"e_people_t{k}"
+        tone_ids.append(tab_id)
+        keys = ", ".join(json.dumps(e, ensure_ascii=False) for e in items)
+        tabs.append(f"  {tab_id}:\n    type: SINGLE\n    name: \"{tone_tab_label(k)}\"\n    keys: [{keys}]\n")
+    ids = ["history"] + [t for _, t, _ in EMOJI_GROUPS] + ["yanwenzi"] + tone_ids
+    tone_bar = "".join(f"      - lk_tone{k}\n" for k in range(len(TONE_KEYS)))
     return f"""liquid_keyboard:
   # emoji／顏文字面板（仿 Gboard，只要 emoji 和顏文字）。
-  # 頁籤在候選欄：🕘 最近用過、9 類 emoji、:-) 顏文字；底欄：返回、😊、:-)、⌫。
+  # 頁籤在候選欄：🕘 最近用過、9 類 emoji、:-) 顏文字；底欄：返回、😊、:-)、6 個膚色、⌫。
   author: "薪典"
   single_width: 44    #每個 emoji 格寬（411dp 寬一排 8 個）
   key_height: 44
@@ -157,7 +195,7 @@ def liquid_keyboard(yanwenzi_keys_line):
       - liquid_keyboard_exit
       - lk_emoji
       - lk_kaomoji
-      - BackSpace
+{tone_bar}      - lk_backspace
   keyboards: [{", ".join(ids)}]
   history:
     name: "🕘"
@@ -198,6 +236,15 @@ def yq(s):
     return json.dumps(s, ensure_ascii=False)
 
 
+# ……、—— 兩個字一鍵放不下，縮字號又顯得細：鍵面只畫一個（同其他符號字號、粗細），點了照樣出兩個
+SYM_FACE = {"……": "⋯", "——": "—"}   # ⋯（U+22EF）居中；… 安卓用西文字體畫，又小又貼底
+
+
+def sym_key(c):
+    face = f"label: {yq(SYM_FACE[c])}, " if c in SYM_FACE else ""
+    return f"      - {{{face}click: {yq(c)}}}"
+
+
 def symbol_pages():
     out = []
     n = len(FH_PAGES)
@@ -205,15 +252,15 @@ def symbol_pages():
         r1, r2, r3 = page["rows"]
         assert len(r1) == len(r2) == 10 and len(r3) == 7
         left, right = page["bottom"]
-        keys = [f"      - {{click: {yq(c)}}}" for c in r1 + r2]
-        keys.append(f"      - {{label: {yq(f'{i + 1}/{n}')}, click: Fh_from{i + 1}, width: 15, key_text_size: \"16\", {FN}}}")
-        keys += [f"      - {{click: {yq(c)}}}" for c in r3]
+        keys = [sym_key(c) for c in r1 + r2]
+        keys.append(f"      - {{label: {yq(f'{i + 1}/{n}')}, click: Fh_from{i + 1}, width: 15, key_text_size: \"15\", {FN}}}")
+        keys += [sym_key(c) for c in r3]
         keys.append(f"      - {{click: BackSpace, width: 15, {FN}}}")
         keys += [
-            f"      - {{click: Keyboard_default, width: 15, key_text_size: \"16\", key_back_color: num, key_text_color: ntb, round_corner: 50, hilited_key_back_color: gnb, hilited_key_text_color: tgn}}",
+            f"      - {{click: Keyboard_default, width: 15, key_text_size: \"15\", key_back_color: num, key_text_color: ntb, round_corner: 50, hilited_key_back_color: gnb, hilited_key_text_color: tgn}}",
             f"      - {{click: {yq(left)}, {FN}}}",
-            f"      - {{label: \"123\", click: Keyboard_number, key_text_size: \"16\"}}",
-            "      - {click: space1, width: 40, key_text_size: \"16\"}",   # 底排文字鍵一律 16（不寫會吃長標籤 22）
+            f"      - {{label: \"123\", click: Keyboard_number, key_text_size: \"15\"}}",
+            "      - {click: space1, width: 40, key_text_size: \"15\"}",   # 底排文字鍵一律 15（不寫會吃長標籤 22）
             f"      - {{click: {yq(right)}, {FN}}}",
             "      - {click: Return, width: 15, key_back_color: benter, key_text_color: tenter, round_corner: 50, hilited_key_back_color: benter, hilited_key_text_color: tenter}",
         ]
@@ -229,7 +276,14 @@ def preset_keys():
         "liquid_keyboard_switch": f'{{ label: 更多, send: function, command: liquid_keyboard, option: {yq(FIRST_EMOJI_TAB)} }}',
         "liquid_keyboard_tabs": f'{{ label: 更多, send: function, command: liquid_keyboard, option: {yq(FIRST_EMOJI_TAB)} }}',
         "lk_emoji": f'{{ label: "😊", send: function, command: liquid_keyboard, option: {yq(FIRST_EMOJI_TAB)} }}',
+        # emoji 面板底欄畫不了圖標字（ic@…會直接顯示成字），退格另用一個鍵，鍵面 ⌫
+        "lk_backspace": '{ label: "⌫", send: BackSpace, repeatable: true }',
+        # 退出鍵：底本鍵面“返回”，改成箭頭，和設置頁左上角返回鍵一致（用戶 2026-12-21；圖標字畫不了，用 ‹）
+        "liquid_keyboard_exit": '{ label: "‹", send: function, command: liquid_keyboard, option: "-1" }',
         "lk_kaomoji": f'{{ label: ":-)", send: function, command: liquid_keyboard, option: {yq(KAOMOJI_TAB)} }}',
+        # 膚色鍵：切到隱藏的膚色分頁（命令按頁籤名找）
+        **{f"lk_tone{k}": f'{{ label: "{f}", send: function, command: liquid_keyboard, option: "{tone_tab_label(k)}" }}'
+           for k, f in enumerate(TONE_KEYS)},
         # 翻頁鍵：英文（ascii）狀態下 Trime 不用鍵上的 label，改顯示動作的 label（Key.getLabel），
         # 所以每頁用自己的動作，動作 label＝本頁頁碼。Keyboard_bqfh1 另有 26 鍵等在用，別改它。
         **{f"Fh_from{i + 1}": f'{{label: "{i + 1}/{len(FH_PAGES)}", functional: false, send: Eisu_toggle, '

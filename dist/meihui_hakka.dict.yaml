@@ -2,10 +2,11 @@
 # encoding: utf-8
 ---
 name: meihui_hakka
-version: "2026.12.07"
+version: "2026.12.18"
 sort: by_weight
 use_preset_vocabulary: false
 import_tables:
-  - meihui_hakka_site
+  - meihui_hakka_meizhou
+  - meihui_hakka_huiyang
   - meihui_hakka_auto
 ...

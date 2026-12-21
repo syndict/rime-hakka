@@ -2,7 +2,7 @@
 
 使用通用客拼（不打聲調），附安卓版“客文輸入法”（下載：https://www.syndict.com/shuru/ ）。
 
-- **進度**：已完成7800個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標44萬通語詞，歡迎愛好者加入協作。
+- **進度**：已完成7200個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標45萬通語詞，歡迎愛好者加入協作。
 - **拼音**：可參考本倉庫的《通用客拼》`syndict-hakka-general-pinyin-2021.pdf` 及 https://syndict.com/bpmf 。
 - **方言詞**：來自梅惠客家話詞表（Meizhou–Huizhou Hakka Wordlist），網站實時更新，歷史見 https://zenodo.org/records/24754884 。
 - **方言**：詞表默認使用梅惠參考音，音系來自梅州市豐順縣北部、梅縣區南部，廣收梅州、河源、珠三角一帶詞彙（音系：https://syndict.com/bpmf?s=kejia ）。
@@ -10,7 +10,7 @@
 
 ## 安裝
 
-把 `dist/` 裏的 `meihui_hakka.schema.yaml`、三個 `meihui_hakka*.dict.yaml` 和 `lua/` 文件夾複製到 Rime 用戶目錄，重新部署，再選“梅惠客家話”。
+把 `dist/` 裏的 `meihui_hakka.schema.yaml`、四個 `meihui_hakka*.dict.yaml` 和 `lua/` 文件夾複製到 Rime 用戶目錄，重新部署，再選“梅惠客家話”。
 
 - macOS：`~/Library/Rime/`
 - Windows：`%APPDATA%\Rime\`
@@ -19,12 +19,20 @@
 ## 打法
 
 - 通用客拼，不打聲調：“我”打 `ngai`，“水”打 `shui`。
-- 腔調可按口音設定（詩西師、老豪寶、三生、肩年現、冤圓緣、子詞思、飛杯配、頭狗猴、朝超燒、街界皆、一姨影），候選和注音跟着變；全部口音共用一份詞庫。安卓版在頂欄 ⚙ → 腔調設置。
-- 安卓版底排語言鍵：點一下 客 → 普 → 英，長按選輸入法。普通話用明月拼音詞庫，候選旁注客拼。
+- `r` `j` `q` `x` 也可以分別當 `ng` `zh` `ch` `sh` 打：“我”打 `rai`，“水”打 `xui`。按回車上屏的是打的字母本身，句中夾英文（如 right）直接打完按回車。
+- 韻尾 `ng` 也可以打 `r`：“上”打 `xor`，“用”打 `iur`。
+- 簡拼：每個音節只打頭一個字母（`zh` `ch` `sh` 也可打兩個）也出候選，如 `k` 出“看”；單打 `z` `c` `s` 仍先出 `zii` `cii` `sii` 的字。
+- 腔調可按口音設定（泥來、年娘牛、字牆集、一姨影、詩四、香寫、老豪寶、煙冤圓、天見間、天鳥點、心金音、豬書鼠、戰善舌、子詞思、飛杯配、鬼雷水、頭狗猴、燒叫腰、瓜光官、冷釘聽、深身直、三生心，共 22 題），候選和注音跟着變；全部口音共用一份詞庫。安卓版在頂欄 ⚙ → 腔調設置。
+- 普客混打（安卓版設置 → 客家話鍵盤）：普通話拼音、客拼都能打，兩個詞庫的候選排在一起。
+- 詞表更新：網站定期發佈新詞表，安卓版在設置 → 詞表更新 直接下載（只換詞庫，不用重裝 App；沒有新的顯示“暫無更新”）。
+- 軟件更新：安卓版在設置 → 軟件更新 直接下載最新版 App 覆蓋安裝（詞庫、腔調、設置都保留；第一次要在系統裏允許“安裝未知應用”）。
+- 有新詞表或新 App 時，頂欄 ⚙ 和設置頁對應按鈕上有紅點：輸入法最多每 6 小時到薪典網站看一次版本清單（只下載清單，不傳任何資料）。
+- 詞頻採集（安卓版設置 → 詞頻採集，默認關閉）：勾選後，從候選選出的漢字詞每滿 100 個打亂順序傳到薪典網站，協助詞頻建設；只傳詞本身，密碼框、英文、數字、標點、剪貼板不收。
+- 安卓版底排語言鍵：點一下 客 → 普 → 英，長按選輸入法。普通話用明月拼音詞庫，候選旁注客拼。普客混打本身能打普通話，語言鍵寫“混”，只在 混 → 英 之間切。
 
-## 自定義鍵盤
+## 薪典極速客鍵
 
-安卓版默認 26 鍵（r 打 ng，j q x 打 zh ch sh），設置裏可換自定義鍵盤：
+安卓版默認“普客分離”：26 鍵，客家話和普通話按語言鍵切換；q r j x 鍵面仍是原字母，上方淡紅小字 ch ng zh sh（見上“打法”；腔調裏沒有翹舌音、寫香不分、一姨影讀 r 時，對應的小字不標，照樣能打）。設置裏可換成“普客混打”（同一塊 26 鍵，不用切換）或薪典極速客鍵：
 
 - sh s t l n ng m f v
 - zh z k o i a u e
@@ -32,12 +40,14 @@
 - ?123 ， 客 梅惠客家話 。 換行
 
 - 重點九鍵 `n ng m`、`i a u`、`d g b` 加寬到 1.25 格；韻尾 -m -n -ng -b -d -g 用同名聲母鍵。
-- 每音節平均約 2.906 下。`keyboard.html` 可在瀏覽器試打。
+- 每個音節滑 1 下（逐鍵點按平均約 2.906 下）。網頁試打：https://www.syndict.com/shuru/shida.html 。
+- 滑行一次打一個音節，首尾鍵固定，中途路過的聲母刪掉；元音排裏，從上下排進來的第一個元音、左右折返處、停留處算數，順路經過的元音能拼就算上（fmngin＝fin、euai＝ei、ngiaueuai＝ngiei、guain＝guan、kia、koi；fuan 拼不成，fuain＝fun）。要跳過某個元音就從上排或下排繞開它（diu、gun：繞過 a；ki：跳過 o）。只滑兩個鍵也算音節（如 i 上滑到 n 出 in），鍵上小字的符號要長按。
 
 ## 詞庫
 
-- 網站詞表 7,848 條，排在自動注音詞前。
-- 其餘詞形來自明月拼音（含八股文 essay.txt），按綜合詞表和梅惠字表自動注音，共 445,483 條，維持繁體。
+- 梅州詞 9,158 個（`meihui_hakka_meizhou.dict.yaml`）：薪典梅州詞表（`data/meihui_forms.tsv`、`data/meizhou_forms.tsv`），讀音用梅惠拼寫。常用度按釋義判斷（`data/site_word_level.tsv`、`data/meizhou_word_level.tsv`），和八股文次數取大，與自動注音詞同一尺度排先後。
+- 惠陽詞 20,679 個（薪典惠陽詞表，讀音摺合成梅惠聲，如 手 siu→shiu、過 go→guo；無 mau 等沒有對應的保留惠陽讀法），另成 `meihui_hakka_huiyang.dict.yaml`，默認啓用；常用度見 `data/huiyang_word_level.tsv`，和網站詞同一尺度（4、5 級人工看過，其餘按釋義詞頻自動估）。
+- 其餘詞形來自明月拼音（含八股文 essay.txt），按梅州詞表和梅惠字表自動注音，共 453,199 個詞，維持繁體。
 - 多音字暫按詞表加權和釋義自動取音，**尚未完成人工審音**。
 
 ## 授權
@@ -47,10 +57,11 @@
 | 內容 | 授權 |
 |---|---|
 | 代碼：`*.py`、`*.sh`、`*.html`、`rime-android/` 的腳本、`dist/` 的方案配置（`*.schema.yaml`、`*.custom.yaml`、`lua/`） | MIT（`LICENSE`） |
-| 詞表數據：`data/meihui_forms.tsv`、`data/meihui_char_table.tsv`、`data/hao_chars.txt`、`data/qi_chars.txt`，以及 `dist/*.dict.yaml` 裏由它們產生的讀音；《通用客拼》PDF | CC BY-SA 4.0（`LICENSE-DATA`）。轉用請署名“薪典（syndict.com）及貢獻者”，改編須以相同授權發布 |
+| 詞表數據：`data/meihui_forms.tsv`、`data/site_word_level.tsv`、`data/huiyang_forms.tsv`、`data/huiyang_word_level.tsv`、`data/meizhou_forms.tsv`、`data/meizhou_word_level.tsv`、`data/meihui_char_table.tsv`、`data/hao_chars.txt`、`data/yindian_alt.tsv`，以及 `dist/*.dict.yaml` 裏由它們產生的讀音；《通用客拼》PDF | CC BY-SA 4.0（`LICENSE-DATA`）。轉用請署名“薪典（syndict.com）及貢獻者”，改編須以相同授權發布 |
 | 明月拼音詞形：`data/luna_pinyin*.dict.yaml`、`data/essay.txt`，以及 `dist/*.dict.yaml` 的詞形 | LGPL-3.0（`data/LICENSE-luna-pinyin.txt`），來源 rime/rime-luna-pinyin 2024.02.10 |
 | 安卓鍵盤主題底本 `rime-android/theme/*.trime.yaml` | MIT（`rime-android/theme/LICENSE-gboard-theme.txt`） |
-| `rime-android/theme/emoji-test-14.0.txt` | Unicode License v3 |
-| 安卓 APK（Trime 3.3.13 改版，不在本倉庫） | GPL-3.0；對引擎的改動全在 `rime-android/patch_engine.sh`，Trime 源碼見 https://github.com/osfans/trime/tree/v3.3.13 |
+| `rime-android/theme/emoji-test-18.0.txt` | Unicode License v3 |
+| `data/cedict/cedict.txt`（CC-CEDICT，MDBG 發布，只在生成詞庫時用來判斷普通話讀音） | CC BY-SA 4.0 |
+| 安卓 APK（Trime 3.3.13 改版，不在本倉庫）和 `rime-android/engine/*.java` | GPL-3.0；對引擎的改動全在 `rime-android/patch_engine.sh` 和 `rime-android/engine/`，Trime 源碼見 https://github.com/osfans/trime/tree/v3.3.13 |
 
 `dist/*.dict.yaml` 同時含明月詞形（LGPL-3.0）與本站讀音（CC BY-SA 4.0），轉用時兩者都要遵守。

@@ -2,28 +2,36 @@
 local state = require("meihui_accent_state")
 local transform, display = state.transform, state.display
 
--- 本腔讀音可以怎麼打
-local function spellings(x, o, r)
-  local list = {x}
-  if r and x:sub(1, 1) == "i" then
-    if x:match("^i[aeo]") then list[#list + 1] = "r" .. x:sub(2) end
-    list[#list + 1] = "r" .. x
-  end
-  local n = #list
-  for k = 1, n do
-    local y = list[k]
-    if y == "ng" then list[#list + 1] = "n" end
-    if y:match("^[zcs]ii$") then list[#list + 1] = y:sub(1, 1) end
-    if o.e == 0 and y:sub(-2) == "eu" and y:sub(-3, -3) ~= "i" then list[#list + 1] = y:sub(1, -3) .. "ieu" end
-  end
-  return list
-end
+local spellings = require("meihui_accent_spell")
 
-local function match(s, pos, alts, idx)
+-- 輸入能否切成各音節的某種打法；能的話 pick 記下各音節用的那種打法的注音。
+-- 簡拼：一個音節可以只打頭一個字母（zh ch sh 可打兩個），同方案的 abbrev 規則；注音照出全音。
+-- bad 記已知切不通的 (位置, 音節序)，免得長詞反覆回溯。
+local function match(s, pos, alts, idx, pick, bad, abbr)
   if idx > #alts then return pos > #s end
-  for _, v in ipairs(alts[idx]) do
-    if s:sub(pos, pos + #v - 1) == v and match(s, pos + #v, alts, idx + 1) then return true end
+  local key = pos * 64 + idx
+  if bad[key] then return false end
+  local list = alts[idx].list
+  for k, v in ipairs(list) do
+    if s:sub(pos, pos + #v - 1) == v and match(s, pos + #v, alts, idx + 1, pick, bad, abbr) then
+      pick[idx] = alts[idx].shows[k]
+      return true
+    end
   end
+  if not abbr then
+    bad[key] = true
+    return false
+  end
+  for k, v in ipairs(list) do
+    local n = v:match("^[zcs]h.") and 2 or 1
+    for m = n, 1, -1 do
+      if #v > m and s:sub(pos, pos + m - 1) == v:sub(1, m) and match(s, pos + m, alts, idx + 1, pick, bad, abbr) then
+        pick[idx] = alts[idx].shows[k]
+        return true
+      end
+    end
+  end
+  bad[key] = true
   return false
 end
 
@@ -35,23 +43,33 @@ local function func(input, env)
   local o = state.get()
   local r = o.r == 1
   local text = env.engine.context.input
+  -- 靠簡拼才對得上的候選壓在同長度的全拼候選後面（只打 s 先出 sii 的字、mhe 先出 m he），最多壓 100 個
+  local held = {}
+  local function flush()
+    for _, c in ipairs(held) do yield(c) end
+    held = {}
+  end
   for cand in input:iter() do
     local code = cand.comment
+    if #held > 0 and cand._end < held[1]._end then flush() end
     if code == nil or not code:match("^[a-z]+[a-z ]*$") then
       yield(cand)
     else
       local seg = text:sub(cand.start + 1, cand._end):gsub("[' ]", "")
       local alts, shown = {}, {}
       for syl in code:gmatch("%S+") do
-        local x = transform(syl, o)
-        alts[#alts + 1] = spellings(x, o, r)
-        shown[#shown + 1] = display(x, r)
+        local x, xau = transform(syl, o)
+        alts[#alts + 1] = spellings(x, o, r, xau)
       end
-      if match(seg, 1, alts, 1) then
+      if match(seg, 1, alts, 1, shown, {}, false) then
         yield(ShadowCandidate(cand, cand.type, cand.text, table.concat(shown, " ")))
+      elseif match(seg, 1, alts, 1, shown, {}, true) then
+        held[#held + 1] = ShadowCandidate(cand, cand.type, cand.text, table.concat(shown, " "))
+        if #held >= 100 then flush() end
       end
     end
   end
+  flush()
 end
 
 return {init = init, func = func}

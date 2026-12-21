@@ -24,14 +24,14 @@ for f in "$BT/zipalign" "$BT/apksigner" "$KS" "$APK"; do
   [ -e "$f" ] || { echo "缺少 $f"; exit 1; }
 done
 
-# 方案（客家話 26 鍵／自定義鍵盤、普通話）、詞庫、普通話旁注表、Lua、授權；gen.py 產生多少個方案就帶多少個
-FILES=($(cd "$DIST" && ls meihui_*.schema.yaml) meihui_hakka.dict.yaml meihui_hakka_site.dict.yaml meihui_hakka_auto.dict.yaml meihui_putong_note.txt $(cd "$DIST" && ls lua/meihui_*.lua) LICENSE-luna-pinyin.txt)
+# 方案（客家話 26 鍵／自定義鍵盤、普通話）、詞庫、普通話旁注表、滑行音節表、詞表版本號（App 內“更新詞表”比新舊用）、Lua、授權；gen.py 產生多少個方案就帶多少個
+FILES=($(cd "$DIST" && ls meihui_*.schema.yaml) meihui_hakka.dict.yaml $(cd "$DIST" && ls meihui_hakka_*.dict.yaml) meihui_putong_note.txt meihui_glide.txt meihui_dict_version.txt $(cd "$DIST" && ls lua/meihui_*.lua) LICENSE-luna-pinyin.txt)
 
 echo "[1/5] 生成主題、同步 dist → user/、apk-assets/"
 python3 "$HERE/theme/build_theme.py"
 # dist 已沒有的腔調方案（組合改過）從 user/、apk-assets/ 和 checksums 清掉
 for d in "$HERE/user" "$ASSETS/shared"; do
-  for f in "$d"/meihui_*.schema.yaml "$d"/meihui_accent.yaml; do   # meihui_accent.yaml 已撤（i／r 改存設置）
+  for f in "$d"/meihui_*.schema.yaml "$d"/meihui_*.dict.yaml "$d"/meihui_accent.yaml; do   # meihui_accent.yaml 已撤（i／r 改存設置）；dict：清掉舊檔名
     [ -e "$f" ] && [ ! -e "$DIST/$(basename "$f")" ] && rm -f -- "$f"
   done
 done
@@ -41,7 +41,8 @@ from pathlib import Path
 root = Path(sys.argv[1]); path = root / "checksums.json"
 data = json.loads(path.read_text(encoding="utf-8"))
 data["files"] = {k: v for k, v in data["files"].items()
-                 if not (k.startswith("shared/meihui_") and k.endswith(".yaml") and not (root / k).is_file())}
+                 if not ((k.startswith("shared/meihui_") and k.endswith(".yaml") or k.startswith("shared/lua/meihui_")) and not (root / k).is_file())}
+data["files"].pop("shared/tongwenfeng.trime.yaml", None)
 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 EOF
 for f in "${FILES[@]}"; do
@@ -64,7 +65,7 @@ data = json.loads(path.read_text(encoding="utf-8"))
 files = data["files"]
 # 新加的檔（各腔調方案等）也要登記，Trime 只複製清單裏有的
 for p in sorted(root.rglob("*")):
-    if p.is_file() and p.name != "checksums.json":
+    if p.is_file() and p.name not in ("checksums.json", "meihui_app_version.txt"):
         files.setdefault(str(p.relative_to(root)), "")
 for key in list(files):
     p = root / key
@@ -82,9 +83,18 @@ rm -f "$HERE/meihui_hakka_trime_config.zip"
 
 echo "[4/5] 換入 APK 資產、對齊"
 cp "$APK" "$WORK/unsigned.apk"
-zip -q -d "$WORK/unsigned.apk" 'META-INF/MEIHUI.SF' 'META-INF/MEIHUI.RSA' 'META-INF/MANIFEST.MF' || true   # apktool 剛重打的包沒有舊簽名，刪不到不算錯
-zip -q -d "$WORK/unsigned.apk" 'assets/shared/meihui_*.schema.yaml' 'assets/shared/meihui_accent.yaml' || true   # 舊方案先刪，下面再放進當前這批
-(cd "$HERE/apk-assets" && zip -q -X "$WORK/unsigned.apk" assets/checksums.json assets/rime/trime.custom.yaml assets/rime/default.custom.yaml assets/shared/trime.yaml \
+zip -q -d "$WORK/unsigned.apk" 'META-INF/MEIHUI.SF' 'META-INF/MEIHUI.RSA' 'META-INF/MANIFEST.MF' 2>/dev/null || true   # apktool 剛重打的包沒有舊簽名，刪不到不算錯
+zip -q -d "$WORK/unsigned.apk" 'assets/shared/meihui_*.schema.yaml' 'assets/shared/meihui_*.dict.yaml' 'assets/shared/meihui_accent.yaml' 'assets/shared/lua/meihui_*.lua' >/dev/null 2>&1 || true
+zip -q -d "$WORK/unsigned.apk" 'assets/shared/backgrounds/*' >/dev/null 2>&1 || true
+# 只留本站主題：Trime 自帶的“标准”（tongwenfeng）不要（2026-12-20 用戶），checksums 裏也刪掉
+zip -q -d "$WORK/unsigned.apk" 'assets/shared/tongwenfeng.trime.yaml' >/dev/null 2>&1 || true   # 背景圖曾錯放 shared（Trime 不在那找）   # 舊方案先刪，下面再放進當前這批
+# App 版本號（設置頁“軟件更新”比網站 /shuru/app.json 用）：“版本名 打包時間”，如 0.5 20261220-1530；
+# 版本名＝VERSION（給人看），比新舊只看打包時間。放 assets/ 根，不進 checksums（Trime 不複製它）
+VER_NAME="$(tr -d '[:space:]' < "$HERE/VERSION")"
+APK_VER_NAME="$("$BT/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+[ "$VER_NAME" = "$APK_VER_NAME" ] || { echo "APK 的 versionName 是 $APK_VER_NAME，VERSION 是 $VER_NAME：先跑 ./patch_engine.sh"; exit 1; }
+echo "$VER_NAME ${BUILD_ID:-$(date +%Y%m%d-%H%M)}" > "$HERE/apk-assets/assets/meihui_app_version.txt"
+(cd "$HERE/apk-assets" && zip -q -X "$WORK/unsigned.apk" assets/meihui_app_version.txt assets/checksums.json assets/rime/trime.custom.yaml assets/rime/default.custom.yaml assets/shared/trime.yaml $(ls assets/rime/backgrounds/*.png) \
   $(for f in "${FILES[@]}"; do echo "assets/shared/$f"; done))
 "$BT/zipalign" -f -p 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 

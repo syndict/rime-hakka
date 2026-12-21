@@ -4,3 +4,4 @@ patch:
     - schema: meihui_hakka
     - schema: meihui_hakka_k
     - schema: meihui_putong
+    - schema: meihui_mix

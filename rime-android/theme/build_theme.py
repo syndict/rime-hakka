@@ -25,20 +25,24 @@ qwerty = [l.replace("key_text_color: tb3", "key_text_color: tbs") for l in up[ui
 assert any("click: q," in l for l in qwerty) and any("click: p," in l for l in qwerty)
 out = fork[:fi] + qwerty + ["\n"] + fork[fj:]
 text = "".join(out)
-text = text.replace('name: "Gboard Like (Colemak)"', 'name: "客文輸入法·仿 Gboard"', 1)
+# 主題名只寫“客文輸入法”（2026-12-20 用戶：不寫仿 Gboard）
+text = text.replace('name: "Gboard Like (Colemak)"', 'name: "客文輸入法"', 1)
 
-# 默認配色換成淡化版薪典配色：黑白灰、無藍色，取 docs/ui-design-system.md 的色票再調淡。
+# 默認配色＝薪典配色（淡雅版，同設計稿 2026-12-18）：白鍵、淺灰功能鍵、近黑字；紅只作點綴——
+# 主按鈕（回車、設置頁“完成”等）淡紅底深紅字、不填實紅、不描邊；q r j x 鍵上的聲母小字、進度條用淺紅。
 # 只換調色板錨點的值，保留 0xffRRGGBB 寫法（顏色變十進制會閃退，見 repack.sh）。
 # 淺色用 12–21 號錨點，深色用 1–11 號；17 號回車兩套共用。
 SYNDICT = {
     # 淺色
-    12: "F3F3F3",  # 鍵盤底（--gpt-bg-muted）
-    13: "2A2A2A",  # 鍵字、候選字（#0d0d0d 調淡）
-    14: "FFFFFF",  # 字母鍵（--gpt-bg-surface）
-    16: "5D5D5D",  # 按下時鍵字（--gpt-text-secondary）
+    # 全用網站 base.css 色票（2026-12-19 用戶）。網站白卡片靠 --glow 陰影才看得出，Trime 鍵畫不了陰影，
+    # 白鍵放在 --page 底上看不見 → 字母鍵、設置卡片改 --track，功能鍵 --line，按下 --line-hover
+    12: "FCFCFC",  # 鍵盤底、候選欄（--page）
+    13: "0D0D0D",  # 鍵字、候選字（--ink）
+    14: "F4F4F4",  # 字母鍵、設置卡片、空格（--track）
+    16: "5D5D5D",  # 按下時鍵字（--sub）
     17: "4A4A4A",  # 回車鍵、編碼字（站上導出鍵深灰，主按鈕 #0d0d0d 的淡化）
-    20: "E4E4E4",  # 功能鍵、候選高亮
-    21: "D1D1D1",  # 功能鍵按下（站上禁用底色）
+    20: "ECECEC",  # 功能鍵、候選高亮（--line）
+    21: "D6D6D6",  # 按鍵按下（--line-hover）
     # 深色
     1: "E6E6E6",   # 鍵字
     2: "2E2E2E",   # 字母鍵、按鍵提示氣泡
@@ -86,22 +90,61 @@ for k, v in gp.preset_keys().items():
     text, hit = re.subn(rf"\n  {re.escape(k)}: [^\n]*", lambda m: f"\n  {k}: {v}", text, count=1)
     if not hit:
         text = text.replace("\npreset_keys:\n", f"\npreset_keys:\n  {k}: {v}\n", 1)
-# 數字九宮格底排“返回”“符”：底排文字鍵一律 16（不寫字號，返回吃長標籤 22、符吃鍵字 24）
+# 數字九宮格底排“返回”“符”：底排文字鍵一律 15（不寫字號，返回吃長標籤 22、符吃鍵字 24）
 NUM_BACK = "      - {click: Keyboard_default, key_back_color: num, key_text_color: ntb, round_corner: *round3, hilited_key_back_color: gnb"
 i = text.index("\n  number:\n")
 j = text.index(NUM_BACK, i)
 assert j < text.index("\n  numberb:\n")
-text = text[:j] + NUM_BACK.replace("{click: Keyboard_default,", '{click: Keyboard_default, key_text_size: "16",') + text[j + len(NUM_BACK):]
+text = text[:j] + NUM_BACK.replace("{click: Keyboard_default,", '{click: Keyboard_default, key_text_size: "15",') + text[j + len(NUM_BACK):]
 NUM_SYM = "      - {click: Keyboard_bqrw, width: 12,"
 j = text.index(NUM_SYM, i)
 assert j < text.index("\n  numberb:\n")
-text = text[:j] + NUM_SYM.replace("width: 12,", 'width: 12, key_text_size: "16",') + text[j + len(NUM_SYM):]
+text = text[:j] + NUM_SYM.replace("width: 12,", 'width: 12, key_text_size: "15",') + text[j + len(NUM_SYM):]
 for n, rgb in SYNDICT.items():
     text, hit = re.subn(rf"(&color{n} )0x[0-9A-Fa-f]{{8}}", rf"\g<1>0xff{rgb}", text, count=1)
     assert hit == 1, f"找不到調色板 color{n}"
-head = ("# 客文輸入法默認主題：仿 Gboard。由 rime-android/theme/build_theme.py 生成，別手改。\n"
+# 底本沒有的錨點（22 起）：淺色方案的主按鈕、編碼字、小字、點綴紅
+NEW_COLORS = {
+    22: ("FAE6E1", "主按鈕底（淡紅）"),
+    23: ("B23A2C", "主按鈕字（深紅）"),
+    24: ("C44536", "編碼字（紅）"),
+    25: ("6B6B6B", "鍵上小字（長按字、說明）"),
+    26: ("E0907F", "點綴淺紅：q r j x 的聲母小字、進度條"),
+}
+anchor = re.search(r"\n  21: &color21 [^\n]*", text)
+text = text[:anchor.end()] + "".join(f"\n  {n}: &color{n} 0xff{rgb} #{why}" for n, (rgb, why) in NEW_COLORS.items()) + text[anchor.end():]
+# 鍵盤彈窗卡片的縮略圖（backgrounds/ 下的圖，repack.sh 放進 APK）
+KB_THUMBS = ["kb_sep", "kb_mix", "kb_kj"]
+
+
+def scheme(text, name, changes, add):
+    """改配色方案 name 裏的鍵（整行換值），再在方案末尾補新鍵。"""
+    i = text.index(f"\n  {name}:\n")
+    j = text.index("\n\n", i + 1)
+    block = text[i:j]
+    for k, v in changes.items():
+        block, hit = re.subn(rf"(\n    {k}: )\S+", rf"\g<1>{v}", block, count=1)
+        assert hit == 1, f"{name} 方案找不到 {k}"
+    block += "".join(f"\n    {k}: {v}" for k, v in add.items())
+    return text[:i] + block + text[j:]
+
+
+# label_symbol 用 hilited_key_symbol_color、hint 用 key_symbol_color（patch_engine.sh [2c]），兩個默認都是灰
+thumbs = {k: f"{k}.png" for k in KB_THUMBS}
+text = scheme(text, "default", {"benter": "*color22", "tenter": "*color23", "text_color": "*color24",
+                                "key_symbol_color": "*color25", "hilited_key_symbol_color": "*color25", "tkg": "*color16",
+                                "hilited_text_color": "*color24",
+                                "hilited_key_back_color": "*color21"},   # 字母鍵按下：--line-hover（底已是最淺的 --page）
+              {"hkhint": "*color26 #q r j x 鍵上的客家話聲母小字", **thumbs})
+text = scheme(text, "dark", {"hilited_key_symbol_color": "*color1"}, {"hkhint": "*color26", **thumbs})
+head = ("# 客文輸入法默認主題。由 rime-android/theme/build_theme.py 生成，別手改。\n"
         "# 底本 SoknyArtemis/Trime_Theme_like_Gboard_Colemak 與 RzdPai/Trime_Theme（MIT，見 LICENSE-gboard-theme.txt）。\n")
 dest = HERE.parent / "apk-assets" / "assets" / "shared" / "trime.yaml"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(head + text, encoding="utf-8")
+# 背景圖 Trime 只在用戶目錄（files/rime）的 backgrounds/ 找，不看 shared，所以放 assets/rime/
+bg = dest.parent.parent / "rime" / "backgrounds"
+bg.mkdir(exist_ok=True)
+for k in KB_THUMBS + ["chev_left", "chev_right"]:   # 後兩個：頂欄光標鍵的箭頭（make_chevrons.py）
+    (bg / f"{k}.png").write_bytes((HERE / "backgrounds" / f"{k}.png").read_bytes())
 print("寫出", dest, len(text.splitlines()), "行")

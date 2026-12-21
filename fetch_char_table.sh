@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 從生產庫導出梅惠字表正本（字表重判表 mh_char_rejudge）到 data/meihui_char_table.tsv。
+# 從生產庫導出梅惠字表正本（字表重判表 mh_char_rejudge）到 data/meihui_char_table.tsv，網站詞表到 data/meihui_forms.tsv。
 # 全站梅惠只有這一張字表；按取音優先序（sort_no）排，一行＝字頭＋異體欄的字共用一個音。
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -30,3 +30,6 @@ for line in sys.stdin:
         print(f"{sn}\t{head}\t{p}\t{gloss}\t{note}")
 ' > data/meihui_char_gloss.tsv
 wc -l data/meihui_char_gloss.tsv
+# 網站詞表（梅惠客家話詞表的參考音說法，一行一個說法）：gen.py 的詞庫主體
+ssh "$TARGET" "mysql dictionary -B -e \"SELECT id, entry_lemma_key, hanzi, pinyin, COALESCE(freq_grade,'') FROM md_region_reading WHERE dialect_classification=1 AND source_type='REFERENCE' ORDER BY id\"" > data/meihui_forms.tsv
+wc -l data/meihui_forms.tsv
