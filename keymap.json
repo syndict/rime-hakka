@@ -183,12 +183,12 @@
           "action": "number"
         },
         {
-          "label": "，",
-          "action": "comma"
-        },
-        {
           "label": "客",
           "action": "mode"
+        },
+        {
+          "label": "，",
+          "action": "comma"
         },
         {
           "label": "梅惠客家話",
@@ -440,15 +440,15 @@
         "t": "fn"
       },
       {
-        "k": "，",
-        "f": "comma",
-        "w": 10.0,
-        "t": "fn"
-      },
-      {
         "k": "客",
         "f": "mode",
         "w": 12.0,
+        "t": "fn"
+      },
+      {
+        "k": "，",
+        "f": "comma",
+        "w": 10.0,
         "t": "fn"
       },
       {

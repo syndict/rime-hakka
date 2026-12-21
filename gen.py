@@ -148,8 +148,8 @@ MANDATORY_FINALS = ["a", "e", "i", "o", "u"]
 # 數字、符號、emoji 鍵盤都用主題自帶的，“返回”（.default）回到與方案同名的本鍵盤。emoji 入口在頂欄。
 FN_KEYS = [
     {"label": "?123", "action": "number"},
-    {"label": "，", "action": "comma"},
     {"label": "客", "action": "mode"},
+    {"label": "，", "action": "comma"},
     {"label": "梅惠客家話", "action": "space"},
     {"label": "。", "action": "period"},
     {"label": "換行", "action": "enter"},
@@ -1213,7 +1213,7 @@ ACCENT_QUESTIONS = [
     #   天（唇、舌、齒音後，t）：ien／en；見（g k ng h 後，三四等，n／h）：ien／ian／en；間（山攝開口二等見系，詞庫記作 yen，v）：跟見同韻／an。
     #   音典（mcpdict-bychar）：tien gien gien 大埔百候、揭西灰寨；tien gian gian 梅縣、蕉嶺、豐順、平遠（ȶan＝gian）；
     #   tien gien gan 紫金、揭西、興寧、五華、深圳橫崗、惠陽（1987 材料沒收間；見記 kian、天記 tʰian 是音位記法，實際 ien；
-    #   同類的奸 kan、眼 ŋan、限 han）；ten gen gan 五華橫陂、惠陽塘邊、深圳客家話、惠東大嶺、1860 新安。
+    #   同類的奸 kan、眼 ŋan、限 han）；ten gen gan 五華橫陂、惠陽塘邊、深圳、惠東大嶺、1860 新安。
     #   tien gian gan 刪了（2026-12-21 用戶：不存在）：原依據惠陽土湖是閩南話（天 tʰĩ、山 suã），不是客家話。
     #   天只在見讀 en 的點讀 en；豐順、惠陽記的 tian 是音位記法，實際沒有（用戶 2026-12-20）。五華水寨 片 pʰen 面 men、天 tʰien 不整齊，不另立
     ("天見間", "天、見、間的韻母？", [("tien gien gien", "", [("t", 0), ("n", 0), ("h", 0), ("v", 0)]),
@@ -1265,7 +1265,7 @@ ACCENT_QUESTIONS = [
                                 ("gui le shui", "興寧型", [("x", 4)]),
                                 ("ge le she", "紫金型", [("x", 2)]),
                                 ("gi li shi", "", [("x", 3)])]),
-    # 紫金、深圳客家話、興寧：eu → iu
+    # 紫金、深圳、興寧：eu → iu
     ("頭狗猴", "頭、狗、猴的韻母？", [("teu geu heu", "", [("e", 0)]),
                                 ("tei gei hei", "", [("e", 1)]),
                                 ("tiu giu hiu", "", [("e", 2)])]),
@@ -1289,7 +1289,7 @@ ACCENT_QUESTIONS = [
                                 ("ga gong gon", "", [("g", 1), ("o", 1), ("b", 0)]),
                                 ("gua guong guan", "", [("g", 0), ("o", 0), ("b", 1)]),
                                 ("gua gong guan", "", [("g", 0), ("o", 1), ("b", 1)])]),
-    # 深圳客家話、橫崗、惠陽塘邊、1860 新安：n 都讀 l
+    # 深圳、橫崗、惠陽塘邊、1860 新安：n 都讀 l
     ("泥來", "泥、來的聲母？", [("nai loi", "", [("d", 0)]),
                             ("lai loi", "", [("d", 1)])]),
     # 泥母：蕉嶺、大埔、豐順、揭西、惠州、河源讀 n；興寧連牛、人、二也讀 n
@@ -3358,9 +3358,9 @@ import_tables:
 
     readme = f"""# 梅惠客家話 Rime 輸入方案
 
-使用通用客拼（不打聲調），附安卓版“客文輸入法”（下載：https://www.syndict.com/shuru/ ）。
+使用通用客拼（不打聲調），附安卓版“客文輸入法”（介紹與下載：https://www.syndict.com/shurufa ）。
 
-- **進度**：已完成{len(direct_out) // 100 * 100}個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標{round(_nwords("meihui_hakka_auto") / 10000)}萬通語詞，歡迎愛好者加入協作。
+- **進度**：已完成{_nwords("meihui_hakka_meizhou") // 100 * 100}個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標{round(_nwords("meihui_hakka_auto") / 10000)}萬通語詞，歡迎愛好者加入協作。
 - **拼音**：可參考本倉庫的《通用客拼》`syndict-hakka-general-pinyin-2021.pdf` 及 https://syndict.com/bpmf 。
 - **方言詞**：來自梅惠客家話詞表（Meizhou–Huizhou Hakka Wordlist），網站實時更新，歷史見 https://zenodo.org/records/24754884 。
 - **方言**：詞表默認使用梅惠參考音，音系來自梅州市豐順縣北部、梅縣區南部，廣收梅州、河源、珠三角一帶詞彙（音系：https://syndict.com/bpmf?s=kejia ）。
@@ -3380,7 +3380,7 @@ import_tables:
 - `r` `j` `q` `x` 也可以分別當 `ng` `zh` `ch` `sh` 打：“我”打 `rai`，“水”打 `xui`。按回車上屏的是打的字母本身，句中夾英文（如 right）直接打完按回車。
 - 韻尾 `ng` 也可以打 `r`：“上”打 `xor`，“用”打 `iur`。
 - 簡拼：每個音節只打頭一個字母（`zh` `ch` `sh` 也可打兩個）也出候選，如 `k` 出“看”；單打 `z` `c` `s` 仍先出 `zii` `cii` `sii` 的字。
-- 腔調可按口音設定（{'、'.join(q[0] for q in ACCENT_QUESTIONS)}，共 {N_Q} 題），候選和注音跟着變；全部口音共用一份詞庫。安卓版在頂欄 ⚙ → 腔調設置。
+- 腔調可按口音設定（{'、'.join(q[0] for q in ACCENT_QUESTIONS)}，共 {N_Q} 題），候選和注音跟着變；全部口音共用一份詞庫。安卓版在頂欄 ⚙ → 腔調設置。題目按漢字音典數據、薪典生產庫數據定，覆蓋梅州各縣（梅縣、興寧、五華、平遠、蕉嶺、大埔、豐順）、揭西、陸河、河源紫金、惠陽、深圳、東莞、廣州等地口音和部分方言島。
 - 普客混打（安卓版設置 → 客家話鍵盤）：普通話拼音、客拼都能打，兩個詞庫的候選排在一起。
 - 詞表更新：網站定期發佈新詞表，安卓版在設置 → 詞表更新 直接下載（只換詞庫，不用重裝 App；沒有新的顯示“暫無更新”）。
 - 軟件更新：安卓版在設置 → 軟件更新 直接下載最新版 App 覆蓋安裝（詞庫、腔調、設置都保留；第一次要在系統裏允許“安裝未知應用”）。
@@ -3395,8 +3395,8 @@ import_tables:
 {keys}
 
 - 重點九鍵 `n ng m`、`i a u`、`d g b` 加寬到 1.25 格；韻尾 -m -n -ng -b -d -g 用同名聲母鍵。
-- 每個音節滑 1 下（逐鍵點按平均約 {keymap['pressStats']['avgPerSyllable']} 下）。網頁試打：https://www.syndict.com/shuru/shida.html 。
-- 滑行一次打一個音節，首尾鍵固定，中途路過的聲母刪掉；元音排裏，從上下排進來的第一個元音、左右折返處、停留處算數，順路經過的元音能拼就算上（fmngin＝fin、euai＝ei、ngiaueuai＝ngiei、guain＝guan、kia、koi；fuan 拼不成，fuain＝fun）。要跳過某個元音就從上排或下排繞開它（diu、gun：繞過 a；ki：跳過 o）。只滑兩個鍵也算音節（如 i 上滑到 n 出 in），鍵上小字的符號要長按。
+- 滑行（26 鍵、薪典極速客鍵都能用）：按住從聲母滑到韻尾，鬆手出一個音節；單字母音節（a、m 等）直接點，同一個鍵連按兩下的（zii、sii）要點按。網頁試打：https://www.syndict.com/shuru/shida.html 。
+- 極速客鍵滑行：首尾鍵固定，中途路過的聲母刪掉；元音排裏，從上下排進來的第一個元音、左右折返處、停留處算數，順路經過的元音能拼就算上（fmngin＝fin、euai＝ei、ngiaueuai＝ngiei、guain＝guan、kia、koi；fuan 拼不成，fuain＝fun）。要跳過某個元音就從上排或下排繞開它（diu、gun：繞過 a；ki：跳過 o）。只滑兩個鍵也算音節（如 i 上滑到 n 出 in），鍵上小字的符號要長按。
 
 ## 詞庫
 
