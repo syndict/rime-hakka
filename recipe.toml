@@ -1,0 +1,9 @@
+# Rime 配方管理器（rime-cli）安裝說明書：只裝電腦版客家話方案
+[recipe]
+id = "hakka"
+name = "薪典客文輸入法（梅惠客家話）"
+description = "梅惠客家話 Rime 方案，通用客拼，可按口音設定腔調"
+
+[install]
+source = ["meihui_hakka.schema.yaml", "meihui_hakka*.dict.yaml"]
+assets = ["lua/*.lua"]
