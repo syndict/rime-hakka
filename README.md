@@ -15,7 +15,7 @@
 用 Rime 配方管理器（[rime-cli](https://github.com/lotem/rime-cli)）安裝：
 
 ```
-rime install syndict/Syndict-Rime-Hakka-Input-Method --deploy
+rime install syndict/rime-hakka --deploy
 ```
 
 也可以手動把上面幾個文件和 `lua/` 文件夾複製到 Rime 用戶目錄，重新部署，再選“梅惠客家話”。
