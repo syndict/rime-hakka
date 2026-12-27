@@ -10,7 +10,7 @@
 
 ## 安裝
 
-電腦版方案文件在倉庫根目錄：`meihui_hakka.schema.yaml`、四個 `meihui_hakka*.dict.yaml` 和 `lua/`。
+電腦版方案文件在倉庫根目錄：主方案 `meihui_hakka.schema.yaml` 和它用到的 `meihui_hakka_k`、`meihui_putong`、`meihui_mix` 三個方案，四個 `meihui_hakka*.dict.yaml`，`meihui_glide.txt`、`meihui_putong_note.txt` 和 `lua/`。普通話詞庫用 Rime 的朙月拼音（`luna_pinyin`）。
 
 用 Rime 配方管理器（[rime-cli](https://github.com/lotem/rime-cli)）安裝：
 
@@ -20,7 +20,7 @@ rime install syndict/rime-hakka --deploy
 
 也可以手動把上面幾個文件和 `lua/` 文件夾複製到 Rime 用戶目錄，重新部署，再選“梅惠客家話”。
 
-`gen.py` 的產物都寫到 `dist/`；本倉庫把電腦版用的幾個文件放在根目錄，`dist/` 只留安卓版的其他方案和設定。
+`gen.py` 的產物都寫到 `dist/`；本倉庫把電腦版用的文件放在根目錄，`dist/` 只留安卓版的設定。
 
 - macOS：`~/Library/Rime/`
 - Windows：`%APPDATA%\Rime\`
@@ -66,7 +66,7 @@ rime install syndict/rime-hakka --deploy
 
 | 內容 | 授權 |
 |---|---|
-| 代碼：`*.py`、`*.sh`、`*.html`、`rime-android/` 的腳本、方案配置（`*.schema.yaml`、`dist/*.custom.yaml`、`lua/`、`dist/lua/`） | MIT（`LICENSE`） |
+| 代碼：`*.py`、`*.sh`、`*.html`、`rime-android/` 的腳本、方案配置（`*.schema.yaml`、`dist/*.custom.yaml`、`lua/`） | MIT（`LICENSE`） |
 | 詞表數據：`data/meihui_forms.tsv`、`data/site_word_level.tsv`、`data/huiyang_forms.tsv`、`data/huiyang_word_level.tsv`、`data/meizhou_forms.tsv`、`data/meizhou_word_level.tsv`、`data/meihui_char_table.tsv`、`data/hao_chars.txt`、`data/yindian_alt.tsv`，以及 `meihui_hakka*.dict.yaml` 裏由它們產生的讀音；《通用客拼》PDF | CC BY-SA 4.0（`LICENSE-DATA`）。轉用請署名“薪典（syndict.com）及貢獻者”，改編須以相同授權發布 |
 | 明月拼音詞形：`data/luna_pinyin*.dict.yaml`、`data/essay.txt`，以及 `meihui_hakka*.dict.yaml` 的詞形 | LGPL-3.0（`data/LICENSE-luna-pinyin.txt`），來源 rime/rime-luna-pinyin 2024.02.10 |
 | 安卓鍵盤主題底本 `rime-android/theme/*.trime.yaml` | MIT（`rime-android/theme/LICENSE-gboard-theme.txt`） |
