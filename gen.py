@@ -3373,8 +3373,12 @@ import_tables:
 用 Rime 配方管理器（[rime-cli](https://github.com/lotem/rime-cli)）安裝：
 
 ```
-rime install syndict/rime-hakka --deploy
+rime install syndict/rime-hakka --deploy --frontend auto
 ```
+
+`--frontend auto` 讓 rime-cli 自動找到本機裝的 Rime 輸入法（鼠鬚管、小狼毫、ibus-rime 等），把方案裝進它的用戶目錄並重新部署。不加的話只裝到 rime-cli 自己的工作區 `~/.rime/target`，輸入法裏看不到。也可以直接寫前端名，如 `--frontend squirrel`、`--frontend weasel`。
+
+方案用到 Lua 插件，前端不能太舊：鼠鬚管要 1.0 以上（macOS 可用 `brew install --cask squirrel-app` 升級）。版本太舊時 Lua 加載不了，按鍵只出英文字母。
 
 也可以手動把上面幾個文件和 `lua/` 文件夾複製到 Rime 用戶目錄，重新部署，再選“梅惠客家話”。
 
