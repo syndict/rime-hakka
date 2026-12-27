@@ -130,7 +130,31 @@ local function init(env)
     env.keys[#env.keys + 1] = {KeyEvent(c[1]), c[2], c[3]}
   end
   env.glide = KeyEvent("Control+Alt+z")
+  -- 電腦版才讓單按 Shift 切中／西文；手機鍵盤上的 ⇧ 是“打大寫”，照舊不切（見方案 ascii_composer）
+  local ok, name = pcall(function() return rime_api.get_distribution_code_name() end)
+  name = ok and name and name:lower() or ""
+  env.desktop = not name:find("android") and (name:find("squirrel") or name:find("weasel")
+    or name:find("ibus") or name:find("fcitx")) and true or false
   state.load()
+end
+
+-- 單按一下 Shift（中間沒按別的鍵）：切中／西文，正在打的字母原樣上屏
+local function shift_toggle(key, env)
+  local code = key.keycode
+  local shift = code == 0xffe1 or code == 0xffe2
+  if not key:release() then
+    env.shift_alone = shift and not (key:ctrl() or key:alt() or key:super())
+    return false
+  end
+  if not (shift and env.shift_alone) then return false end
+  env.shift_alone = false
+  local ctx = env.engine.context
+  if ctx:is_composing() then
+    env.engine:commit_text(ctx.input)
+    ctx:clear()
+  end
+  ctx:set_option("ascii_mode", not ctx:get_option("ascii_mode"))
+  return true
 end
 
 -- 切到某方案並回到中文狀態；Trime 收到方案變更會換成同名鍵盤
@@ -144,6 +168,7 @@ local function go(env, id)
 end
 
 local function func(key, env)
+  if env.desktop and shift_toggle(key, env) then return 1 end
   if key:release() then return 2 end
   if key:eq(env.glide) then
     if not env.gliding then env.gliding = {}; return 1 end
