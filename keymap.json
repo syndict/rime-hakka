@@ -9,37 +9,37 @@
           "cls": "initial",
           "label": "sh",
           "out": "sh",
-          "weight": 3401.0
+          "weight": 3405.0
         },
         {
           "cls": "initial",
           "label": "s",
           "out": "s",
-          "weight": 4181.0
+          "weight": 4226.0
         },
         {
           "cls": "initial",
           "label": "t",
           "out": "t",
-          "weight": 3692.0
+          "weight": 3720.0
         },
         {
           "cls": "initial",
           "label": "l",
           "out": "l",
-          "weight": 4937.0
+          "weight": 4956.0
         },
         {
           "cls": "initial",
           "label": "n",
           "out": "n",
-          "weight": 11222.0
+          "weight": 11305.0
         },
         {
           "cls": "initial",
           "label": "ng",
           "out": "ng",
-          "weight": 12192.0
+          "weight": 12317.0
         }
       ],
       "right": [
@@ -47,19 +47,19 @@
           "cls": "initial",
           "label": "m",
           "out": "m",
-          "weight": 6489.0
+          "weight": 6553.0
         },
         {
           "cls": "initial",
           "label": "f",
           "out": "f",
-          "weight": 1933.0
+          "weight": 1948.0
         },
         {
           "cls": "initial",
           "label": "v",
           "out": "v",
-          "weight": 1493.0
+          "weight": 1499.0
         }
       ]
     },
@@ -69,19 +69,19 @@
           "cls": "initial",
           "label": "zh",
           "out": "zh",
-          "weight": 2258.0
+          "weight": 2271.0
         },
         {
           "cls": "initial",
           "label": "z",
           "out": "z",
-          "weight": 4867.0
+          "weight": 4925.0
         },
         {
           "cls": "initial",
           "label": "k",
           "out": "k",
-          "weight": 2059.0
+          "weight": 2067.0
         }
       ],
       "right": [
@@ -89,31 +89,31 @@
           "cls": "body",
           "label": "o",
           "out": "o",
-          "weight": 12293.0
+          "weight": 12390.0
         },
         {
           "cls": "body",
           "label": "i",
           "out": "i",
-          "weight": 33216.0
+          "weight": 33516.0
         },
         {
           "cls": "body",
           "label": "a",
           "out": "a",
-          "weight": 22167.0
+          "weight": 22344.0
         },
         {
           "cls": "body",
           "label": "u",
           "out": "u",
-          "weight": 18089.0
+          "weight": 18271.0
         },
         {
           "cls": "body",
           "label": "e",
           "out": "e",
-          "weight": 8792.0
+          "weight": 8874.0
         }
       ]
     },
@@ -128,31 +128,31 @@
           "cls": "initial",
           "label": "ch",
           "out": "ch",
-          "weight": 1647.0
+          "weight": 1663.0
         },
         {
           "cls": "initial",
           "label": "c",
           "out": "c",
-          "weight": 2966.0
+          "weight": 2994.0
         },
         {
           "cls": "initial",
           "label": "p",
           "out": "p",
-          "weight": 2088.0
+          "weight": 2106.0
         },
         {
           "cls": "initial",
           "label": "d",
           "out": "d",
-          "weight": 11357.0
+          "weight": 11405.0
         },
         {
           "cls": "initial",
           "label": "g",
           "out": "g",
-          "weight": 12403.0
+          "weight": 12497.0
         }
       ],
       "right": [
@@ -160,13 +160,13 @@
           "cls": "initial",
           "label": "b",
           "out": "b",
-          "weight": 4988.0
+          "weight": 5033.0
         },
         {
           "cls": "initial",
           "label": "h",
           "out": "h",
-          "weight": 3491.0
+          "weight": 3547.0
         },
         {
           "cls": "function",
@@ -213,12 +213,12 @@
     "u"
   ],
   "pressStats": {
-    "avgFinalTaps": 1.906,
-    "avgPerSyllable": 2.906,
+    "avgFinalTaps": 1.907,
+    "avgPerSyllable": 2.907,
     "finalDist": {
-      "1": 22.9,
+      "1": 22.8,
       "2": 61.8,
-      "3": 14.4
+      "3": 14.5
     }
   },
   "widths": {

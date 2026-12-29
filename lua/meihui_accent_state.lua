@@ -1,6 +1,6 @@
 -- 梅惠客拼設定（腔調、r、鍵盤）：存使用者目錄 meihui_accent.txt；梅惠音→本腔讀音的換算也在這裏。由 gen.py 生成。
 local M = {}
-local KEYS = {"s", "a", "m", "n", "y", "i", "u", "e", "c", "j", "r", "k", "z", "l", "t", "h", "x", "g", "o", "b", "w", "d", "v", "q", "f", "p", "E", "I", "Z"}
+local KEYS = {"s", "a", "m", "n", "y", "i", "u", "e", "c", "j", "r", "k", "z", "l", "t", "h", "x", "g", "o", "b", "w", "d", "v", "q", "f", "p", "E", "I", "Z", "T", "Y", "N", "K", "L", "P"}
 M.CHORDS = {
   {"Control+Shift+F1", "s", 0},
   {"Control+Shift+F2", "s", 1},
@@ -77,10 +77,95 @@ M.CHORDS = {
   {"Control+Alt+y", "Z", 0},
   {"Alt+F1", "Z", 1},
   {"Alt+F2", "Z", 2},
-  {"Alt+F3", "Z", 3}
+  {"Alt+F3", "Z", 3},
+  {"Alt+F4", "T", 0},
+  {"Alt+F5", "T", 1},
+  {"Alt+F6", "Y", 0},
+  {"Alt+F7", "Y", 1},
+  {"Alt+F8", "N", 0},
+  {"Alt+F9", "N", 1},
+  {"Alt+F10", "k", 3},
+  {"Alt+F11", "K", 0},
+  {"Alt+F12", "K", 1},
+  {"Shift+F9", "L", 0},
+  {"Shift+F10", "L", 1},
+  {"Shift+F11", "L", 2},
+  {"Shift+F12", "P", 0},
+  {"Control+F1", "P", 1}
 }
-M.HAKKA = {[0] = "meihui_hakka", [1] = "meihui_hakka_k", [2] = "meihui_mix"}
+M.HAKKA = {[0] = "meihui_hakka", [1] = "meihui_hakka_k", [2] = "meihui_mix", [3] = "meihui_hakka_9", [4] = "meihui_mix_9"}
 M.PUTONG = "meihui_putong"
+M.PUTONG9 = "meihui_putong_9"
+-- k（方案）由 K（0 普客分離、1 普客混打）和 L（客家話佈局 0 26 鍵、1 薪典極速客鍵、2 九宮格）推出
+local K_OF = {[0] = {[0] = 0, [1] = 1, [2] = 3}, [1] = {[0] = 2, [1] = 2, [2] = 4}}
+local KL_OF = {[0] = {0, 0}, [1] = {0, 1}, [2] = {1, 0}, [3] = {0, 2}, [4] = {1, 2}}
+function M.is_t9(k) return k == 3 or k == 4 end
+function M.is_mix(k) return k == 2 or k == 4 end
+-- 分離時按“普”切到的普通話方案（P＝1 九宮格）
+function M.putong(o)
+  o = o or M.get()
+  return o.P == 1 and M.PUTONG9 or M.PUTONG
+end
+function M.is_putong(sid) return sid == M.PUTONG or sid == M.PUTONG9 end
+-- 各客家話方案：k＝哪種鍵盤（3 九宮格），tone＝有調號鍵的版本是六調還是七調鍵盤
+M.INFO = {}
+for k, base in pairs(M.HAKKA) do
+  M.INFO[base] = {k = k}
+  for _, n in ipairs({6, 7}) do M.INFO[base .. "_t" .. n] = {k = k, tone = n} end
+end
+-- 調號鍵（Shift+F1…F8）：送的是調類（八調號寫法），Lua 按設定換成用戶那套調號再接進輸入
+M.TONE_CHORDS = {{"Shift+F1", "1"}, {"Shift+F2", "2"}, {"Shift+F3", "3"}, {"Shift+F5", "5"}, {"Shift+F6", "6"}, {"Shift+F7", "7"}, {"Shift+F8", "8"}}
+M.T9 = "22233344455566677778889999"
+M.T9_TONE = "abcdefghi"
+
+-- 按設定該用的方案：k 鍵盤；T＝1 打調號，就用帶調號鍵的版本（Y＝1 七調鍵盤）
+function M.schema(o)
+  o = o or M.get()
+  local base = M.HAKKA[o.k] or M.HAKKA[0]
+  if o.T == 1 then return base .. "_t" .. (o.Y == 1 and 7 or 6) end
+  return base
+end
+
+-- 調類（八調號寫法）→ 用戶打的調號。N＝1 順序號：六調 1 2 3 4 5 6，七調 1 2 3 4 5 6 7
+local SEQ = {[0] = {["1"] = "1", ["2"] = "2", ["3"] = "3", ["5"] = "4", ["6"] = "4", ["7"] = "5", ["8"] = "6", ["0"] = "0"},
+             [1] = {["1"] = "1", ["2"] = "2", ["3"] = "3", ["5"] = "4", ["6"] = "5", ["7"] = "6", ["8"] = "7", ["0"] = "0"}}
+function M.tone_token(cat, o)
+  if o.N == 1 then return SEQ[o.Y == 1 and 1 or 0][cat] end
+  return cat
+end
+
+-- 七調（陸河型）去聲分陰陽：meihui_qu.txt（字<Tab>5／6／56，make_qu.py 按音典海陸片定），沒收的字 5、6 都認
+local qu
+function M.qu(ch)
+  if not qu then
+    qu = {}
+    for _, dir in ipairs({rime_api.get_user_data_dir(), rime_api.get_shared_data_dir()}) do
+      local f = io.open(dir .. "/meihui_qu.txt", "r")
+      if f then
+        for line in f:lines() do
+          local c, t = line:match("^([^\t#]+)\t(%d+)$")
+          if c then qu[c] = t end
+        end
+        f:close()
+        break
+      end
+    end
+  end
+  return qu[ch]
+end
+
+-- 某音節（詞庫碼的調 t，ch＝對應的字）可以打哪些調號、注音怎麼寫
+function M.tones(t, ch, o)
+  if t == nil or t == "" then return {}, "" end
+  local cats = t
+  if t == "5" and o.Y == 1 then cats = (ch and M.qu(ch)) or "56" end
+  local toks, shown = {}, {}
+  for c in cats:gmatch("%d") do
+    local d = M.tone_token(c, o)
+    if d then toks[d] = true; shown[#shown + 1] = d end
+  end
+  return toks, table.concat(shown, "/")
+end
 
 local function path()
   return rime_api.get_user_data_dir() .. "/meihui_accent.txt"
@@ -97,6 +182,11 @@ function M.load()
     if not txt:find("Z=", 1, true) and (o.s > 0 or o.n == 1) then o.Z = 1 end
     -- 瓜光官併題（2026-12-21）：丟 u 的（ga）只有 gong gon 一型
     if o.g == 1 then o.o = 1; o.b = 0 end
+    -- 鍵盤設定拆成 K、L（2026-12-26）：舊檔只有 k
+    if not txt:find("K=", 1, true) then
+      local kl = KL_OF[o.k] or KL_OF[0]
+      o.K, o.L = kl[1], kl[2]
+    end
     f:close()
   end
   M.opts = o
@@ -114,6 +204,12 @@ end
 function M.set(k, v)
   local o = M.get()
   o[k] = v
+  if k == "k" then   -- 舊快捷鍵直接給 k
+    local kl = KL_OF[v] or KL_OF[0]
+    o.K, o.L = kl[1], kl[2]
+  elseif k == "L" and v == 1 then o.K = 0           -- 極速客鍵只配普客分離
+  elseif k == "K" and v == 1 and o.L == 1 then o.L = 0 end
+  o.k = K_OF[o.K == 1 and 1 or 0][o.L] or 0
   local f = io.open(path(), "w")
   if f then
     for _, kk in ipairs(KEYS) do f:write(kk .. "=" .. o[kk] .. "\n") end

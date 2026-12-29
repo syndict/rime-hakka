@@ -11,6 +11,12 @@ local spellings = require("meihui_accent_spell")
 --   路過的元音能拼就用上（每個 +200，比頻次重：guain 出 guan、直線 diau 出 diau，要 gun、diu 就繞開）。
 local glide_src, glide_cache = nil, {}
 
+-- 本方案是哪種客家話鍵盤（state.INFO 的 k：0 26 鍵、1 薪典極速客鍵、2 普客混打、3 九宮格、4 普客混打九宮格；普通話方案 nil）
+local function kind(sid)
+  local i = state.INFO[sid]
+  return i and i.k
+end
+
 local function glide_load()
   if glide_src then return glide_src end
   glide_src = {h = {}, p = {}}
@@ -38,7 +44,7 @@ local function glide_table(env)
   local key = sid .. table.concat(ks)
   if glide_cache[key] then return glide_cache[key] end
   local src, w = glide_load(), {}
-  if sid ~= state.PUTONG then
+  if not state.is_putong(sid) then
     local r = o.r == 1
     for _, e in ipairs(src.h) do
       local x, xau = state.transform(e[1], o)
@@ -47,11 +53,11 @@ local function glide_table(env)
       end
     end
   end
-  if sid == state.PUTONG or sid == state.HAKKA[2] then
+  if state.is_putong(sid) or state.is_mix(kind(sid)) then
     for _, e in ipairs(src.p) do w[e[1]] = (w[e[1]] or 0) + e[2] end
   end
   local t = {}
-  local kj = sid == state.HAKKA[1]
+  local kj = kind(sid) == 1
   for v, n in pairs(w) do
     local m = v
     if kj then m = v:gsub("r", "y"):gsub("zh", "j"):gsub("ch", "q"):gsub("sh", "x"):gsub("ng", "r") end
@@ -109,7 +115,7 @@ local function glide_decode(env, seq)
   if #L == 0 then return "" end
   S[1], S[#L] = true, true
   local best, bs = nil, nil
-  local pass = env.engine.schema.schema_id == state.HAKKA[1] and 200 or 0
+  local pass = kind(env.engine.schema.schema_id) == 1 and 200 or 0
   for _, e in ipairs(glide_table(env)) do
     local f = glide_fit(e[1], L, S, pass)
     if f then
@@ -119,7 +125,7 @@ local function glide_decode(env, seq)
   end
   if best then return best end
   local out = {}   -- 沒有能打的音節：只留有意字母
-  local back = env.engine.schema.schema_id == state.HAKKA[1] and {j = "zh", q = "ch", x = "sh", r = "ng"} or {}
+  local back = kind(env.engine.schema.schema_id) == 1 and {j = "zh", q = "ch", x = "sh", r = "ng"} or {}
   for k = 1, #L do if S[k] then out[#out + 1] = back[L[k]] or L[k] end end
   return table.concat(out)
 end
@@ -130,6 +136,8 @@ local function init(env)
     env.keys[#env.keys + 1] = {KeyEvent(c[1]), c[2], c[3]}
   end
   env.glide = KeyEvent("Control+Alt+z")
+  env.tones = {}
+  for _, t in ipairs(state.TONE_CHORDS) do env.tones[#env.tones + 1] = {KeyEvent(t[1]), t[2]} end
   -- 電腦版才讓單按 Shift 切中／西文；手機鍵盤上的 ⇧ 是“打大寫”，照舊不切（見方案 ascii_composer）
   local ok, name = pcall(function() return rime_api.get_distribution_code_name() end)
   name = ok and name and name:lower() or ""
@@ -187,16 +195,32 @@ local function func(key, env)
     if c:match("^%l$") then env.gliding[#env.gliding + 1] = c; return 1 end
     env.gliding = nil   -- 送到一半來了別的鍵：作廢
   end
+  -- 調號鍵：送來的是調類（八調號寫法），按設定換成用戶那套調號接到輸入後面（九宮格換成 a–i）；沒在打字就不理
+  for _, t in ipairs(env.tones) do
+    if key:eq(t[1]) then
+      local ctx = env.engine.context
+      local k = kind(env.engine.schema.schema_id)
+      local d = k and ctx:is_composing() and state.tone_token(t[2], state.get())
+      if d then
+        if state.is_t9(k) then d = state.T9_TONE:sub(d + 1, d + 1) end
+        ctx.input = ctx.input .. d
+      end
+      return 1
+    end
+  end
   for _, c in ipairs(env.keys) do
     if key:eq(c[1]) then
       if c[2] == "mode" then
         -- 普客混打本身能打普通話，不再切到普通話鍵盤
-        local mix = state.get().k == 2
-        go(env, c[3] == "putong" and not mix and state.PUTONG or state.HAKKA[state.get().k] or state.HAKKA[0])
+        local mix = state.is_mix(state.get().k)
+        go(env, c[3] == "putong" and not mix and state.putong() or state.schema())
       else
         state.set(c[2], c[3])
         env.engine.context:clear()
-        if c[2] == "k" then go(env, state.HAKKA[c[3]]) end
+        -- 換鍵盤、開關調號、換調類（六調／七調調號鍵）都要換方案
+        local sid = env.engine.schema.schema_id
+        if c[2] == "k" or c[2] == "K" or c[2] == "L" or (c[2] == "T" or c[2] == "Y") and kind(sid) then go(env, state.schema())
+        elseif c[2] == "P" and state.is_putong(sid) then go(env, state.putong()) end
       end
       return 1
     end

@@ -935,7 +935,6 @@ id	dialect	pinyin
 950	隋	sui2
 951	𥶻	sui2
 952	隨	cui2
-953	隨	sui2
 954	虧	kui1
 955	窺	kui1
 956	闚	kui1
@@ -1213,7 +1212,7 @@ id	dialect	pinyin
 1247	犄	i1
 1248	𩕲	i1
 1249	檹	i1
-1251	馳	shi1
+1251	馳	chi1
 1252	趍	chi2
 1253	池	chi2
 1254	簃	chi2
@@ -4211,7 +4210,6 @@ id	dialect	pinyin
 4491	瘽	kiun2
 4492	𥎊	kiun2
 4493	蘄	kiun2
-4494	斤	giun1
 4495	䈥	giun1
 4496	釿	giun1
 4497	筋	gin1
@@ -6004,7 +6002,6 @@ id	dialect	pinyin
 6430	樔	cau2
 6431	𡏮	cau2
 6432	鄛	cau2
-6433	巢	cau2
 6435	鐃	nau2
 6436	呶	nau2
 6437	譊	nau2
@@ -6369,7 +6366,6 @@ id	dialect	pinyin
 6824	磋	co1
 6825	溠	co1
 6826	𪘓	co1
-6827	傞	co1
 6828	搓	cai1
 6829	多	do1
 6830	𦰿	do1
@@ -6652,8 +6648,6 @@ id	dialect	pinyin
 7123	㦄	ma2
 7124	車	cha1
 7125	硨	cha1
-7126	奢	sha1
-7127	賒	sha1
 7128	畲	sha1
 7129	奢	cha1
 7130	賒	cha1
@@ -6749,7 +6743,7 @@ id	dialect	pinyin
 7229	蟼	ga1
 7230	茄	ga1
 7231	跏	gio1
-7233	遐	ha2
+7233	遐	gai2
 7234	蝦	ha2
 7235	鍜	ha2
 7236	霞	ha2
@@ -6844,7 +6838,6 @@ id	dialect	pinyin
 7329	搽	ca2
 7332	衺	cia2
 7333	斜	cia2
-7334	邪	cia2
 7335	琊	cia2
 7336	䔑	cia2
 7337	闍佘	sha2
@@ -7118,12 +7111,10 @@ id	dialect	pinyin
 7630	驦	song1
 7631	騻	song1
 7632	蠰	song1
-7633	牆	ciong2
 7634	廧	ciong2
 7635	墻	ciong2
 7636	嬙	siong2
 7637	檣	siong2
-7638	薔	ciong2
 7639	蘠	ciong2
 7640	戕	ciong2
 7641	𤞛	ciong2
@@ -7605,7 +7596,6 @@ id	dialect	pinyin
 8156	䳟	min2
 8157	棖	cang2
 8158	盯	cang2
-8159	澄	cang2
 8160	掁	cang2
 8161	䟫	cang2
 8162	挰	cang2
@@ -9564,7 +9554,6 @@ id	dialect	pinyin
 10251	𪒹	giam1
 10252	尲	gam1
 10253	攕	sam1
-10254	摻	sam1
 10255	檆	sam1
 10256	𩃔	sam1
 10257	𩁺	sam1
@@ -10052,7 +10041,7 @@ id	dialect	pinyin
 10781	爾	ngi1
 10783	爾	ngi3
 10784	尒尔	ngi3
-10785	邇	ngi3
+10785	邇	le2
 10786	迩	ngi3
 10787	爾	ngi2
 10789	弭	mi3
@@ -10543,8 +10532,6 @@ id	dialect	pinyin
 11316	𡫽	ngi3
 11317	茹	i2
 11318	鼠	chu3
-11319	暑	shu3
-11320	鼠	shu3
 11321	黍	shu3
 11322	𧑓	shu3
 11323	癙	shu3
@@ -12435,7 +12422,6 @@ id	dialect	pinyin
 13394	小	siau3
 13395	𩵖	siau3
 13396	䒕	siau3
-13397	肇	chau5
 13398	肁	chau5
 13399	兆	chau5
 13400	趙	chau5
@@ -12703,7 +12689,7 @@ id	dialect	pinyin
 13693	愺	cau3
 13694	早	zau3
 13695	澡	cau5
-13696	藻	zau3
+13696	藻	cau5
 13697	薻	zau3
 13698	𧎮	zau3
 13699	蚤	zau3
@@ -14378,7 +14364,6 @@ id	dialect	pinyin
 15515	䤘	cam3
 15516	闞	ham3
 15517	欦	ham3
-15518	摻	sam3
 15519	㺑	sam3
 15520	醦	sam3
 15521	𧀵	sam3
@@ -14710,7 +14695,6 @@ id	dialect	pinyin
 15902	瑞	shoi5
 15903	䅜	shoi5
 15904	𨿠	shoi5
-15905	睡	choi5
 15906	瑞	shui5
 15907	馶	gi5
 15908	翨	gi5
@@ -14786,7 +14770,6 @@ id	dialect	pinyin
 15979	邃	sui5
 15980	祟	sui5
 15981	誶	sui5
-15982	粹	sui5
 15983	睟	sui5
 15984	𠭥	sui5
 15985	賥	sui5
@@ -15061,7 +15044,6 @@ id	dialect	pinyin
 16279	䓌	zhi5
 16283	㨁	chi5
 16284	𠍜	chi5
-16287	寺	cii5
 16288	嗣	cii2
 16289	孠	cii2
 16290	飤	cii5
@@ -19163,7 +19145,6 @@ id	dialect	pinyin
 21009	任	im5
 21010	鴆	chim5
 21011	㼉	chim5
-21012	沈	chim3
 21016	𦧈	kim5
 21017	䶖	kim5
 21018	𤘡	kim5
@@ -19656,7 +19637,6 @@ id	dialect	pinyin
 21578	楘	mug7
 21579	蚞	mug7
 21581	福	fug7
-21582	複	fug7
 21583	幅	fug7
 21584	輻	fug7
 21585	葍	fug7
@@ -19674,7 +19654,7 @@ id	dialect	pinyin
 21597	腹	bug7
 21598	複	bug7
 21599	福	hog8
-21600	複	fug8
+21600	複	fug7
 21601	幅	bug7
 21604	伏	fug8
 21605	復	fug8
@@ -23594,7 +23574,6 @@ id	dialect	pinyin
 25826	鉽	shid7
 25827	烒	shid7
 25828	𧄹	shid7
-25829	拭	chid7
 25830	赩	hid7
 25831	䀌	hid7
 25832	䵱	hid7
@@ -23631,7 +23610,6 @@ id	dialect	pinyin
 25863	嗇	sed7
 25864	𩍙	sed7
 25865	穡	sed7
-25866	薔	sed7
 25867	轖	sed7
 25868	繬	sed7
 25869	濇	sed7
@@ -25029,7 +25007,7 @@ id	dialect	pinyin
 27389	痺	bi5
 27390	知	zhi5
 27391	誃	de2
-27392	羨	sien5
+27392	羨	sien3
 27393	比	be2
 27394	莉	li5
 27395	倈	lai5
@@ -25044,7 +25022,6 @@ id	dialect	pinyin
 27404	蠕	nug7
 27405	娶	ci3
 27406	列	lad7
-27407	扶	ku5
 27408	箍	keu1
 27409	吾	ng2
 27410	鑪	lu5
@@ -25088,7 +25065,6 @@ id	dialect	pinyin
 27449	戈	ko1
 27450	伽	kia1
 27451	邪	sia2
-27452	斜	sia2
 27453	巴	ba5
 27456	張	diong1
 27457	枋	biong1
@@ -25690,3 +25666,16 @@ id	dialect	pinyin
 28095	嘚	ted7
 28096	甩	sud7
 28097	𦩫	ten5
+28098	玟	min2
+28099	玟	vun2
+28100	佷	hen2
+28101	𠹵	an5
+28102	哼	hng3
+28103	哼	hm3
+28104	邇	ngi3
+28105	遐	ha2
+28106	咁	gan3
+28107	咁	gan5
+28108	覺	gau5
+28109	斜	sia2
+28110	巢	cau2

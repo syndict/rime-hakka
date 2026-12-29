@@ -208,9 +208,9 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124253	ejqdf	哇死皇天	vai3 si3 vong2 tien1	甲
 124254	ck8ej	嬌膣汃天	giau1 zhi1 bad8 tien1	甲
 124255	mheqk	雨毛碰天	i3 mau1 pung5 tien1	甲
-124256	xdvw9	喝啐傍天	had8 cui5 bang5 tien1	甲
+124256	xdvw9	喝啐嘣天	had8 cui5 bang5 tien1	甲
 124257	3t2s2	口水波潑	heu3 shui3 bo1 bad8	甲
-124258	3t2s2	口水傍天	keu3 shui3 bang5 tien1	乙
+124258	3t2s2	口水嘣天	keu3 shui3 bang5 tien1	乙
 124259	3t2s2	口水多過茶	keu3 shui3 do1 guo5 cha2	乙
 124260	qe21n	目汁溚嘀	mug7 zhib7 dab8 de5	甲
 124261	qe21n	目汁喃呢	mug7 zhib7 nam2 ne3	乙
@@ -242,9 +242,6 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124287	6r4rr	我等人	ngai2 den1 ngin2	甲
 124288	6r4rr	我等	ngai2 den1	乙
 124289	6r4rr	俉兜	nga1 deu1	乙
-124290	6r4rr	𫣆兜	en1 deu1	乙
-124291	6r4rr	𫣆兜傞	en1 deu1 sa2	乙
-124292	6r4rr	𫣆	en1	乙
 124293	06myj	我	ngai2	甲
 124294	3jz3h	自家	ci2 ga1	甲
 124295	3jz3h	自家	cii5 ga1	乙
@@ -397,7 +394,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124443	dafz1	碗	von3	甲
 124444	dafz1	釃缽	sai1 bad7	乙
 124445	v5w92	行動	hang2 tung5	甲
-124446	t5c1m	䜺托	siag7 tog7	甲
+124446	t5c1m	淅托	siag7 tog7	甲
 124447	k9j8h	被單	pi1 dan1	甲
 124448	18kwp	鞋桶	hai2 tung3	甲
 124449	jgth6	櫃桶	kui5 tung3	甲
@@ -411,7 +408,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124457	x1gtj	咇咇啵啵	bi5 bi5 bo5 bo5	乙
 124458	tc93e	細風細雨	se5 fung1 se5 i3	甲
 124459	1d0v4	罌頭甕尾	ang1 teu2 vung5 mui1	甲
-124460	47d3a	摒繃䖯	bin3 bang3 guai3	甲
+124460	47d3a	摒嘣䖯	bin3 bang3 guai3	甲
 124461	47d3a	耖缸狗	cau5 gong1 geu3	乙
 124462	17frd	崩岡腳	ben1 gong1 giog7	甲
 124463	xqtsg	老師	lau3 sii1	甲
@@ -473,7 +470,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124519	z0z34	福佬牯	hog8 lau3 gu3	甲
 124520	z0z34	福牯佬	hog8 gu3 lau3	乙
 124521	5wybv	契哥	ke5 go1	甲
-124522	fsm1k	爺𡟓	ia2 oi1	甲
+124522	fsm1k	爺偯	ia2 oi1	甲
 124523	fsm1k	爹偯	dia1 oi1	乙
 124524	fk98d	爺	ia2	甲
 124525	fk98d	爺子	ia2 zii3	乙
@@ -952,8 +949,8 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 124999	t9p4v	啜頷	zhoi5 ngam1	乙
 125000	gn3h7	喉嗹	heu2 lien2	甲
 125001	gn3h7	喉嗹徑	heu2 lien2 gang1	乙
-125002	nxe6m	喉嗹頦	heu2 lien2 goi1	甲
-125003	nxe6m	搶食頦	ciong3 shid8 goi1	乙
+125002	nxe6m	喉嗹頦	heu2 lien2 goi1	乙
+125003	nxe6m	搶食頦	ciong3 shid8 goi1	甲
 125004	kw5kn	口連徑	heu3 lien2 gang7	甲
 125005	qz06s	仰箕	ngong1 gi1	甲
 125006	2bx60	頦	goi1	甲
@@ -1035,7 +1032,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125082	xn1p8	紙骨子	zhi3 gud7 zii3	甲
 125083	xn1p8	紙骨	zhi3 gud7	乙
 125084	eea3r	米篩	mi3 ci1	甲
-125085	49734	糠篩	hong2 ci1	甲
+125085	49734	糠篩	hong1 ce1	甲
 125086	9wtyt	篩貓砂	ce1 miau5 sa1	新
 125087	0aj4q	簸箕	bai5 gi1	甲
 125088	ae258	畚箕	bun5 gi1	甲
@@ -1063,7 +1060,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125110	d7h10	雨遮	i3 zha1	乙
 125111	d7h10	傘	san3	乙
 125112	q0btn	油紙遮	iu2 zhi3 zha1	甲
-125113	y1ahv	瓦䌇	nga3 sag7	甲
+125113	y1ahv	瓦䌇	ngua3 sag7	甲
 125114	h49e4	門閂	mun2 con1	甲
 125115	ze4az	筆啜	bid7 zhoi5	甲
 125116	p72we	針啜	zhim1 zhoi5	甲
@@ -1359,7 +1356,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125407	fayr4	年粄	ngien2 ban3	甲
 125408	fayr4	糖糕粄	tong2 gau1 ban3	乙
 125409	fayr4	甜粄	tiam2 ban3	乙
-125410	dqjcx	圓粄	ien2 ban3	甲
+125410	mca22	淅圓子	siag7 ien2 zii3	甲
 125411	9fhys	發粄	bod7 ban3	甲
 125412	gy9vs	仙人粄	sien1 ngin2 ban3	甲
 125413	mghbe	潲水	sau5 shui3	甲
@@ -1411,14 +1408,14 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125459	72r0x	珓子	kau5 zii	甲
 125460	hfsz1	蛤子	gab7 zii	甲
 125461	hfsz1	花蛤子	fa1 gab7 zii	乙
-125462	qffb4	魧珓	kong1 kau5	甲
+125462	qffb4	魧筊	kong1 kau5	甲
 125463	3f206	蜆子	han3 zii3	甲
 125464	3f206	沙珓子	sa1 kau5 zii3	乙
 125465	hage5	𨣇	gien3	甲
 125466	hage5	鹼	giam3	乙
 125467	k3ewk	背肪	boi5 biong1	甲
 125468	rj7t3	板油	ban3 iu2	甲
-125469	8q6h9	䜺	siag7	甲
+125469	8q6h9	淅	siag7	甲
 125470	87ga4	青光望日	ciang1 guong1 mong5 ngid7	甲
 125471	ytq46	頭擺	teu2 bai3	甲
 125472	n71fe	上晝	shong5 zhiu5	甲
@@ -1679,8 +1676,8 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125727	8p5p1	賭*	du3	乙
 125728	j8hdg	穀支	gug7 gi1	甲
 125729	kxgqe	蓮根	lien2 gin1	甲
-125730	dweza	薸	piau5	甲
-125731	dweza	藻子	zau3 zii3	乙
+125730	dweza	薸	piau2	甲
+125731	dweza	薸子	piau2 zii3	乙
 125732	nasmb	草莓	cau3 moi2	甲
 125733	nasmb	藨	pau1	乙
 125734	0m7j8	藨	pau1	甲
@@ -1701,12 +1698,12 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 125749	c8pd2	臭話	chiu5 fa5	甲
 125750	0v9ct	灕	lai2	甲
 125751	f5rqw	無腦屎	mo2 nau3 shi5	甲
-125752	x30d7	偏*	pien1	甲
-125753	x30d7	山*	san1	乙
-125754	x30d7	兼*	giam1	乙
+125752	x30d7	偏>	pien1	甲
+125753	x30d7	山>	san1	乙
+125754	x30d7	兼>	giam1	乙
 125755	rqbfy	著	chog8	甲
 125756	gx5rf	毋著	m2 chog8	甲
-125757	a0zab	差*	ca1	甲
+125757	a0zab	差>	ca1	甲
 125758	8raz6	細	se5	甲
 125759	m0ds6	闊	fad7	甲
 125760	v966b	狹	kiab8	甲
@@ -1961,7 +1958,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126009	vazad	寒天時	hon2 tien1 shi2	乙
 126010	4v291	薟	hiam1	甲
 126011	bt2j8	㸊	lad7	甲
-126012	bt2j8	繃㸊	bang5 lad7	乙
+126012	bt2j8	嘣㸊	bang5 lad7	乙
 126013	wz8h8	埝	ngiab7	甲
 126014	wz8h8	凹	iab7	乙
 126015	wz8h8	塌	teb8	乙
@@ -2054,7 +2051,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126102	x1zys	無見功	mo2 gien5 gung1	乙
 126103	6bq4h	無變	mo2 bien5	甲
 126104	x3aka	見功	gien5 gung1	甲
-126105	bevb8	拗鬧	au5 nau5	甲
+126105	bevb8	詏鬧	au5 nau5	甲
 126106	jxd8q	刁拾	diau1 sab8	甲
 126107	ajm3n	道地	tau5 ti5	甲
 126108	8me05	紹介	shau5 giai5	甲
@@ -2100,8 +2097,6 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126148	rgxe8	彌芒彌縫	mi1 mang2 mi1 pung5	甲
 126149	sw1t3	㷮	zau1	甲
 126150	sw1t3	溓	liam3	乙
-126151	sw1t3	㷮掿掿	zau1 ngia5 ngia5	乙
-126152	sw1t3	㷮欶欶	zau1 sog7 sog7	乙
 126153	sw1t3	叮乾	din2 gon1	乙
 126154	sw1t3	叭溓	bad8 liam3	乙
 126155	2ht3g	粘人汲浹	ngiam2 ngin2 gib8 giab8	甲
@@ -2140,7 +2135,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126188	had0r	劈緪	biag8 hen2	甲
 126189	had0r	咟嚦緪	bag8 lag8 hen2	乙
 126190	had0r	啌緪	kung5 hen2	乙
-126191	had0r	繃緪	bang5 hen2	乙
+126191	had0r	嘣緪	bang5 hen2	乙
 126192	wqry9	喇滾	lag8 gun3	甲
 126193	t2bdq	寂靜	ziog8 cin5	甲
 126194	t2bdq	咻靜	zio2 cin5	乙
@@ -2163,9 +2158,9 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126211	z8kxg	唶鹹	zia5 ham2	乙
 126212	5ze0c	唧邋	zid8 lab8	甲
 126213	704n5	嘭雄	pang1 hiung2	甲
-126214	704n5	繃雄	bang5 hiung2	乙
-126215	704n5	繃呤雄	bang5 lang5 hiung2	乙
-126216	704n5	繃膦雄	bang5 lin3 hiung2	乙
+126214	704n5	嘣雄	bang5 hiung2	乙
+126215	704n5	嘣呤雄	bang5 lang5 hiung2	乙
+126216	704n5	嘣膦雄	bang5 lin3 hiung2	乙
 126217	y5p51	沃軟	iau1 ngion1	甲
 126218	y5p51	棉酥酥	mien2 sii1 sii1	乙
 126219	y5p51	㗏軟	guai2 ngion1	乙
@@ -2464,7 +2459,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126517	dm5e2	飲	im3	乙
 126518	ar12f	食水	shid8 shui3	甲
 126519	scewd	食茶	shid8 ca2	甲
-126520	scewd	歠茶	chod7 ca2	乙
+126520	scewd	啜茶	chod7 ca2	乙
 126521	scewd	飲茶	im3 ca2	乙
 126522	14fkd	食酒	shid8 ziu3	甲
 126523	14fkd	飲酒	im3 ziu3	乙
@@ -2608,11 +2603,11 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126661	5qw0k	拂	fid8	乙
 126662	5qw0k	揈	fang3	乙
 126663	5qw0k	撥*	bad8	乙
-126664	mkk8z	洩水	ie5 shui3	甲
+126664	mkk8z	*曳	ie5	甲
 126665	gmgfa	撥	bad8	甲
 126666	f9w9h	奮溓	fin5 liam3	甲
 126667	j45zy	戽水	fu5 shui3	甲
-126668	j45zy	招水*	zhau1 shui3	乙
+126668	j45zy	招水>	zhau1 shui3	乙
 126669	j45zy	瀨水	lai5 shui3	乙
 126670	j45zy	曳水	ie5 shui3	乙
 126671	jnz5v	招滴水去	zhau1 did7 shui3 hi5	甲
@@ -2723,7 +2718,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126777	nxbr8	角>	gog7	乙
 126779	xz5a8	搦腰	nag8 iau1	甲
 126780	w9bty	搦倒腰	nag8 dau3 iau1	甲
-126781	r21hr	亢牀	hong5 chong2	甲
+126781	r21hr	亢牀	hong5 cong2	甲
 126782	95zkk	亢來	hong5 loi2	甲
 126783	zdw8q	亢身	hong5 shin1	甲
 126784	wke8v	瀨尿	lai2 ngiau5	甲
@@ -2881,7 +2876,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 126940	jemez	捼	no2	乙
 126941	5wp0k	𢭆	siu3	甲
 126942	ppqvg	愐	men3	甲
-126943	ppqvg	想*	siong3	乙
+126943	ppqvg	想>	siong3	乙
 126944	0qn5r	憭倒*	lau3 dau3	甲
 126945	c6ayb	憭得倒	lau3 ded7 dau3	甲
 126946	d6ne7	綯	tau2	甲
@@ -2983,7 +2978,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 127042	c1yb8	㘝	ngiab7	乙
 127043	s3zgb	攬	nam3	甲
 127044	s3zgb	勒	led8	乙
-127045	s3zgb	攎*	lu2	乙
+127045	s3zgb	攎>	lu2	乙
 127046	q9jq7	攎	lu2	甲
 127047	nwekr	攎衫袖	lu2 sam1 ciu5	甲
 127048	mkxay	攎禾	lu2 vo2	甲
@@ -3105,9 +3100,9 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 127165	zk9pe	牶珠	kion5 zhu1	甲
 127166	1pvfv	牶針	kion5 zhim1	甲
 127167	2mh8e	蠚	ngiog7	甲
-127168	bcxvz	箬子	ngiog7 zii3	甲
-127169	zz8bh	箬魚子	ngiog7 ng2 zii3	甲
-127170	718xf	箬鳥子	ngiog7 diau1 zii3	甲
+127168	bcxvz	蠚子	ngiog7 zii3	甲
+127169	zz8bh	蠚魚子	ngiog7 ng2 zii3	甲
+127170	718xf	蠚鳥子	ngiog7 diau1 zii3	甲
 127171	n7ad2	羯	gied7	甲
 127172	jsb6z	㓾	chi2	甲
 127173	jsb6z	劏	tong1	乙
@@ -3145,8 +3140,8 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 127205	6jjv6	遰	che5	甲
 127206	aesq9	人瘟	ngin2 vun1	甲
 127207	aesq9	傳染病	chon5 ngiam3 piang5	乙
-127208	8y19d	荏	ngen5	甲
-127209	58d3h	荏嗖嗖	ngen5 sio5 sio5	甲
+127208	8y19d	荏>	nem5	甲
+127209	58d3h	荏嗖嗖	nem5 sio5 sio5	甲
 127210	z8z6q	韌牀	ngiun5 cong2	甲
 127211	1j6qv	韌腳	ngiun5 giog7	甲
 127212	wrt43	宕	tong5	甲
@@ -3213,7 +3208,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 127273	m1r9d	消錢	siau1 cien2	甲
 127274	7awp2	消鹽	siau1 iam2	甲
 127275	345ts	亦消食	id8 siau1 shid8	甲
-127276	qn52g	拗等頭	ngau5 den3 teu2	甲
+127276	qn52g	𢳆等頭	ngau5 den3 teu2	甲
 127277	ph79x	走走	zio3 zeu3	甲
 127278	aa20a	走阿等	zio3 a1 den3	甲
 127279	mn9yy	盡走*	cin5 zio3	甲
@@ -4146,7 +4141,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128209	jaqp7	灰塵天	foi1 chin2 tien1	乙
 128210	jaqp7	灰塵泛天	foi1 chin2 pang5 tien1	乙
 128211	3jpmq	沒溶渫碎	mud8 iung2 sab8 sui5	甲
-128212	dhf0t	拗裏噅花	ngau2 li2 fe3 fa1	甲
+128212	dhf0t	拗裏噅瓜	ngau2 li2 fe3 gua1	甲
 128213	yq086	囉裏囉嗦	lo1 li lo1 so1	甲
 128214	yq086	囉囉嗦嗦	lo1 lo1 so1 so1	乙
 128215	4zj9y	橫听㕬	vang5 gin2 gung2	甲
@@ -4169,7 +4164,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128232	m69we	咀咀笡笡	ci5 ci5 cia5 cia5	乙
 128233	2x3j9	響雷公	hiong3 lui2 gung1	甲
 128234	2x3j9	雷公響	lui2 gung1 hiong3	乙
-128235	2x3j9	雷公靐䨻	lui2 gung1 bin5 bang5	乙
+128235	2x3j9	雷公摒嘣	lui2 gung1 bin5 bang5	乙
 128236	7nya4	咚牯𠸑暗	dung2 gu3 siog8 am5	甲
 128237	7nya4	暗摸叮咚	am5 mo1 din2 dung2	乙
 128238	7nya4	暗摸哂嗦	am5 mo1 si1 so1	乙
@@ -4280,7 +4275,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128343	45bcm	羊牸	iong2 cii5	甲
 128344	zyspz	豬牸	zhu1 cii5	甲
 128345	3zvwf	對換	dui5 von5	甲
-128346	6b61v	拗蠻	au5 man2	甲
+128346	6b61v	詏蠻	au5 man2	甲
 128347	7djtq	尖嘴鉗	ziam1 zui3 kiam2	甲
 128348	7djtq	尖啜鉗	ziam1 zhoi5 kiam2	乙
 128349	nv39e	膠鉗	gau1 kiam2	甲
@@ -4639,7 +4634,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128702	07p5v	凍去難頂	dung5 hi5 nan2 din3	甲
 128703	bsxrc	嚇	hag7	甲
 128704	jw4wh	著燒	chog8 shau1	甲
-128705	gtp73	炕比比	hong3 bi3 bi3	甲
+128705	gtp73	*粇比比	hong3 bi3 bi3	甲
 128706	gh2tq	滴穀	did8 gug7	甲
 128707	jycbh	跔	gio1	甲
 128708	qjeen	學行	hog8 hang2	甲
@@ -4731,7 +4726,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128794	ywxqf	打鴨公聲	da3 ab7 gung1 shang1	甲
 128795	r4h0f	打暗摸	da3 am5 mo1	甲
 128796	gtqqm	打嚶咕	da3 ang1 gu2	甲
-128797	84qfq	打拗撬	da3 au5 kiau5	甲
+128797	84qfq	打詏撬	da3 au5 kiau5	甲
 128798	9ss3z	打靶鬼	da3 ba5 gui3	甲
 128799	rnfrz	發大冷	bod7 tai5 lang1	甲
 128800	rnfrz	發冷子	bod7 lang1 zii3	乙
@@ -4893,7 +4888,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128956	ye33b	珰珰濎，命註定	dong2 dong2 din5 miang5 zhu5 tin5	甲
 128957	rk2p3	咚咚跳	dung2 dung2 tiau2	甲
 128958	3q7xe	崠	dung5	甲
-128959	y5q3n	棟樑毋正下三差	dung5 liong2 m2 zhang5 ha1 sam1 ca1	甲
+128959	y5q3n	棟梁毋正下三差	dung5 liong2 m2 zhang5 ha1 sam1 ca1	甲
 128960	7zmh3	溫吞水	vun1 tun1 shui3	甲
 128961	32reb	抔	bud7	甲
 128962	has9n	打挺鵝	da3 ten3 ngo2	甲
@@ -4931,7 +4926,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 128994	qx24g	頭下	teu2 ha5	甲
 128995	qx24g	頭下子	teu2 ha5 zii3	乙
 128996	qx24g	頭一下	teu2 id7 ha5	乙
-128997	x6xhy	箬毛蟲	ngiog7 mau1 chung2	甲
+128997	x6xhy	蠚毛蟲	ngiog7 mau1 chung2	甲
 128998	x6xhy	鬞毛蟲	nung5 mau1 chung2	乙
 128999	p7wd9	異劈	i5 biag7	甲
 129000	cgd83	鞋異喼	hai2 i5 gib8	甲
@@ -6341,7 +6336,6 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130410	q9mdn	陣*	chin5	甲
 130411	ex84h	轉*	zhon3	甲
 130412	ex84h	次*	cii5	乙
-130413	hpbe4	我等人	ngai2 den1 ngin2	甲
 130414	kx7h5	別人家	pied8 ngin2 ga1	甲
 130415	kx7h5	別人	pied8 ngin2	乙
 130416	cfprm	逽隻	lia3 zhag7	甲
@@ -6473,7 +6467,6 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130544	t92ay	篦	bi5	乙
 130545	e2k3t	趯*	diag8	甲
 130546	gpjt2	分*	bun1	甲
-130547	vez15	*哺>	bu2	甲
 130548	h7vgn	發*	bod7	甲
 130549	h7vgn	生*	sang1	乙
 130550	wwp61	發花癲	bod7 fa1 dien1	甲
@@ -6500,7 +6493,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130571	chhs7	胖	pong5	甲
 130572	3yjm0	大炮牯	tai5 pau5 gu3	甲
 130573	3yjm0	大泛鳥	tai5 pang5 diau1	乙
-130574	n77qw	胖穀	pong5 gug7	甲
+130574	n77qw	泛穀	pang5 gug7	甲
 130575	czd4t	浮浮泛泛	peu2 peu2 pang5 pang5	甲
 130576	knb8n	被*湖	pi1 fu2	甲
 130577	62kp0	皮*	pi2	甲
@@ -6573,7 +6566,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130649	8zt7t	轉潤	zhon3 iun5	甲
 130650	2fd4n	窟	fud7	甲
 130651	aqsdd	穴	hied8	甲
-130652	qgrw4	榲	fud8	甲
+130652	qgrw4	核	fud8	甲
 130653	c73jp	吊吊煤	diau5 diau5 moi2	甲
 130654	886ej	火嘭筒	fo3 pang1 tung2	甲
 130655	886ej	嘭火筒	pang1 fo3 tung2	乙
@@ -6678,7 +6671,6 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130756	1h5x9	兩子阿公	liong3 zii3 a1 gung1	甲
 130757	cbj11	啄	dug7	甲
 130758	cbj11	嘴	zui3	乙
-130759	7hzmy	揠	ad7	甲
 130760	dx2hm	踩米	ceb7 mi3	甲
 130761	qsfxd	撿藥	giam3 iog8	甲
 130762	5nhr9	電珠子	tien5 zhu1 zii3	甲
@@ -6705,7 +6697,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130783	j1ezf	大頦	tai5 goi1	甲
 130784	qctrv	投>	teu2	甲
 130785	bvt60	頭趄趄子	teu2 cii1 cii1 zii3	甲
-130786	yx7q4	頭傲傲子	teu2 ngau5 ngau5 zii3	甲
+130786	yx7q4	頭𢳆𢳆子	teu2 ngau5 ngau5 zii3	甲
 130787	vab97	豆箍	teu5 gu1	甲
 130788	y64xf	燂	tam2	甲
 130789	esmya	跡	ziag7	甲
@@ -6786,9 +6778,9 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130870	dsz0b	捋	lod8	甲
 130871	f90hk	子	zii3	甲
 130872	j40tg	搲	ia3	甲
-130873	fcbcq	節*	zied7	甲
-130874	fcbcq	*想*	siong3	乙
-130875	fcbcq	截*	cied8	乙
+130873	fcbcq	節>	zied7	甲
+130874	fcbcq	*鯗>	siong3	乙
+130875	fcbcq	截>	cied8	乙
 130876	f6t7j	耕田	gang1 tien2	甲
 130877	s3ztv	作威	zog7 vui1	甲
 130878	w16jx	做對歲	zo5 dui5 soi5	甲
@@ -6827,7 +6819,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130911	7pfwa	撡	cau5	甲
 130912	fwjhv	撐	cang5	甲
 130913	tnak2	*驃	biau1	甲
-130914	1nz2r	*儠	can5	甲
+130914	1nz2r	*剷	can5	甲
 130915	h6tef	大牙板	tai5 nga2 ban3	甲
 130916	e794k	傞>	sa2	甲
 130917	sk55y	官翠子	guon1 cui5 zii3	甲
@@ -6845,7 +6837,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130930	0jkg6	細拐子	se5 guai3 zii3	乙
 130931	dnjs2	瘦*省	ceu5 sang3	甲
 130932	y15by	細食	se5 shid8	甲
-130933	wq4ky	細叔	se5 shug7	甲
+130933	540dp	細叔	se5 shug7	甲
 130934	sn7x8	柺子	guai3 zii3	甲
 130935	p3jpf	春餃	chun1 giau2	甲
 130936	nsd22	生雞	sang1 ge1	甲
@@ -6876,7 +6868,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 130962	xb87y	送定	sung5 tin5	甲
 130963	tpkv6	雙拈目	sung1 ngiam1 mug7	甲
 130964	bzkrm	絮絮絮絮	si1 si1 si3 si3	甲
-130965	bzkrm	□□□□	nem5 nem5 sho5 sho5	乙
+130965	bzkrm	荏荏嗖嗖	nem5 nem5 sho5 sho5	乙
 130966	5m3cb	嗦	si5	甲
 130967	ymmpm	糯米粄	no5 mi3 ban3	甲
 130968	03wc9	*插>	cab7	甲
@@ -7047,7 +7039,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131137	xbqhq	豪豬箭	hau2 zhu1 zien5	甲
 131138	gmqww	好*	hau3	甲
 131139	rdv2c	屐	kiag8	甲
-131140	0j7wa	想>	siong3	甲
+131140	0j7wa	餱>	heu2	甲
 131141	f10mm	方便	fong1 pien5	甲
 131142	xcnh5	㸊	lad7	甲
 131143	fdqwd	溓雷	liam3 lui2	甲
@@ -7061,7 +7053,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131151	w6fqj	囂啜	hiau1 zhoi5	甲
 131152	dkm15	詏	au5	甲
 131153	4rgt4	挨挨磨磨	ai1 ai1 mo5 mo5	甲
-131154	4rgt4	□□□□	nem5 nem5 sho5 sho5	乙
+131154	4rgt4	荏荏嗖嗖	nem5 nem5 sio5 sio5	乙
 131155	08w63	矮□□子	ai3 dud7 dud7 zii3	甲
 131156	2ykhw	壅	iung1	甲
 131157	2ykhw	埋	mai2	乙
@@ -7119,7 +7111,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131210	qp5y6	射>	sha5	甲
 131211	vdx17	拱	giung3	甲
 131212	jkydq	稈	gon3	甲
-131213	d5pn4	*撽	ngau5	甲
+131213	d5pn4	*𢳆	ngau5	甲
 131214	j6myt	荏	nem5	甲
 131215	xctv8	好*	hau3	甲
 131216	h0dpr	杯子	bui1 zii3	甲
@@ -7267,7 +7259,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131358	7erw7	惡勢	og7 shi5	甲
 131359	x1z2c	相幫	siong1 bong1	甲
 131360	jqaac	耘田	iun2 tien2	甲
-131361	j3aa5	桂竹	ge5 zhug7	甲
+131361	j3aa5	筀竹	ge5 zhug7	甲
 131362	sxbpx	也>	ia1	甲
 131363	y6trk	挑*	diau1	甲
 131364	n0sng	疑狐	ngi2 fu2	甲
@@ -7612,7 +7604,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131703	dy1kt	蹠河垻行	zha5 ho2 ba5 hang2	乙
 131704	yfc51	蹠路行	zha5 lu5 hang2	甲
 131705	9nr5w	蹠*	zha5	甲
-131706	nc00d	蹠佢轉	zha5 zhon3	甲
+131706	nc00d	蹠佢轉	zha5 gi2 zhon3	甲
 131707	608ce	蹠溪上	NULL	甲
 131708	4qg68	改番薯	NULL	甲
 131709	x2zkj	改薑	NULL	甲
@@ -7651,7 +7643,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 131743	7bw4j	做*	zo5	甲
 131744	gss94	拂*	fid7	甲
 131745	gss94	㘉*	zied8	乙
-131746	1t0xz	想*	siong3	甲
+131746	1t0xz	想>	siong3	甲
 131747	p0tq1	久	NULL	甲
 131748	zt3kv	短*	don3	甲
 131749	ah7kt	闊*	kuad7	甲
@@ -7880,7 +7872,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 168620	1zvcc	皺毛	ziu5 mau1	甲
 168625	6bxhh	平頭	piang2 teu2	甲
 168634	xbd9z	電毛	tien5 mau1	甲
-168650	eb1cs	交橫嘰架	gau1 vang2 gi5	乙
+168650	eb1cs	交橫嘰架	gau1 vang2 gi5 ga5	乙
 168652	48x5h	*迮*埞	ca5 tang5	乙
 168658	48x5h	霸位	ba5 vui5	乙
 168686	m832g	尞	liau5	甲
@@ -7958,7 +7950,7 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 258530	nag0t	遰去哪都淨係	che5 hi5 nai3 du1 ciang5 he5	
 258533	t7yt2	遰蟻公	che5 ngie5 gung1	甲
 258534	t7yt2	惹蟻公	ngia1 ngie5 gung1	乙
-258536	6t6ww	行成	hong2 chang2	甲
+258536	6t6ww	行成	hang2 chang2	甲
 258538	e9gd7	成家	shang2 ga1	甲
 258547	ckx3w	*頂鐘子	din3 dung1 zii3	甲
 258552	er4f5	啲正	dag8 zhang1	甲
@@ -7977,3 +7969,188 @@ id	entry_lemma_key	hanzi	pinyin	COALESCE(freq_grade,'')
 258894	pbbpa	沊味	dem5 mui5	甲
 258899	r9va7	沊地	dem1 ti5	乙
 258900	y5z6t	哀哉之吶	ai5 dai22 zii0 na35	甲
+258901	bxyzv	大䄛	tai5 lau1	甲
+258913	vjmvy	晚姑	man1 gu1	乙
+258917	d02wa	晚妹	man1 moi5	甲
+258927	5hmj0	大姑	tai5 gu1	甲
+258935	fp45x	貓徙竇	miau5 sai3 deu5	甲
+258941	q69ne	遐兜	gai2 deu1	甲
+258943	jb0q2	羊肉酒	iong2 ngiug7 ziu3	甲
+258945	g0syd	䊦子粄	ed7 zii3 ban3	甲
+258951	8q6h9	*滯>	che5	乙
+258952	mb6dd	糍粑	ci2 ba1	甲
+258956	xrb2p	輾㷮	zhen3 zau1	甲
+258958	5eb8h	觸>	chug7	甲
+258966	gtp73	㷮*粇*粇	zau1 hong3 hong3	乙
+258969	41fnz	*粇	hong3	甲
+258971	hr4t7	*粇味	hong3 mui5	甲
+258976	82030	臭*粇	chiu5 hong3	甲
+258979	h2j04	羊角豆	iong2 gog7 teu5	甲
+258981	yg49j	臭水牯	chiu5 shui3 gu3	甲
+258986	0jzms	糠耳	hong1 ngi3	甲
+258992	ttvwv	番匏花	fan1 pu2 fa1	甲
+258994	dfsxf	㷮掿掿	zau1 ngia5 ngia5	甲
+258995	dfsxf	㷮欶欶	zau1 sog7 sog7	乙
+289625	s5gak	鵝卵石	ngo2 lon3 shag8	
+289627	twt5f	前生人	cien2 sen1 ngin2	
+289629	wcx0b	下生人	ha5 sen1 ngin2	
+289631	b0y43	打禾	da3 vo2	
+289633	k8pzk	鞭子	bin1 zii3	
+289635	2hwqd	種麥	zhung5 mag8	
+289637	vg7ar	粽子葉	zung5 zii3 iab8	甲
+289639	a9578	芒子	miong2 zii3	
+289641	3nnnm	細牛子	se5 ngiu2 zii3	
+289643	rmpte	肉豬	ngiug7 zhu1	
+289645	6br8p	下斗	ha3 deu3	
+289647	sqw0s	鬥	deu5	
+289649	7zwem	豹虎	bau5 fu3	
+289651	0wy1h	野東西	ia1 dung1 si1	
+289653	sv668	扲	kiam2	
+289655	z8kd3	叼	diau1	
+289657	a4ts8	蜂子	fung1 zii3	
+289659	zvmfe	螺子	lo2 zii3	
+289661	rfn5v	黃鱔	vong2 shen1	
+289663	kx6ty	搉門	kog7 mun2	
+289665	bgxs1	盾子	dun3 zii3	
+289667	35maw	撿瓦	giam3 nga3	
+289669	8xrm9	結牆	gied7 siong2	
+289671	bdnra	打竈頭	da3 zau5 teu2	
+289673	3kmn4	蓆子	ciag8 zii3	
+289675	fkze2	絎	hang2	
+289677	27kt1	酒杯	ziu3 bui1	
+289679	b6trf	菸筒棍	ien1 tung2 gun5	
+289681	9p0fm	菸屎	ien1 shi3	
+289683	y169s	蓑衣	so1 i1	
+289685	ygwt3	家私	ga1 sii1	
+289687	vwcvp	剪布	zien3 bu5	
+289689	a57ay	扎	zab7	
+289691	x8h90	烏布	vu1 bu5	
+289693	s9pzd	草帽	cau3 mau5	
+289695	en3jd	燙斗	tong5 deu3	
+289697	egpv4	炆飯	mun1 fan5	
+289699	w8txv	飯湯	fan5 tong1	
+289701	pbrqw	食飯	shid8 fan5	
+289703	wap5m	食滾水	shid8 gun3 shui3	
+289705	xpk7w	食菸	shid8 ien1	
+289707	m73j2	撈飯	lau1 fan5	
+289709	gb1cd	豆腐乳	teu5 fu5 i3	
+289711	jkt1a	酒糟	ziu3 zau1	
+289713	21bvw	討新婦	tau3 sim1 kiu1	
+289715	ph2d0	接生	ziab7 sen1	
+289717	ygb8f	妖怪	iau1 guai5	
+289719	tyk8z	做好事	zo5 hau3 sii5	
+289721	y80y6	耳屎	ngi3 shi3	
+289723	sz3sb	皺眉頭	ziu5 mi2 teu2	
+289725	6mdyn	嬭	nen5	
+289727	gjb3e	箕	gi1	
+289729	e1dv5	腳底下	giog7 dai3 ha1	
+289731	ba7xf	作嘔	zog7 eu3	
+289733	fe9jm	出麻	chud7 ma2	
+289735	k0qzr	氣□	hi5 hag8	
+289737	30pyf	青光眼	ciang1 guong1 ngien3	
+289739	bpj92	斜眼子	cia2 ngien3 zii3	
+289741	9nxhe	爆眼子	bau5 ngien3 zii3	
+289743	13kzd	□	boi3	
+289745	4fyft	扽	dun5	
+289747	gp4e2	醫病	i1 piang5	
+289749	yq4sj	藥散	iog8 san3	
+289751	axvnr	撮子賊	cod7 zii3 ced8	
+289753	9xn0h	生疏人	sang1 sii1 ngin2	
+289755	hk77p	細俫子	se5 lai5 zii3	
+289757	6rgjj	外孫女	ngoi5 sun1 ng3	
+289759	f89qh	外甥女	ngoi5 sang1 ng3	
+289761	44y2b	侄女	chid7 ng3	
+289763	93jm7	兩子阿爸	liong3 zii3 a1 ba1	
+289765	bc0k8	兩兄弟	liong3 hiung1 ti5	
+289767	9yx2r	堂姊妹	tong2 zi3 moi5	
+289769	daxcm	表姊妹	biau3 zi3 moi5	
+289771	f015c	輩數	bui5 sii5	
+289773	551jx	頭名	teu2 miang2	
+289775	25d5x	尾名	mui1 miang2	
+289777	hnmm8	細刀子	se5 dau1 zii3	
+289779	d05dy	撳釘	kim5 dang1	
+289781	ezyqp	會打	voi5 da3	
+289783	3t0dd	吹牙簫	choi1 nga2 siau1	
+289785	1ss7g	放紙鷂子	fong5 zhi3 iau5 zii3	
+289787	xd9we	拿牌	na1 pai2	
+289789	1gz01	嘟嘟	du5 du5	
+289791	8j99r	鋸	gi5	
+289793	xe3g1	刮	guad7	
+289795	vtpm2	斟	zhim1	
+289797	vxgc6	□	kag8	
+289799	w7r6s	剪	zien3	
+289801	yp0vn	刨	pau2	
+289803	h5thy	刻	ked7	
+289805	47cvt	戳	ciog7	
+289807	5ma4v	□	pai1	
+289809	kwn78	楔	siab7	
+289811	sj0jq	撲	pog7	
+289813	m02ar	□	con5	
+289815	gvn9e	擘	bag7	
+289817	tajy8	舀	iau3	
+289819	pvg6w	戢	zab7	
+289821	keekv	試	chi5	
+289823	3353s	敆	gab7	
+289825	vqsz8	分	bun1	
+289827	f4sct	頂得	din3 ded7	
+289829	ewq9t	偷懶	teu1 lan1	
+289831	eq84k	供	giung5	
+289833	2dnjz	講夢話	gong3 mung5 fa5	
+289835	9fawa	調等來	tiau5 den3 loi2	
+289837	ec22q	輪等來	lin2 den3 loi2	
+289839	4h7b3	□	pad8	
+289841	m9yrh	熰	eu5	
+289843	hwgmq	打寒□	da3 hon2 zun1	
+289845	ca634	抹身	mad8 shin1	
+289847	w4pms	糴米	tab8 mi3	
+289849	35aer	難為你	nan2 vi2 ngi2	
+289851	7g7f3	撞	chong5	
+289853	vct69	解勸	ge3 kien5	
+289855	gg7sx	搭啜	dab7 zhoi5	
+289857	y4j0j	喝	hod7	
+289859	gkwq1	唆	so1	
+289861	w771a	鳥戳	diau1 cog7	
+289863	z9fy8	做嬌	zo5 giau1	
+289865	vah2h	詐戇	za5 ngong5	
+289867	gpsbf	念得	ngiam5 ded7	
+289871	swvdz	煩	fan2	
+289873	mv7mc	輕平	kiang1 pin2	
+289875	wkbma	眼餱餱	ngien3 heu2 heu2	甲
+289877	gtvwy	毋盼得	m2 pan5 ded7	
+289879	84t23	辣辣滾	lad8 lad8 gun3	
+289881	666bf	□	gug7	
+289883	abnxf	擉人	ciug7 ngin2	
+289885	9p2qm	□人	im5 ngin2	
+289887	4wpdd	熝人	lug8 ngin2	
+289889	bk0yk	□酸	i5 son1	
+289891	t1c42	好紅	hau3 fung2	
+289893	m2ncv	釅	ngiam2	
+289896	xsxt1	毋好做	m2 hau3 zo5	
+289898	69wf7	□□子	iog8 pe3 zii3	
+289900	6p2h4	酥	sii1	
+289902	4nq6e	論隻	lun5 zhag7	
+289904	53bcn	正	zhang5	
+289906	nfcvs	靜	cin5	
+289908	628y9	陰涼	im1 liong2	
+289910	sqygh	生	sang1	
+289912	wra25	穩	vun3	
+289914	x9jaa	一下	id7 ha5	
+289916	h69dm	自絡	cii5 liu5	
+289918	ba0hh	正有	zhang5 iu1	
+289920	gd4yt	正好	zhang5 hau3	
+289922	5qvz3	好在	hau3 cai5	
+289924	rm6tz	偏偏	pien1 pien1	
+289926	0kcex	自細	cii5 se5	
+292553	d7zrh	幎	miang1	甲
+292583	yws1h	*粇	hong3	甲
+292586	gtp73	*粇鋸鋸	hong3 gi5 gi5	甲
+292587	qaxh5	繃鯗	bang1 siong3	甲
+292589	wkbma	羨慕	sien3 mu5	乙
+292590	3n3jf	斷鯗	ton1 siong3	乙
+292591	dv46c	𫣆	en1	甲
+292592	dv46c	𫣆兜傞	en1 deu1 sa2	乙
+292593	dv46c	𫣆兜人	en1 deu1 ngin2	乙
+292595	f6e2w	咘	bu2	甲
+292599	fr63n	男咘晴，女咘雨	nam2 bu2 ciang2 ng3 bu2 i3	甲
+292603	vg7ar	箬葉	ngiog7 iab8	乙
+292605	x30d7	背	boi5	乙

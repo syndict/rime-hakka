@@ -17,16 +17,19 @@ BAR_HEIGHT = 54
 COMMENT_HEIGHT = BAR_HEIGHT - 28
 # 左端主按鈕、右端按鈕定寬；中間各鈕寬寫 -1（MATCH_PARENT），
 # Flexbox 不換行時按 flex_shrink 1 平均收縮，等於平分中間的寬度。
-# 411dp 寬時中間每格約 (411-2×68)/4≈69dp，與兩端 68dp 相近，圖標看起來等距。
-EDGE_WIDTH = 68
+# 2026-12-27 加簡繁、拼音方案兩鈕後共 8 鈕：兩端 68→50、圖標留白 15→12（留白是四邊同值，
+# 360dp 窄屏中間每格只剩 (360-100)/6≈43dp，留白 15 圖標會縮到 13dp）。411dp 寬時中間每格約 52dp。
+EDGE_WIDTH = 50
+ICON_PAD = 12
 
 
 def tool_bar():
     h = BAR_HEIGHT
     return f"""# 候選欄工具條（無編碼時顯示；仿 Gboard）：
-# 由左到右＝設置、emoji、光標左右移動（兩格寬的一個膠囊，按住連續移動）、剪貼板、收起鍵盤，均勻鋪滿。
+# 由左到右＝設置、簡繁、emoji、光標左右移動（兩格寬的一個膠囊，按住連續移動，在正中）、剪貼板、拼音方案、收起鍵盤，均勻鋪滿。
 # Trime 3.3.13：primary_button 固定在最左；buttons 第 1 個固定在最右，其餘從右向左排。
-# 原本的簡繁、全半角、編輯鍵盤按鈕都撤掉。⚙ 點開設置頁（腔調、客家話鍵盤、App 設置），長按直接開 App 設置。
+# 原本的全半角、編輯鍵盤按鈕撤掉；簡繁 2026-12-27 用戶要回來（切方案 simplification，default.yaml save_options 記住）。
+# 拼音方案鈕打開網站 /bpmf（通用客拼方案表，可查），要聯網。⚙ 點開設置頁（腔調、客家話鍵盤、App 設置），長按直接開 App 設置。
 tool_bar:
   button_spacing: 0 # 間距為 0，靠各鈕平分寬度做出等距
   button_font: iconfont.ttf
@@ -42,7 +45,7 @@ tool_bar:
     foreground:
       style: "ic@cog_outline"
       normal: candidate_text_color
-      padding: 15
+      padding: {ICON_PAD}
     action: Keyboard_settings # 點＝設置頁 meihui_settings（⚙ 是整個輸入法的設置選單，腔調只是其中一項）
     long_press_action: Settings # 長按＝輸入法 App 設置
   hide_button: &hide_button
@@ -51,7 +54,7 @@ tool_bar:
     foreground:
       style: "ic@keyboard_close"
       normal: candidate_text_color
-      padding: 15
+      padding: {ICON_PAD}
     action: Hide
   emoji_button: &emoji_button
     size: [-1, {h}]
@@ -59,7 +62,7 @@ tool_bar:
     foreground:
       style: "ic@emoticon_outline"
       normal: candidate_text_color
-      padding: 15
+      padding: {ICON_PAD}
     action: liquid_keyboard_emoji
   clipboard_button: &clipboard_button
     size: [-1, {h}]
@@ -67,7 +70,7 @@ tool_bar:
     foreground:
       style: "ic@clipboard_text_outline"
       normal: candidate_text_color
-      padding: 13 # 這個圖標字面比 ⚙ ☺ 小，留白少一點才一樣大
+      padding: {ICON_PAD - 2} # 這個圖標字面比 ⚙ ☺ 小，留白少一點才一樣大
     action: liquid_keyboard_clipboard # option 必須用英文值 clipboard
   # 光標模塊：一整個膠囊（2026-12-20 用戶：不要分成兩塊）。左右仍是兩個鈕（Left／Right 是 repeatable，按住連續移動），
   # 中間不留縫；corner_radius 負數＝只圓外側半邊（引擎補丁 Kewen.toolCorners：−20 圓左邊、−1020 圓右邊）。
@@ -100,8 +103,28 @@ tool_bar:
       normal: candidate_text_color
       padding: 10
     action: Right
-  # 從右向左：收起（最右）、剪貼、→、←、emoji
-  buttons: [ *hide_button, *clipboard_button, *cursor_right_button, *cursor_left_button, *emoji_button ]
+  # 簡繁：鍵面顯示現在的字（繁＝出繁體、简＝出簡體），點一下切換
+  simp_button: &simp_button
+    size: [-1, {h}]
+    background: *bar_bg
+    foreground:
+      option_styles: ["繁", "简"]
+      font_size: 18
+      normal: candidate_text_color
+      padding: 6
+    action: Kewen_simp
+  # 拼音方案：打開網站拼音方案表
+  pinyin_button: &pinyin_button
+    size: [-1, {h}]
+    background: *bar_bg
+    foreground:
+      style: "拼"
+      font_size: 18
+      normal: candidate_text_color
+      padding: 6
+    action: Kewen_pinyin
+  # 從右向左：收起（最右）、拼音方案、剪貼、→、←、emoji、簡繁（2026-12-27 用戶：← → 仍在正中，拼放右邊；左右各三鈕）
+  buttons: [ *hide_button, *pinyin_button, *clipboard_button, *cursor_right_button, *cursor_left_button, *emoji_button, *simp_button ]
 
 """
 
@@ -257,12 +280,12 @@ def symbol_pages():
         keys += [sym_key(c) for c in r3]
         keys.append(f"      - {{click: BackSpace, width: 15, {FN}}}")
         keys += [
-            f"      - {{click: Keyboard_default, width: 15, key_text_size: \"15\", key_back_color: num, key_text_color: ntb, round_corner: 50, hilited_key_back_color: gnb, hilited_key_text_color: tgn}}",
+            f"      - {{click: Keyboard_default, width: 15, key_text_size: \"15\", key_back_color: num, key_text_color: ntb, hilited_key_back_color: gnb, hilited_key_text_color: tgn}}",
             f"      - {{click: {yq(left)}, {FN}}}",
             f"      - {{label: \"123\", click: Keyboard_number, key_text_size: \"15\"}}",
             "      - {click: space1, width: 40, key_text_size: \"15\"}",   # 底排文字鍵一律 15（不寫會吃長標籤 22）
             f"      - {{click: {yq(right)}, {FN}}}",
-            "      - {click: Return, width: 15, key_back_color: benter, key_text_color: tenter, round_corner: 50, hilited_key_back_color: benter, hilited_key_text_color: tenter}",
+            "      - {click: Return, width: 15, key_back_color: benter, key_text_color: tenter, hilited_key_back_color: benter, hilited_key_text_color: tenter}",
         ]
         out.append(f"  {page['id']}:\n    name: {page['name']}\n    ascii_mode: {page['ascii']}\n"
                    f"    label_transform: none\n    width: 10\n    height: 50\n    keys:\n" + "\n".join(keys) + "\n")

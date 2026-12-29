@@ -1,8 +1,8 @@
 # 梅惠客家話 Rime 輸入方案
 
-使用通用客拼（不打聲調），附安卓版“客文輸入法”（介紹與下載：https://www.syndict.com/shurufa ）。
+使用通用客拼（調號可打可不打），附安卓版“客文輸入法”（介紹與下載：https://www.syndict.com/shurufa ）。
 
-- **進度**：已完成9100個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標45萬通語詞，歡迎愛好者加入協作。
+- **進度**：已完成9200個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標45萬通語詞，歡迎愛好者加入協作。
 - **拼音**：可參考本倉庫的《通用客拼》`syndict-hakka-general-pinyin-2021.pdf` 及 https://syndict.com/bpmf 。
 - **方言詞**：來自梅惠客家話詞表（Meizhou–Huizhou Hakka Wordlist），網站實時更新，歷史見 https://zenodo.org/records/24754884 。
 - **方言**：詞表默認使用梅惠參考音，音系來自梅州市豐順縣北部、梅縣區南部，廣收梅州、河源、珠三角一帶詞彙（音系：https://syndict.com/bpmf?s=kejia ）。
@@ -32,7 +32,11 @@ rime install syndict/rime-hakka --deploy --frontend auto
 
 ## 打法
 
-- 通用客拼，不打聲調：“我”打 `ngai`，“水”打 `shui`。
+- 通用客拼，不打聲調：“我”打 `ngai`，“水”打 `shui`。候選旁的注音帶八調號（`ngai2`；1 陰平 2 陽平 3 上 5 去 7 陰入 8 陽入）。
+- 也可以在音節後打調號，只出那個調的字：`ngai2` 出“我”，`ngai3` 出“哪”；打不打、打幾個都行（`ngai2mhe`）。安卓版在設置 → 調號 打開，鍵盤多一排調號鍵。
+  可選六調（去聲不分陰陽）或七調（陸河型，陰去、陽去分開；按漢字音典陸河、臺灣海陸腔逐字定，音典沒收的字兩個都認），調號寫成八調號（1 2 3 5 7 8，七調陽去 6）或順序號（六調 1–6、七調 1–7），候選注音跟着用同一套。
+  電腦版直接用 `meihui_hakka_t6`（或 `_t7`）方案就能打數字調號；調號寫法改用戶目錄 `meihui_accent.txt` 的 `Y=`（1 七調）、`N=`（1 順序號）。
+- 九宮格（安卓版設置 → 鍵盤）：2–9 打字母、1 分音節，上面顯示候選的拼音；也有帶調號鍵的版本。
 - `r` `j` `q` `x` 也可以分別當 `ng` `zh` `ch` `sh` 打：“我”打 `rai`，“水”打 `xui`。按回車上屏的是打的字母本身，句中夾英文（如 right）直接打完按回車。
 - 韻尾 `ng` 也可以打 `r`：“上”打 `xor`，“用”打 `iur`。
 - 簡拼：每個音節只打頭一個字母（`zh` `ch` `sh` 也可打兩個）也出候選，如 `k` 出“看”；單打 `z` `c` `s` 仍先出 `zii` `cii` `sii` 的字。
@@ -59,9 +63,9 @@ rime install syndict/rime-hakka --deploy --frontend auto
 
 ## 詞庫
 
-- 梅州詞 9,158 個（`meihui_hakka_meizhou.dict.yaml`）：薪典梅州詞表（`data/meihui_forms.tsv`、`data/meizhou_forms.tsv`），讀音用梅惠拼寫。常用度按釋義判斷（`data/site_word_level.tsv`、`data/meizhou_word_level.tsv`），和八股文次數取大，與自動注音詞同一尺度排先後。
-- 惠陽詞 20,679 個（薪典惠陽詞表，讀音摺合成梅惠聲，如 手 siu→shiu、過 go→guo；無 mau 等沒有對應的保留惠陽讀法），另成 `meihui_hakka_huiyang.dict.yaml`，默認啓用；常用度見 `data/huiyang_word_level.tsv`，和網站詞同一尺度（4、5 級人工看過，其餘按釋義詞頻自動估）。
-- 其餘詞形來自明月拼音（含八股文 essay.txt），按梅州詞表和梅惠字表自動注音，共 453,199 個詞，維持繁體。
+- 梅州詞 9,299 個（`meihui_hakka_meizhou.dict.yaml`）：薪典梅州詞表（`data/meihui_forms.tsv`、`data/meizhou_forms.tsv`），讀音用梅惠拼寫。常用度按釋義判斷（`data/site_word_level.tsv`、`data/meizhou_word_level.tsv`），和八股文次數取大，與自動注音詞同一尺度排先後。
+- 惠陽詞 20,672 個（薪典惠陽詞表，讀音摺合成梅惠聲，如 手 siu→shiu、過 go→guo；無 mau 等沒有對應的保留惠陽讀法），另成 `meihui_hakka_huiyang.dict.yaml`，默認啓用；常用度見 `data/huiyang_word_level.tsv`，和網站詞同一尺度（4、5 級人工看過，其餘按釋義詞頻自動估）。
+- 其餘詞形來自明月拼音（含八股文 essay.txt），按梅州詞表和梅惠字表自動注音，共 453,156 個詞，維持繁體。
 - 多音字暫按詞表加權和釋義自動取音，**尚未完成人工審音**。
 
 ## 授權

@@ -25,4 +25,6 @@ patch_engine.sh 把應用 ID 從 `com.osfans.trime` 換成 `com.syndict.kewen`�
 - 底排語言鍵客→普→英→客：鍵送快捷鍵給 `meihui_accent_processor.lua`，由它 `apply_schema` 切方案（排在 ascii_composer 前，英文狀態也收得到），再補一個 `Keyboard_default` 讓 Trime 換回該方案的鍵盤。
 - 頂欄 ⚙／長按空格 → 設置頁 `meihui_settings`：腔調設置、客家話鍵盤（存設置項 k）、App 設置。一姨影讀 r 改存設置項 r，舊方案 `meihui_hakka_r` 撤了。
 - Trime 怪癖：西文（ascii）鍵盤、沒寫 `ascii_mode: 0` 的鍵盤，鍵面顯示**動作**的 label 而不是鍵自己的 label，所以語言鍵、空格各用自己的動作（`Lang_*`、`Space_*`）。
+- 頂欄天氣（engine/Weather.java）：設置頁“天氣”勾了，頂欄“拼”那格天氣、溫度、溼度每 4 秒輪流（如“陰”→“8°C”→“87%”），點它開天氣對話框（內有“拼音方案”）。手機大致位置（網絡→fused→GPS，取到小數一位），直接查 Open-Meteo（開源、免金鑰、CC BY 4.0），30 分鐘一次，數據超 3 小時換回“拼”。模擬器沒有網絡定位，要 `adb emu geo fix 經 緯`。
+- 功能鍵（?123、回車、返回）圓角同其他鍵（底本 round3 由 50 改 8，build_theme.py）。
 - 回車、Shift、退格用主題圖標字體（Community Material Design Icons 7.0.96，`ic@名稱`＝`cmd_名稱`）。

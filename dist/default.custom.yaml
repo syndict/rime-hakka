@@ -4,4 +4,17 @@ patch:
     - schema: meihui_hakka
     - schema: meihui_hakka_k
     - schema: meihui_putong
+    - schema: meihui_putong_9
+    - schema: meihui_hakka_t6
+    - schema: meihui_hakka_t7
+    - schema: meihui_hakka_k_t6
+    - schema: meihui_hakka_k_t7
     - schema: meihui_mix
+    - schema: meihui_mix_t6
+    - schema: meihui_mix_t7
+    - schema: meihui_hakka_9
+    - schema: meihui_hakka_9_t6
+    - schema: meihui_hakka_9_t7
+    - schema: meihui_mix_9
+    - schema: meihui_mix_9_t6
+    - schema: meihui_mix_9_t7

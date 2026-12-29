@@ -778,6 +778,10 @@ public final class Kewen {
         if (appCtx == null) appCtx = v.getContext().getApplicationContext();
         maybeCheck();
         badgeGear(v);
+        try {
+            Weather.tick(v);   // 頂欄“拼”換成天氣、溫度、溼度輪流（設置頁“天氣”）
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void loadCheck() {

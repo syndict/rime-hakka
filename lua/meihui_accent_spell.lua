@@ -3,7 +3,8 @@ local state = require("meihui_accent_state")
 local display = state.display
 
 -- 本腔讀音可以怎麼打；每種打法配一個注音（shows）：簡寫、26 鍵照本音注，兩讀都能打的注用戶打的那個
-local function spellings(x, o, r, xau)
+-- t9：九宮格不要 26 鍵的 r j q x 代打、韻尾 r
+local function spellings(x, o, r, xau, t9)
   local d = display(x, r)
   local list, shows = {x}, {d}
   local function add(v, w) list[#list + 1] = v; shows[#shows + 1] = w end
@@ -27,6 +28,7 @@ local function spellings(x, o, r, xau)
     local rest = y:match("^ngu([aoe].*)$")
     if rest then add("ng" .. rest, "ng" .. rest) end
   end
+  if t9 then return {list = list, shows = shows} end
   -- 26 鍵的 r j q x（ng zh ch sh）
   n = #list
   for k = 1, n do

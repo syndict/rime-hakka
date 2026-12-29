@@ -25,10 +25,14 @@ for f in "$BT/zipalign" "$BT/apksigner" "$KS" "$APK"; do
 done
 
 # 方案（客家話 26 鍵／自定義鍵盤、普通話）、詞庫、普通話旁注表、滑行音節表、詞表版本號（App 內“更新詞表”比新舊用）、Lua、授權；gen.py 產生多少個方案就帶多少個
-FILES=($(cd "$DIST" && ls meihui_*.schema.yaml) meihui_hakka.dict.yaml $(cd "$DIST" && ls meihui_hakka_*.dict.yaml) meihui_putong_note.txt meihui_glide.txt meihui_dict_version.txt $(cd "$DIST" && ls lua/meihui_*.lua) LICENSE-luna-pinyin.txt)
+FILES=($(cd "$DIST" && ls meihui_*.schema.yaml) meihui_hakka.dict.yaml $(cd "$DIST" && ls meihui_hakka_*.dict.yaml) meihui_putong_note.txt meihui_glide.txt meihui_qu.txt meihui_dict_version.txt $(cd "$DIST" && ls lua/meihui_*.lua) LICENSE-luna-pinyin.txt)
 
 echo "[1/5] 生成主題、同步 dist → user/、apk-assets/"
 python3 "$HERE/theme/build_theme.py"
+# 頂欄“拼”的梅惠參考音表（App 內 PinyinTable 開）：從網站拼音資料重新生成；沒有 node 就沿用舊檔
+NODE="$(command -v node || ls /opt/homebrew/opt/node@24/bin/node 2>/dev/null)"
+if [ -n "$NODE" ]; then "$NODE" "$HERE/pinyin/make_pinyin_page.mjs"; else echo "  沒有 node：kewen_pinyin.html 沿用舊檔"; fi
+[ -f "$HERE/apk-assets/assets/kewen_pinyin.html" ] || { echo "缺 apk-assets/assets/kewen_pinyin.html"; exit 1; }
 # dist 已沒有的腔調方案（組合改過）從 user/、apk-assets/ 和 checksums 清掉
 for d in "$HERE/user" "$ASSETS/shared"; do
   for f in "$d"/meihui_*.schema.yaml "$d"/meihui_*.dict.yaml "$d"/meihui_accent.yaml; do   # meihui_accent.yaml 已撤（i／r 改存設置）；dict：清掉舊檔名
@@ -65,7 +69,7 @@ data = json.loads(path.read_text(encoding="utf-8"))
 files = data["files"]
 # 新加的檔（各腔調方案等）也要登記，Trime 只複製清單裏有的
 for p in sorted(root.rglob("*")):
-    if p.is_file() and p.name not in ("checksums.json", "meihui_app_version.txt"):
+    if p.is_file() and p.name not in ("checksums.json", "meihui_app_version.txt", "kewen_pinyin.html"):
         files.setdefault(str(p.relative_to(root)), "")
 for key in list(files):
     p = root / key
@@ -94,7 +98,7 @@ VER_NAME="$(tr -d '[:space:]' < "$HERE/VERSION")"
 APK_VER_NAME="$("$BT/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
 [ "$VER_NAME" = "$APK_VER_NAME" ] || { echo "APK 的 versionName 是 $APK_VER_NAME，VERSION 是 $VER_NAME：先跑 ./patch_engine.sh"; exit 1; }
 echo "$VER_NAME ${BUILD_ID:-$(date +%Y%m%d-%H%M)}" > "$HERE/apk-assets/assets/meihui_app_version.txt"
-(cd "$HERE/apk-assets" && zip -q -X "$WORK/unsigned.apk" assets/meihui_app_version.txt assets/checksums.json assets/rime/trime.custom.yaml assets/rime/default.custom.yaml assets/shared/trime.yaml $(ls assets/rime/backgrounds/*.png) \
+(cd "$HERE/apk-assets" && zip -q -X "$WORK/unsigned.apk" assets/meihui_app_version.txt assets/kewen_pinyin.html assets/checksums.json assets/rime/trime.custom.yaml assets/rime/default.custom.yaml assets/shared/trime.yaml $(ls assets/rime/backgrounds/*.png) \
   $(for f in "${FILES[@]}"; do echo "assets/shared/$f"; done))
 "$BT/zipalign" -f -p 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 

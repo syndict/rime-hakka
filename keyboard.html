@@ -3,82 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>網頁試打 · 薪典客文輸入法</title>
+<title>客家話輸入法網頁試打 - 薪典客文輸入法</title>
+<meta name="description" content="在線試打梅惠客家話客拼，支援全拼、簡拼及整句輸入。使用薪典客文輸入法詞表，可切換 26 鍵與薪典極速客鍵。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.syndict.com/shurufa/shida">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.syndict.com/shurufa/shida">
+<link rel="alternate" hreflang="en" href="https://www.syndict.com/shida-en.html">
+<link rel="alternate" hreflang="x-default" href="https://www.syndict.com/shurufa/shida">
+<meta property="og:type" content="website">
+<meta property="og:title" content="客家話輸入法網頁試打 - 薪典客文輸入法">
+<meta property="og:description" content="在線試打梅惠客家話客拼，支援全拼、簡拼及整句輸入。使用薪典客文輸入法詞表，可切換 26 鍵與薪典極速客鍵。">
+<meta property="og:url" content="https://www.syndict.com/shurufa/shida">
+<script>
+try {
+  const theme = localStorage.getItem('syndict-shida-theme')
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+} catch {}
+</script>
 <link rel="icon" href="/favicon.ico">
 <!-- 左右邊距、卡片圓角、連結紅色和 /shurufa、/shuru/ 一致（main 720／20px，手機 16px）。由 make_shida.py 生成（模板 shida.tpl.html），請勿手改。出字邏輯照 App：默認腔調的打法、簡拼、整句；詞庫 shida.dict.gz。 -->
 <style>
+:root{color-scheme:light;--page:#fcfcfc;--ink:#0d0d0d;--muted:#5d5d5d;--link:#b23a2c;--key:#f4f4f4;--key-ink:#3a3a3a;--selected:#ececec;--surface:#fff;--hint:#a3a3a3;--accent:#c44536;--divider:#f0f0f0;--key-hint:#6b6b6b;--selected-hover:#e4e4e4;--action:#fae6e1;--pressed:#d6d6d6;--action-pressed:#f3d3ca;--alternate-key:#e0907f;--footer:#8f8f8f}
+:root[data-theme="dark"]{color-scheme:dark;--page:#171717;--ink:#f4f1ef;--muted:#c4bfbb;--link:#f5a798;--key:#292929;--key-ink:#ded9d6;--selected:#363333;--surface:#202020;--hint:#a8a29e;--accent:#f5a798;--divider:#343131;--key-hint:#c2bab6;--selected-hover:#423d3a;--action:#482b25;--pressed:#504947;--action-pressed:#603b32;--alternate-key:#eca596;--footer:#a8a29e}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#171717;--ink:#f4f1ef;--muted:#c4bfbb;--link:#f5a798;--key:#292929;--key-ink:#ded9d6;--selected:#363333;--surface:#202020;--hint:#a8a29e;--accent:#f5a798;--divider:#343131;--key-hint:#c2bab6;--selected-hover:#423d3a;--action:#482b25;--pressed:#504947;--action-pressed:#603b32;--alternate-key:#eca596;--footer:#a8a29e}}
+
 *{box-sizing:border-box;corner-shape:superellipse(2)}
-body{margin:0;background:#fcfcfc;color:#0d0d0d;font:15px/1.75 "OPPO Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.75 "OPPO Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-a{color:#b23a2c;text-decoration:none}
+a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 h1{font:600 28px/1.3 "Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;margin:0 0 6px}
-.sub{color:#5d5d5d;margin:0 0 20px}
-footer a{color:#5d5d5d}
-.try{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;color:#5d5d5d}
-.try button{font-size:13px;padding:2px 10px;border:0;border-radius:999px;background:#f4f4f4;color:#3a3a3a;cursor:pointer}
-.try button:hover{background:#ececec}
-.phone{background:#fff;border:1px solid #ececec;border-radius:20px;box-shadow:0 0 28px 0 rgba(0,0,0,.05);overflow:hidden}
+.sub{color:var(--muted);margin:0 0 20px}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.try button{font-size:13px;padding:2px 10px;border:0;border-radius:999px;background:var(--key);color:var(--key-ink);cursor:pointer}
+.try button:hover{background:var(--selected)}
+.phone{background:var(--surface);border:1px solid var(--selected);border-radius:20px;box-shadow:0 0 28px 0 rgba(0,0,0,.05);overflow:hidden}
 .doc{position:relative;min-height:120px;max-height:240px;overflow:auto;padding:14px 16px 40px;font-size:18px;line-height:1.7;white-space:pre-wrap;word-break:break-all}
-.doc .ph{color:#a3a3a3}
-.caret{display:inline-block;width:2px;height:1.2em;margin:0 1px;vertical-align:-.2em;background:#c44536;animation:blink 1s steps(1) infinite}
+.doc .ph{color:var(--hint)}
+.caret{display:inline-block;width:2px;height:1.2em;margin:0 1px;vertical-align:-.2em;background:var(--accent);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .tools{position:absolute;right:10px;bottom:8px;display:flex;gap:6px}
-.tools button{font:inherit;font-size:12px;padding:1px 10px;border:1px solid #ececec;border-radius:999px;background:#fff;color:#5d5d5d;cursor:pointer}
-.ime{background:#fcfcfc;border-top:1px solid #ececec;padding:0 0 6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tools button{font:inherit;font-size:12px;padding:1px 10px;border:1px solid var(--selected);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer}
+.ime{background:var(--page);border-top:1px solid var(--selected);padding:0 0 6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .pre{height:30px;display:flex;align-items:flex-end}
-.pre span{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 10px 0;border-radius:8px 8px 0 0;background:#f4f4f4;color:#c44536;font-size:15px;line-height:28px}
+.pre span{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 10px 0;border-radius:8px 8px 0 0;background:var(--key);color:var(--accent);font-size:15px;line-height:28px}
 .pre span:empty{display:none}
 .cands{position:relative;height:46px;display:flex;align-items:center}
 .bar{flex:1;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;height:100%;padding:0 2px}
 .bar::-webkit-scrollbar{display:none}
-.c{flex:none;display:flex;align-items:baseline;gap:4px;height:36px;padding:0 12px;border:0;background:none;color:#0d0d0d;font:inherit;font-size:19px;line-height:36px;cursor:pointer;border-radius:14px;white-space:nowrap}
-.c+.c{box-shadow:-1px 0 0 #f0f0f0}
-.c.on{background:#ececec}
+.c{flex:none;display:flex;align-items:baseline;gap:4px;height:36px;padding:0 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:19px;line-height:36px;cursor:pointer;border-radius:14px;white-space:nowrap}
+.c+.c{box-shadow:-1px 0 0 var(--divider)}
+.c.on{background:var(--selected)}
 .c.on+.c{box-shadow:none}
-.c i{font-style:normal;font-size:12px;color:#6b6b6b}
-.c:hover{background:#f4f4f4}
-.c.on:hover{background:#e4e4e4}
-.hintline{flex:1;padding:0 12px;color:#a3a3a3;font-size:13px}
-.more{flex:none;width:40px;height:100%;border:0;background:none;cursor:pointer;color:#0d0d0d}
+.c i{font-style:normal;font-size:12px;color:var(--key-hint)}
+.c:hover{background:var(--key)}
+.c.on:hover{background:var(--selected-hover)}
+.hintline{flex:1;padding:0 12px;color:var(--hint);font-size:13px}
+.more{flex:none;width:40px;height:100%;border:0;background:none;cursor:pointer;color:var(--ink)}
 .more svg{transition:transform .15s}
 .more.open svg{transform:rotate(180deg)}
 .grid{display:none;flex-wrap:wrap;align-content:flex-start;gap:4px;height:var(--kbh);overflow:auto;padding:4px 6px}
-.grid .c{background:#f4f4f4;box-shadow:none}
+.grid .c{background:var(--key);box-shadow:none}
 .ime.expand .grid{display:flex}
 .ime.expand .kb{display:none}
 .kb{height:var(--kbh);display:flex;flex-direction:column;padding:2px 2px 0}
 .r{flex:1;display:flex}
 .k{position:relative;flex:1 1 0;min-width:0;padding:3px 2px}
-.k b{display:flex;align-items:center;justify-content:center;height:100%;border-radius:8px;background:#f4f4f4;color:#0d0d0d;font-weight:400;font-size:21px;cursor:pointer}
-.k.fn b{background:#ececec}
+.k b{display:flex;align-items:center;justify-content:center;height:100%;border-radius:8px;background:var(--key);color:var(--ink);font-weight:400;font-size:21px;cursor:pointer}
+.k.fn b{background:var(--selected)}
 .k.pill b{border-radius:999px}
-.k.enter b{background:#fae6e1;color:#b23a2c}
+.k.enter b{background:var(--action);color:var(--link)}
 .k.off b{cursor:default}
-.k.sp b{background:#f4f4f4;color:#5d5d5d;font-size:14px}
+.k.sp b{background:var(--key);color:var(--muted);font-size:14px}
 .k.small b{font-size:14px}
-.k:not(.off) b:active,.k.down b{background:#d6d6d6}
-.k.enter b:active,.k.enter.down b{background:#f3d3ca}
-.k sup{position:absolute;top:6px;right:8px;font-size:10px;line-height:1;color:#6b6b6b;pointer-events:none}
-.k sub{position:absolute;top:6px;right:20px;font-size:10px;line-height:1;color:#e0907f;pointer-events:none}
+.k:not(.off) b:active,.k.down b{background:var(--pressed)}
+.k.enter b:active,.k.enter.down b{background:var(--action-pressed)}
+.k sup{position:absolute;top:6px;right:8px;font-size:10px;line-height:1;color:var(--key-hint);pointer-events:none}
+.k sub{position:absolute;top:6px;right:20px;font-size:10px;line-height:1;color:var(--alternate-key);pointer-events:none}
 .k .glb{position:absolute;top:8px;left:50%;margin-left:-5px;pointer-events:none}
 .k.glbk b{padding-top:8px}
 .k.gap{padding:0}
 .tabs{display:flex;gap:6px;padding:8px 8px 0}
-.tabs button{font:inherit;font-size:13px;padding:2px 12px;border:0;border-radius:999px;background:none;color:#5d5d5d;cursor:pointer}
-.tabs button.on{background:#ececec;color:#0d0d0d}
-.note{color:#5d5d5d;font-size:14px;margin-top:14px}
+.tabs button{font:inherit;font-size:13px;padding:2px 12px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--selected);color:var(--ink)}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
 .note p{margin:4px 0}
-code{background:#f4f4f4;border-radius:6px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
-footer{color:#8f8f8f;font-size:12px;margin-top:28px}
+code{background:var(--key);border-radius:6px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{color:var(--footer);font-size:12px;margin-top:28px}
 @media (max-width:480px){main{padding:24px 16px 48px}h1{font-size:24px}.k b{font-size:19px}.k sup,.k sub{top:4px}.k sup{right:5px}.k sub{right:14px}}
+
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+.page-head h1{margin:0}
+.page-controls{display:flex;align-items:center;gap:12px;font-size:13px}
+.page-controls select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--selected);border-radius:8px;padding:3px 6px}
 </style>
 </head>
 <body>
 <main>
-<h1>網頁試打</h1>
-<p class="sub">和 App 同一套打法和詞庫，按默認腔調出字。電腦可以直接用鍵盤打：空格選第一個，數字鍵選第幾個，回車上屏字母。<a href="/shurufa">輸入法介紹</a> · <a href="/shuru/">安裝說明</a></p>
+<div class="page-head">
+  <h1>客家話輸入法網頁試打</h1>
+  <div class="page-controls">
+    <a id="language" href="shida-en.html" hreflang="en" lang="en">English</a>
+    <select id="theme" aria-label="外觀">
+      <option value="">跟隨系統</option>
+      <option value="light">日間模式</option>
+      <option value="dark">黑夜模式</option>
+    </select>
+  </div>
+</div>
+<p class="sub">用客拼輸入梅惠客家話，毋使打聲調。空格選第一候選，數字鍵選候選，Enter 輸入原來的字母。 <a href="/shurufa">輸入法介紹</a> · <a href="/shuru/">安裝說明</a></p>
 <div class="try" id="try"></div>
 
 <div class="phone">
@@ -96,11 +129,11 @@ footer{color:#8f8f8f;font-size:12px;margin-top:28px}
 </div>
 
 <div class="note">
-<p>簡拼：每個音節打頭一個字母也出詞（zh ch sh 可打兩個），如 <code>kiortzo'dsz</code>；zii cii sii 可只打 z c s；<code>'</code> 鍵分開音節。</p>
-<p>26 鍵上 r 打 ng，j q x 打 zh ch sh；韻尾 ng 也能打 r（<code>xor</code>＝shong）。</p>
-<p>腔調設置、滑行輸入、普通話鍵盤只在 App 裏有。網頁收梅州、惠陽詞表的全部詞，通用詞只收常用的，生僻詞要在 App 裏打。</p>
+<p>簡拼可打各音節首字母，<code>zh</code>、<code>ch</code>、<code>sh</code> 可打兩個字母。<code>zii</code>、<code>cii</code>、<code>sii</code> 可簡寫為 <code>z</code>、<code>c</code>、<code>s</code>。用 <code>'</code> 分隔音節。</p>
+<p>26 鍵可用 <code>r</code>、<code>j</code>、<code>q</code>、<code>x</code> 打 <code>ng</code>、<code>zh</code>、<code>ch</code>、<code>sh</code>。韻尾 <code>ng</code> 也可打 <code>r</code>，如 <code>xor</code>＝<code>shong</code>。</p>
+<p>網頁按預設腔調出字。腔調設定、滑行輸入及普通話鍵盤可在 App 裏使用。</p>
 </div>
-<footer>薪典客文輸入法 · 詞表 20261222-0033</footer>
+<footer>薪典客文輸入法 · 詞表 20261229-1025</footer>
 </main>
 
 <script id="engine">
@@ -185,19 +218,20 @@ Engine.prototype.candidates = function (s) {
   list.sort((a, b) => b.end - a.end || (a.ab > 0) - (b.ab > 0) || (b.lw + AB * b.ab) - (a.lw + AB * a.ab))
   const top = list[0]
   if (!top || top.end < n) {
-    const sen = this.sentence(s, n)
+    const sen = this.sentence(s, n, true) || this.sentence(s, n, false)
     if (sen) list.unshift(sen)
   }
   return list
 }
-// 整句：每段取詞頻最高的詞，分數＝ln(詞頻/總詞頻)＋簡拼折扣，取全句分數最高的切法
-Engine.prototype.sentence = function (s, n) {
+// 整句優先用全拼走完；需要簡拼時，再按每段詞頻與簡拼折扣評分。
+Engine.prototype.sentence = function (s, n, fullOnly) {
   const best = new Array(s.length + 1).fill(null)
   best[0] = { sc: 0, parts: [] }
   for (let p = 0; p < s.length; p++) {
     if (!best[p]) continue
     const span = new Map()
     for (const m of this.match(s, p)) {
+      if (fullOnly && m.ab) continue
       const [w, lw] = m.node.w[0]
       const sc = lw - this.lnT + AB * m.ab
       const o = span.get(m.end)
@@ -212,7 +246,7 @@ Engine.prototype.sentence = function (s, n) {
   for (let e = s.length; e >= n; e--) if (best[e]) { end = e; break }
   if (end < 0 || best[end].parts.length < 2) return null
   const ps = best[end].parts
-  return { text: ps.map(x => x.w).join(''), end, ab: 0, lw: 0, sentence: true,
+  return { text: ps.map(x => x.w).join(''), end,
     shows: ps.flatMap(x => x.m.shows), cuts: ps.flatMap(x => x.m.cuts) }
 }
 if (typeof module !== 'undefined') module.exports = Engine
@@ -245,6 +279,13 @@ const BOTTOM = [
 ]
 
 const $ = id => document.getElementById(id)
+const theme = $('theme')
+theme.value = document.documentElement.dataset.theme || ''
+theme.addEventListener('change', () => {
+  if (theme.value) document.documentElement.dataset.theme = theme.value
+  else delete document.documentElement.dataset.theme
+  try { localStorage.setItem('syndict-shida-theme', theme.value) } catch {}
+})
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 let eng = null, kbName = 'qwerty'
 let raw = ''          // 還沒上屏的字母
@@ -284,6 +325,7 @@ function sizeKb () {
 const base = () => picked.length ? picked[picked.length - 1].end : 0
 const rest = () => raw.slice(base())
 const hasPy = s => /[a-z]/.test(s)
+const normalizeSeparators = s => s.replace(/[‘’]/g, "'")
 function commit (t) { committed += t; raw = ''; picked = [] }
 function commitRaw () { commit(picked.map(p => p.text).join('') + rest().replace(/'/g, '')) }
 function pick (i) {
@@ -364,8 +406,8 @@ $('copy').onclick = () => {
   navigator.clipboard?.writeText(committed).then(() => { $('copy').textContent = '已複製'; setTimeout(() => { $('copy').textContent = '複製' }, 1200) })
 }
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return
-  const k = e.key
+  if (e.target.closest('select') || e.ctrlKey || e.metaKey || e.altKey) return
+  const k = normalizeSeparators(e.key)
   let o = null
   if (/^[a-zA-Z]$/.test(k)) o = k.toLowerCase()
   else if (k === "'" || k === ' ') o = k
@@ -383,6 +425,10 @@ document.addEventListener('keydown', e => {
 })
 window.addEventListener('resize', sizeKb)
 
+$('language').addEventListener('click', () => {
+  $('language').hash = raw ? encodeURIComponent(raw) : ''
+})
+
 const TRY = ['diaugia', 'ngaioi', "kiortzo'dsz", 'hoggonghagfa', 'xor', 'mhe']
 $('try').innerHTML = '試試：' + TRY.map(t => `<button type="button" class="py">${t}</button>`).join('')
 $('try').addEventListener('click', e => {
@@ -391,11 +437,11 @@ $('try').addEventListener('click', e => {
 })
 
 drawKb(); update()
-fetch('/shuru/shida.dict.gz?v=20261222-0033').then(r => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text() })
+fetch('/shuru/shida.dict.gz?v=b70edf028bed2033').then(r => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text() })
   .then(t => {
     eng = new Engine(t)
     // 地址帶 #拼音 直接打好（分享試打結果用）：shida.html#diaugia
-    const h = decodeURIComponent(location.hash.slice(1)).toLowerCase()
+    const h = normalizeSeparators(decodeURIComponent(location.hash.slice(1))).toLowerCase()
     if (/^[a-z']+$/.test(h)) raw = h
     update()
   })

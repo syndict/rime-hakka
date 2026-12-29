@@ -13,6 +13,8 @@
 #   7. engine/DictUpdate.java（見 [3c]）：設置頁“詞表”卡打開的對話框，從網站 /shuru/dict/ 下載新詞表、重新部署，
 #      不用重裝 App。為此 manifest 加 INTERNET 權限（更新詞表點了才連；詞頻採集勾了才傳）。
 #   8. engine/WordFreq.java：設置頁“詞頻採集”（默認關，見 [2d]）；頂欄 ToolButton 圓角寫負數時只圓半邊（Kewen.toolCorners）、PNG 前景照樣著色。
+#  10. engine/PinyinTable.java：頂欄“拼”打開的梅惠參考音表（WebView 開 assets/kewen_pinyin.html，不連網）。
+#  11. engine/Weather.java：設置頁“天氣”勾了，頂欄“拼”改成天氣、溫度、溼度輪流（Open-Meteo，手機大致位置）；manifest 加 ACCESS_COARSE_LOCATION。
 #   9. engine/AppUpdate.java：設置頁“軟件更新”，比網站 /shuru/app.json，下載新 APK 用 PackageInstaller 覆蓋安裝；
 #      manifest 加 REQUEST_INSTALL_PACKAGES 權限（Android 8 起還要用戶在系統裏允許“安裝未知應用”）。
 #  10. 版本號（見 [3d]）：versionName＝rime-android/VERSION（2026-12-20 用戶定 0.5，說 1.0 才到 1.0），
@@ -88,7 +90,7 @@ BT="${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}/build-tools/35
 AJAR="${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}/platforms/android-35/android.jar"
 mkdir -p "$WORK/kcls" "$WORK/kdex"
 javac -nowarn -source 8 -target 8 -cp "$AJAR" -d "$WORK/kcls" "$HERE"/engine/*.java 2>&1 | grep -iv "warning\|bootstrap\|^注" || true
-[ -f "$WORK/kcls/com/syndict/kewen/Kewen.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/DictUpdate.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/WordFreq.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/AppUpdate.class" ] || { echo "engine/*.java 編譯失敗"; exit 1; }
+[ -f "$WORK/kcls/com/syndict/kewen/Kewen.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/DictUpdate.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/WordFreq.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/AppUpdate.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/PinyinTable.class" ] && [ -f "$WORK/kcls/com/syndict/kewen/Weather.class" ] || { echo "engine/*.java 編譯失敗"; exit 1; }
 "$BT/d8" --min-api 21 --lib "$AJAR" --output "$WORK/kdex" $(find "$WORK/kcls" -name '*.class')
 # 上次放進去的舊版（apktool 解成 smali_classesN/com/syndict）先清掉，打包後再放新 dex
 for d in "$S"/smali_classes*; do
@@ -327,11 +329,24 @@ if "com.syndict.kewen.AppUpdate" not in s:
     anchor = '<activity android:exported="false" android:name="com.osfans.trime.ui.setup.SetupActivity"/>'
     assert anchor in s, "manifest activity 段變了"
     s = s.replace(anchor, anchor + "\n        " + au)
+pt = act.replace("com.syndict.kewen.DictUpdate", "com.syndict.kewen.PinyinTable")
+if "com.syndict.kewen.PinyinTable" not in s:
+    anchor = '<activity android:exported="false" android:name="com.osfans.trime.ui.setup.SetupActivity"/>'
+    assert anchor in s, "manifest activity 段變了"
+    s = s.replace(anchor, anchor + "\n        " + pt)
+wa = act.replace("com.syndict.kewen.DictUpdate", "com.syndict.kewen.Weather")
+if "com.syndict.kewen.Weather" not in s:
+    anchor = '<activity android:exported="false" android:name="com.osfans.trime.ui.setup.SetupActivity"/>'
+    assert anchor in s, "manifest activity 段變了"
+    s = s.replace(anchor, anchor + "\n        " + wa)
+loc = '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>'   # 頂欄天氣（勾了才問）
+if loc not in s:
+    s = s.replace(perm, perm + "\n    " + loc)
 inst = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>'
 if inst not in s:
     s = s.replace(perm, perm + "\n    " + inst)
 man.write_text(s)
-print("  INTERNET、REQUEST_INSTALL_PACKAGES＋com.syndict.kewen.DictUpdate、WordFreq、AppUpdate")
+print("  INTERNET、ACCESS_COARSE_LOCATION、REQUEST_INSTALL_PACKAGES＋com.syndict.kewen.DictUpdate、WordFreq、AppUpdate、PinyinTable、Weather")
 EOF
 
 echo "[3d/4] 版本號：versionName $(cat "$HERE/VERSION")、versionCode $(date +%Y%m%d)"

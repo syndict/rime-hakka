@@ -11,7 +11,7 @@ schema:
     - 薪典 c.syndict
   description: |
     梅惠客家話：明月詞表自動注音＋薪典梅州、惠陽詞表。
-    通用客拼，不打聲調，任何 26 鍵鍵盤都能直接輸入。本方案只是換成薪典極速客鍵，詞庫、設定與「梅惠客家話」相同。
+    通用客拼，調號可打可不打（_t6、_t7 方案多一排調號鍵），任何 26 鍵鍵盤都能直接輸入。本方案只是換成薪典極速客鍵，詞庫、設定與「梅惠客家話」相同。
     各腔調共用同一份詞庫和拼音表，按使用者目錄 meihui_accent.txt 的設定篩候選、顯示注音；
     按鍵盤頂欄的 ⚙（或長按空格）可設置。
 
@@ -55,131 +55,140 @@ speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
   algebra:
-    - xform/[0-9]+$//
     # 四等 ee（詞庫把介音 i 記作 w：天 twen）：ee 和原讀音都能打（Lua 按腔調設定 E 篩）
-    - derive/we([nd])$/ee$1/
-    - derive/wau$/eeu/
-    - derive/wa([mb])$/ee$1/
+    - derive/we([nd])([0-9]?)$/ee$1$2/
+    - derive/wau([0-9]?)$/eeu$1/
+    - derive/wa([mb])([0-9]?)$/ee$1$2/
     - xform/w/i/
-    - derive/x[ae]([nmdbu])$/ee$1/
+    - derive/x[ae]([nmdbu])([0-9]?)$/ee$1$2/
     - xform/x//
     # 遇攝三等章知組、魚（詞庫記作 zhyu chyu shyu ngyu）：u、iu 都能打（Lua 按腔調設定 f 篩）
-    - derive/^([zcs]h|ng)yu$/$1iu/
-    - xform/^([zcs]h)yu$/$1u/
-    - xform/^ngyu$/ng/
+    - derive/^([zcs]h|ng)yu([0-9]?)$/$1iu$2/
+    - xform/^([zcs]h)yu([0-9]?)$/$1u$2/
+    - xform/^ngyu([0-9]?)$/ng$1/
     # 從母字（詞庫記作 sz）：s、c 都能打（Lua 按腔調設定 z 篩）
     - derive/^sz/c/
     - xform/^sz/s/
     # 梗攝冷釘聽（詞庫記作 aeng aen，入聲 aeg aed）：ang／en／iang 都能打（Lua 按腔調設定 l 篩）
-    - derive/aeng$/en/
-    - derive/aeng$/iang/
-    - xform/aeng$/ang/
-    - derive/aen$/en/
-    - xform/aen$/ang/
-    - derive/aeg$/ed/
-    - derive/aeg$/iag/
-    - xform/aeg$/ag/
-    - derive/aed$/ed/
-    - xform/aed$/ag/
+    - derive/aeng([0-9]?)$/en$1/
+    - derive/aeng([0-9]?)$/iang$1/
+    - xform/aeng([0-9]?)$/ang$1/
+    - derive/aen([0-9]?)$/en$1/
+    - xform/aen([0-9]?)$/ang$1/
+    - derive/aeg([0-9]?)$/ed$1/
+    - derive/aeg([0-9]?)$/iag$1/
+    - xform/aeg([0-9]?)$/ag$1/
+    - derive/aed([0-9]?)$/ed$1/
+    - xform/aed([0-9]?)$/ag$1/
     # 泥母（詞庫記作 ny）：ng、n 都能打；興寧 ngi 都讀 ni
     - derive/^ny/n/
     - xform/^ny/ng/
     - derive/^ngi/ni/
     # 香寫（設定 p）：hi → sh（興寧、五華：後接元音的 i 去掉）；寫香不分：si hi → xi，zi ci → ji qi
     - derive/^hi([aoeu])/sh$1/
-    - derive/^hi([mnbd]?)$/shi$1/
+    - derive/^hi([mnbd]?)([0-9]?)$/shi$1$2/
     - derive/^[sh]i/xi/
     - derive/^zi/ji/
     - derive/^ci/qi/
     # 間眼（詞庫記作 yen）：an 和 ien 都能打（Lua 按腔調設定 v 篩）；ien 再經下面肩年煙等規則（ian、en）
-    - derive/^(ng|[gkh])?yen$/$1an/
+    - derive/^(ng|[gkh])?yen([0-9]?)$/$1an$2/
     # 燒叫腰的精、幫組口語字（詞庫記作 yau）：iau 之外 eu／ei 也能打（Lua 按設定 c 篩）
-    - derive/^([bpmzcs])yau$/$1eu/
-    - derive/^([bpmzcs])yau$/$1ei/
-    - xform/^([bpmzcs])yau$/$1iau/
-    - xform/^(ng|[gkh])?yen$/$1ien/
+    - derive/^([bpmzcs])yau([0-9]?)$/$1eu$2/
+    - derive/^([bpmzcs])yau([0-9]?)$/$1ei$2/
+    - xform/^([bpmzcs])yau([0-9]?)$/$1iau$2/
+    - xform/^(ng|[gkh])?yen([0-9]?)$/$1ien$2/
     # 南＝藍：n → l
-    - derive/^n([^g])/l$1/
+    - derive/^n([^g0-9])/l$1/
     # 官管碗：guon fon von → guan fan van（先換，再去 u）
-    - derive/^([gk]u|[fv])on$/$1an/
+    - derive/^([gk]u|[fv])on([0-9]?)$/$1an$2/
     # 瓜關耿、光管郭：g k 後的 ua ue／uo → a e／o
     - derive/^([gk])u([aoe])/$1$2/
     # 瓦玩：ng 後的 ua ue uo 也能打 a e o（用戶 2026-12-19：任何腔調兩種都能打）
     - derive/^ngu([aoe])/ng$1/
     # 朝超燒：zh ch sh 後的 au → eu／ei（豪韻記作 ao，不動）
-    - derive/^([zcs]h)au$/$1eu/
-    - derive/^([zcs]h)au$/$1ei/
+    - derive/^([zcs]h)au([0-9]?)$/$1eu$2/
+    - derive/^([zcs]h)au([0-9]?)$/$1ei$2/
     # 燒叫腰：g k ng 後的 iau → eu／ei，h 和零聲母後的 iau → ieu／iei
-    - derive/^(g|k|ng)iau$/$1eu/
-    - derive/^(g|k|ng)iau$/$1ei/
-    - derive/^(h?)iau$/$1ieu/
-    - derive/^(h?)iau$/$1iei/
+    - derive/^(g|k|ng)iau([0-9]?)$/$1eu$2/
+    - derive/^(g|k|ng)iau([0-9]?)$/$1ei$2/
+    - derive/^(h?)iau([0-9]?)$/$1ieu$2/
+    - derive/^(h?)iau([0-9]?)$/$1iei$2/
     # 心金音（設定 I）：im ib → iung iug，zh ch sh 後 ung ug（興寧）
-    - derive/^([zcs]h)im$/$1ung/
-    - derive/^([zcs]h)ib$/$1ug/
-    - derive/^(ng|[bpmfvdtnlzcsgkhjqx])?im$/$1iung/
-    - derive/^(ng|[bpmfvdtnlzcsgkhjqx])?ib$/$1iug/
+    - derive/^([zcs]h)im([0-9]?)$/$1ung$2/
+    - derive/^([zcs]h)ib([0-9]?)$/$1ug$2/
+    - derive/^(ng|[bpmfvdtnlzcsgkhjqx])?im([0-9]?)$/$1iung$2/
+    - derive/^(ng|[bpmfvdtnlzcsgkhjqx])?ib([0-9]?)$/$1iug$2/
     # 深身直：zh ch sh 後的 im in ib id → iim iin iib iid（先換，z c s 併過去的也有）
-    - derive/^([zcs]h)i([mnbd])$/$1ii$2/
+    - derive/^([zcs]h)i([mnbd])([0-9]?)$/$1ii$2$3/
     # 詩＝西（zhi→zi）、詩＝師（zhi→zii）、zh ch sh → z c s
-    - derive/^([zcs])hi$/$1i/
-    - derive/^([zcs])hi$/$1ii/
+    - derive/^([zcs])hi([0-9]?)$/$1i$2/
+    - derive/^([zcs])hi([0-9]?)$/$1ii$2/
     - derive/^([zcs])h/$1/
     # 詩＝四＝sii：z c s 後的 i 也讀 ii（Lua 按腔調設定 s＝3 才放行）
-    - derive/^([zcs])i$/$1ii/
+    - derive/^([zcs])i([0-9]?)$/$1ii$2/
     # 豪韻字（詞庫記作 ao）：au／o
-    - derive/ao$/o/
-    - xform/ao$/au/
+    - derive/ao([0-9]?)$/o$1/
+    - xform/ao([0-9]?)$/au$1/
     # 三＝生：am ab → ang ag，im em ib eb → in en id ed
-    - derive/am$/ang/
-    - derive/ab$/ag/
-    - derive/([ie])m$/$1n/
-    - derive/([ie])b$/$1d/
+    - derive/am([0-9]?)$/ang$1/
+    - derive/ab([0-9]?)$/ag$1/
+    - derive/([ie])m([0-9]?)$/$1n$2/
+    - derive/([ie])b([0-9]?)$/$1d$2/
     # 肩年煙：牙喉音 g k ng h 和零聲母後的 ien ied → ian iad（冤圓緣：可以只有零聲母變）；
     # 唇音 b p m f、舌尖音 d t n l、齒音 z c s 後不變（bien dien lien zien sien、bied zied 照讀 ie）
-    - derive/^(ng|[gkh])?ien$/$1ian/
-    - derive/^(ng|[gkh])?ied$/$1iad/
+    - derive/^(ng|[gkh])?ien([0-9]?)$/$1ian$2/
+    - derive/^(ng|[gkh])?ied([0-9]?)$/$1iad$2/
     # 戰善舌：zh ch sh 後的 en ed → an ad／ien ied／een eed（Lua 按設定 Z 篩）
-    - derive/^([zcs])he([nd])$/$1ha$2/
-    - derive/^([zcs])he([nd])$/$1a$2/
-    - derive/^([zcs])he([nd])$/$1hie$2/
-    - derive/^([zcs])he([nd])$/$1ie$2/
-    - derive/^([zcs])he([nd])$/$1hee$2/
-    - derive/^([zcs])he([nd])$/$1ee$2/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1ha$2$3/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1a$2$3/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1hie$2$3/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1ie$2$3/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1hee$2$3/
+    - derive/^([zcs])he([nd])([0-9]?)$/$1ee$2$3/
     # 天錢雪：ien ied → en ed（零聲母、ng 不變）
-    - derive/^([bpmfvdtnlzcsgkhjqx]h?)ie([nd])$/$1e$2/
+    - derive/^([bpmfvdtnlzcsgkhjqx]h?)ie([nd])([0-9]?)$/$1e$2$3/
     # 年月熱：ng 後 ien ied → en ed（塘邊、大嶺 年 ŋen；只是能打）
-    - derive/^ngie([nd])$/nge$1/
+    - derive/^ngie([nd])([0-9]?)$/nge$1$2/
     # 子詞思：ii → u
-    - derive/ii$/u/
+    - derive/ii([0-9]?)$/u$1/
     # 飛杯配：b p m f v 後的 ui → i
-    - derive/^([bpmfv])ui$/$1i/
+    - derive/^([bpmfv])ui([0-9]?)$/$1i$2/
     # 鬼雷水：蕉嶺舌、齒音後 ui → i，s sh 後 → e；紫金烏石唇音以外的 ui → e（ei）
-    - derive/^([dtnlzcsgkh]h?|ng)ui$/$1e/
-    - derive/^([dtnlzcsgkh]h?|ng)ui$/$1i/
-    - derive/^([dtnlzc]h?)ui$/$1i/
-    - derive/^(sh?)ui$/$1e/
+    - derive/^([dtnlzcsgkh]h?|ng)ui([0-9]?)$/$1e$2/
+    - derive/^([dtnlzcsgkh]h?|ng)ui([0-9]?)$/$1i$2/
+    - derive/^([dtnlzc]h?)ui([0-9]?)$/$1i$2/
+    - derive/^(sh?)ui([0-9]?)$/$1e$2/
     # 頭狗：eu → ei；讀 eu 的也可寫 ieu
-    - derive/(^|[^i])eu$/$1ei/
-    - derive/(^|[^i])eu$/$1ieu/
-    - derive/(^|[^i])eu$/$1iu/
+    - derive/(^|[^i])eu([0-9]?)$/$1ei$2/
+    - derive/(^|[^i])eu([0-9]?)$/$1ieu$2/
+    - derive/(^|[^i])eu([0-9]?)$/$1iu$2/
     # 一姨影讀 r：ia → ra、i → ri（腔調設定 r＝1 時 Lua 才放行、注音顯示 r）
     - derive/^i([aeo])/r$1/
     - derive/^i/ri/
     # 魚（自成音節的 ng）都能打 n
-    - derive/^ng$/n/
-    # 單打 z／c／s 即 zii／cii／sii
-    - derive/^([zcs])ii$/$1/
+    - derive/^ng([0-9]?)$/n$1/
+    # 單打 z／c／s 即 zii／cii／sii。要寫成 abbrev（2026-12-28）：寫 derive 的話 s 成了完整拼寫，librime 就不再拿
+    # s 當簡拼，ss 只出 事事 絲絲、打不出 三十 先生。單打 s 先出 sii 的字靠 Lua 濾鏡。keep_tone 不管 abbrev，調號自己帶
+    - abbrev/^([zcs])ii([0-9]?)$/$1$2/
     # 26 鍵：r 打 ng，j q x 打 zh ch sh。鍵送的是原字母，回車提交原始輸入＝英文（right 照樣是 right）
     - derive/^ng/r/
     - derive/^zh/j/
     - derive/^ch/q/
     - derive/^sh/x/
     # 韻尾 ng 也打 r：xor＝shong、dor＝dong、iur＝iung
-    - derive/(.)ng$/$1r/
+    - derive/(.)ng([0-9]?)$/$1r$2/
     # 簡拼：打聲母頭一個字母（zh ch sh 也可打兩個）就出候選；Lua 濾鏡同樣認
     - abbrev/^([a-z]).+$/$1/
     - abbrev/^([zcs]h).+$/$1/
+    # 調號：八調號之外，順序號（去 4、陰入 5／6、陽入 6／7）、七調陽去 6 也收（Lua 按設置 Y N 篩）
+    - derive/5$/4/
+    - derive/5$/6/
+    - derive/7$/5/
+    - derive/7$/6/
+    - derive/8$/6/
+    - derive/8$/7/
+    # 調號可打可不打
+    - derive/[0-9]$//
 
 translator:
   dictionary: meihui_hakka

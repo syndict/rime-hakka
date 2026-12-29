@@ -23,16 +23,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
 OUT = HERE / "dict-update"
-FORMAT = 2   # 2026-12-21：詞庫加遇攝三等標記 zhyu ngyu，舊 Lua 認不得
+FORMAT = 3   # 2026-12-25：詞庫碼帶聲調（ngai2），舊 Lua 認不得；2：2026-12-21 遇攝三等標記 zhyu ngyu
 
 
 def gen_const(name):
     """從 gen.py 取常量（清單只在 gen.py 定一處）。"""
     tree = ast.parse((HERE / "gen.py").read_text(encoding="utf-8"))
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
-            return ast.literal_eval(node.value)
-    raise SystemExit(f"gen.py 裏找不到 {name}")
+    consts = {t.id: node.value for node in tree.body if isinstance(node, ast.Assign)
+              for t in node.targets if isinstance(t, ast.Name)}
+
+    def ev(n):   # 清單裏可以寫別的常量名（DATA_TEXT_FILES 有 QU_FILE）
+        if isinstance(n, ast.Name):
+            return ev(consts[n.id])
+        if isinstance(n, (ast.List, ast.Tuple)):
+            return [ev(e) for e in n.elts]
+        return ast.literal_eval(n)
+    if name not in consts:
+        raise SystemExit(f"gen.py 裏找不到 {name}")
+    return ev(consts[name])
 
 
 def forms(path):

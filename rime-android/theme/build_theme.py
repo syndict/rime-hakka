@@ -27,6 +27,9 @@ out = fork[:fi] + qwerty + ["\n"] + fork[fj:]
 text = "".join(out)
 # 主題名只寫“客文輸入法”（2026-12-20 用戶：不寫仿 Gboard）
 text = text.replace('name: "Gboard Like (Colemak)"', 'name: "客文輸入法"', 1)
+# 功能鍵（?123、回車、返回）圓角：底本 round3＝50 膠囊；2026-12-28 用戶要同其他鍵一樣（round1＝8）
+assert "  3: &round3 50 #" in text, "底本 round_corner 段變了"
+text = text.replace("  3: &round3 50 #", "  3: &round3 8 #同其他鍵（原 50 膠囊）", 1)
 
 # 默認配色＝薪典配色（淡雅版，同設計稿 2026-12-18）：白鍵、淺灰功能鍵、近黑字；紅只作點綴——
 # 主按鈕（回車、設置頁“完成”等）淡紅底深紅字、不填實紅、不描邊；q r j x 鍵上的聲母小字、進度條用淺紅。
@@ -114,7 +117,7 @@ NEW_COLORS = {
 anchor = re.search(r"\n  21: &color21 [^\n]*", text)
 text = text[:anchor.end()] + "".join(f"\n  {n}: &color{n} 0xff{rgb} #{why}" for n, (rgb, why) in NEW_COLORS.items()) + text[anchor.end():]
 # 鍵盤彈窗卡片的縮略圖（backgrounds/ 下的圖，repack.sh 放進 APK）
-KB_THUMBS = ["kb_sep", "kb_mix", "kb_kj"]
+KB_THUMBS = ["kb_sep", "kb_mix", "kb_kj", "kb_t9"]   # kb_t9：make_kb_t9.py 生成
 
 
 def scheme(text, name, changes, add):
@@ -137,6 +140,12 @@ text = scheme(text, "default", {"benter": "*color22", "tenter": "*color23", "tex
                                 "hilited_key_back_color": "*color21"},   # 字母鍵按下：--line-hover（底已是最淺的 --page）
               {"hkhint": "*color26 #q r j x 鍵上的客家話聲母小字", **thumbs})
 text = scheme(text, "dark", {"hilited_key_symbol_color": "*color1"}, {"hkhint": "*color26", **thumbs})
+# 頂欄簡繁、拼音方案兩鈕（2026-12-27 用戶）。簡繁切本站方案的 simplification（底本 Henkan 切的是霧凇的 traditionalization，對不上）
+HENKAN = next(l for l in text.split("\n") if l.startswith("  Henkan: {toggle: traditionalization,"))
+assert text.count(HENKAN) == 1
+text = text.replace(HENKAN, HENKAN + "\n"
+                    "  Kewen_simp: {toggle: simplification, send: SWITCH_CHARSET, states: [ 繁, 简 ]} #頂欄簡繁鈕\n"
+                    '  Kewen_pinyin: {label: 拼音方案, send: function, command: run, option: "com.syndict.kewen/com.syndict.kewen.PinyinTable"} #頂欄拼音方案鈕：App 內梅惠參考音表（engine/PinyinTable.java）', 1)
 head = ("# 客文輸入法默認主題。由 rime-android/theme/build_theme.py 生成，別手改。\n"
         "# 底本 SoknyArtemis/Trime_Theme_like_Gboard_Colemak 與 RzdPai/Trime_Theme（MIT，見 LICENSE-gboard-theme.txt）。\n")
 dest = HERE.parent / "apk-assets" / "assets" / "shared" / "trime.yaml"

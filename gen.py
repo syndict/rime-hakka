@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """產生梅惠客家話 Rime 方案：站上說法＋明月詞表自動注音。
 
-編碼是通用客拼（不打聲調），任何 26 鍵鍵盤都能直接輸入。
+編碼是通用客拼（調號可打可不打），任何 26 鍵鍵盤都能直接輸入；詞庫碼帶八調號，用來顯示注音、篩打了調號的候選（見 tone_code）。
 自訂鍵盤只是一層按鍵：按 ng 鍵會依序送出 n、g，其餘按鍵各送一個字符。
 
 輸入資料放在 data/。執行後產生 dist/、report/、keyboard.html、keymap.json。
@@ -380,13 +380,19 @@ PREFERRED = {"啡": "fui", "參": "cam", "降": "gong", "仔": "zai", "賈": "ga
              # 2026-12-19 用戶：一個要是頭一個常用詞（聲韻對應會把個判成 go，一個變 id go）
              "個": "ge",
              # 2026-12-20 用戶：奇台 ki toi（字表 i2 行排前，明月詞會注成 i）
-             "台": "toi"}
+             "台": "toi",
+             # 2026-12-28 用戶：隨 cui 正音（ci、sui、ciui、siui 也能打，見 USER_ALTS）；斜、瘦 c- 正音（s- 見 SC_YOUDU）
+             "隨": "cui", "斜": "cia", "瘦": "ceu"}
 # 用戶指定的詞音（2026-12-07），最優先：明月詞含這些詞就用這個讀音（什麼樣 → shin mo iong）。
 # 字表沒收的音（什 shin、麼 mo 在這些詞裏）也照用。
 # 什麼、爲什麼 2026-12-21 起照站上說法（什麼 shim mo／shib mo），不再指定 shin mo
 USER_WORDS = {"怎麼辦": "zen mo pan",
               # 2026-12-20 用戶：知按網站釋義，zhi1 行例詞“～道”（di tau 照樣能打，見 USER_ALTS）
-              "知道": "zhi tao"}
+              "知道": "zhi tao",
+              # 2026-12-28 用戶：存在 只能是 sun cai（文讀詞用文讀，不用釋義第一義 coi）
+              "存在": "sun cai",
+              # 2026-12-28 用戶
+              "睡覺": "shoi gau", "學生": "hog sen"}
 # 字表沒收、用戶給了讀音的字（怎 zen3，見 怎麼辦），當字表讀音用。
 USER_CHARS = {"怎": "zen3"}
 # 用戶指定的又讀（2026-12-18）：明月詞裏這個字的這個音也能打，但不當首選（無辜：ku 正音、gu 普化音）。
@@ -394,28 +400,41 @@ USER_ALTS = {"辜": ["gu"],
              # 2026-12-20 用戶：知 di1／zhi1 兩音都要能打（通知、告知、知道…）；通“智”的 zhi5（知識）不換 di
              "知": ["zhi", "di"],
              # 2026-12-20 用戶：龍、隆 lung／liung 兩讀都要能打
-             "龍": ["lung", "liung"], "隆": ["lung", "liung"]}
+             "龍": ["lung", "liung"], "隆": ["lung", "liung"],
+             # 2026-12-28 用戶：複 bug（複雜 bug cab、複製 bug zhi）、符 pu（符號 pu hau）、扶 pu 都要能打
+             "複": ["fug", "bug"], "符": ["fu", "pu"], "扶": ["fu", "pu"],
+             "隨": ["cui", "ci", "sui", "ciui", "siui"]}
 # 含這些詞的明月詞不套 USER_ALTS（知識 是 zhi5，沒有 di 音）
 USER_ALTS_SKIP = {"知": ["知識"]}
 # 用戶判定不要的字音（2026-12-19，判斷完音典梅縣.tsv）：網站字表還有，打字法先去掉。
 # 值是該詞沒有別的打法時換成的讀音。站上自己的詞（篩酒 sai ziu）不動。
-USER_DROP = {"犂": {"li": "lai"}, "闖": {"ciong": "chim"}, "舐": {"se": "she"},
+USER_DROP = {# 2026-12-28 用戶：鼠賒只有 ch、肇沈拭只有 sh、粹摻只有 c、薔寺只有 s（字表備註的又讀、梅州摺合讀音都不要）
+             "鼠": {"shu": "chu"}, "賒": {"sha": "cha"}, "肇": {"chau": "shau"}, "沈": {"chim": "shim"},
+             "拭": {"chid": "shid"}, "粹": {"sui": "cui"}, "摻": {"sam": "cam"}, "薔": {"seb": "siong", "ciong": "siong"},
+             "寺": {"cii": "sii"},
+             "犂": {"li": "lai"}, "闖": {"ciong": "chim"}, "舐": {"se": "she"},
              "篩": {"sai": "ce", "cai": "ce"},
              # 字表備註“又讀 biem3”“又讀 zu4”是錯的：貶 biem 不存在，著 zu 是口音差異
              "貶": {"biem": "bien"}, "著": {"zu": "zhu"},
              # 2026-12-21 用戶：枸不讀 gi（杞 ki 照留，枸杞 geu gi／geu ki）
              "枸": {"gi": "geu"},
              # 2026-12-21 用戶：麼沒有 mud（字表 mo2 行備註“又讀 mud7”不對）
-             "麼": {"mud": "mo"}}
+             "麼": {"mud": "mo"},
+             # 2026-12-28 用戶：睡覺 choi gog 是錯的。字表釋義掛在 choi5 行（shoi5 行空），站上詞都寫 shoi5
+             "睡": {"choi": "shoi"}}
 # 字表備註“又讀 X”（“四縣又讀”不算）：同一義的兩讀，明月詞裏兩個都能打（漲跌 died／ded、標準 biau／piau）。
 YOUDU_NOTE = re.compile(r"(?<!縣)又讀\s*((?:[a-z]+[0-9]?\s*[、，,]?\s*)+)")
 # 明月詞一個詞最多另加幾個又讀打法
 YOUDU_MAX = 8
+# 字表兩讀只差 s↔c、sh↔ch（韻、調相同）的字，明月詞裏兩個都能打：只收用戶點名的
+# （2026-12-28 用戶：原始 ngien chi、測試 ced chi；不要類推，別的字要用戶看過才加）。
+SC_YOUDU = set("始試斜瘦")   # 斜瘦 2026-12-28 用戶：c- 正音、s- 也能打
 
 
 def load_youdu():
-    """字表備註的又讀 {字: {讀音: {又讀}}}（不帶調、兩個方向都記）。USER_ALTS 在 youdu_codes 另加。"""
+    """字表備註的又讀＋SC_YOUDU 的 s／c 兩讀 {字: {讀音: {又讀}}}（不帶調、兩個方向都記）。USER_ALTS 在 youdu_codes 另加。"""
     out = defaultdict(lambda: defaultdict(set))
+    sc = defaultdict(set)
     with (DATA / "meihui_char_gloss.tsv").open(encoding="utf-8") as f:
         for row in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             if len(row) < 5 or row[0] == "id" or len(row[1]) != 1:
@@ -429,6 +448,17 @@ def load_youdu():
                     if syl != bare and valid_syllable(syl):
                         out[row[1]][bare].add(syl)
                         out[row[1]][syl].add(bare)
+            if row[1] in SC_YOUDU:
+                sc[row[1]].add(bare)
+    for ch, syls in sc.items():
+        for syl in syls:
+            m = re.match(r"(sh|s)(?!z)(.+)$", syl)
+            other = m and ("ch" if m.group(1) == "sh" else "c") + m.group(2)
+            if other in syls:
+                out[ch][syl].add(other)
+                out[ch][other].add(syl)
+    missing = SC_YOUDU - {ch for ch in sc if out[ch]}
+    assert not missing, f"SC_YOUDU 字表沒有 s／c 兩讀：{''.join(sorted(missing))}"
     return out
 
 
@@ -1191,6 +1221,24 @@ SCHEMA_PT = "meihui_putong"
 # 普客混打：客家話、明月兩個翻譯器一起出候選（26 鍵；r j q x 普通話照用，客家話當 ng zh ch sh）。
 # 當“客”位的第三種鍵盤（設定 k＝2），和普客分離、薪典極速客鍵並列。
 SCHEMA_MIX = "meihui_mix"
+# 九宮格（設定 k＝3，2026-12-26 用戶）：數字鍵 2–9 打字母、1 分音節；拼音表另編一份（T9_ALGEBRA）
+SCHEMA_T9 = SCHEMA_ID + "_9"
+# 2026-12-26 用戶：鍵盤頁分兩層：上面選普客分離／普客混打（設定 K），下面選佈局（客家話 L：0 26 鍵、1 薪典極速客鍵、2 九宮格；
+# 普通話 P：0 26 鍵、1 九宮格，只管普客分離時的“普”）。極速客鍵沒有普通話要的 r j q x w y，只配普客分離。
+# 舊設定 k 照舊存（由 K、L 推出：0 分離 26、1 分離極速、2 混打 26、3 分離九宮格、4 混打九宮格），Lua 按它選方案。
+SCHEMA_MIX9 = SCHEMA_MIX + "_9"
+SCHEMA_PT9 = "meihui_putong_9"
+# 打調號（設定 T＝1）：各種鍵盤另有帶調號鍵的版本 <方案>_t6、<方案>_t7（六調、七調陸河型鍵盤，設定 Y），
+# 詞庫、拼音表和不帶調號鍵的一樣，只是 alphabet 多了調號。方案切換見 Lua state.schema。
+HAKKA_BASES = [SCHEMA_ID, SCHEMA_K, SCHEMA_MIX, SCHEMA_T9, SCHEMA_MIX9]
+TONE_KBS = (6, 7)
+# 調號鍵送的快捷鍵：調類用八調號寫（1 2 3 5 6 7 8，6＝七調陽去）。Shift＋F 鍵別處沒用
+TONE_CATS = ["1", "2", "3", "5", "6", "7", "8"]
+TONE_CHORD = "Shift+F{n}"
+TONE_CHORD_DOC = "Shift+F1…F8"
+TONE_NAMES = {6: {"1": "陰平", "2": "陽平", "3": "上", "5": "去", "7": "陰入", "8": "陽入"},
+              7: {"1": "陰平", "2": "陽平", "3": "上", "5": "陰去", "6": "陽去", "7": "陰入", "8": "陽入"}}
+QU_FILE = "meihui_qu.txt"   # 七調陰去／陽去表（make_qu.py → data/qu_yinyang.tsv → dist）
 # 腔調設置：一題一頁。(格子名, 問題, [(答案, 例字讀音, [(設定鍵, 值)…])])。
 # 2026-12-20 用戶：選項不分主副標題，直接列格子名每個字的讀音（格子三個字就三個讀音、兩個字就兩個），例字讀音留空。
 # 讀音按 Lua transform（其他題取默認）算，改規則後要重核；鬼雷水蕉嶺型、紫金型兩讀都能打，列該型代表讀法。
@@ -1310,9 +1358,10 @@ ACCENT_QUESTIONS = [
     ("深身直", "深、身、直的韻母？", [("chim shin chid", "", [("q", 0)]),
                                 ("chiim shiin chiid", "", [("q", 1)])]),
 ]
-# 設定鍵：腔調各題＋r（一姨影的聲母）＋k（客家話鍵盤 0＝普客分離（26 鍵）、1＝薪典極速客鍵、2＝普客混打）
+# 設定鍵：腔調各題＋r（一姨影的聲母）＋k（客家話鍵盤 0＝普客分離（26 鍵）、1＝薪典極速客鍵、2＝普客混打、3＝九宮格）
+# T＝打調號（0 不打、1 打）、Y＝調類（0 六調、1 七調陸河型）、N＝調號寫法（0 八調號、1 順序號）；k＝3 九宮格
 ACCENT_KEYS = ["s", "a", "m", "n", "y", "i", "u", "e", "c", "j", "r", "k", "z", "l",
-               "t", "h", "x", "g", "o", "b", "w", "d", "v", "q", "f", "p", "E", "I", "Z"]
+               "t", "h", "x", "g", "o", "b", "w", "d", "v", "q", "f", "p", "E", "I", "Z", "T", "Y", "N", "K", "L", "P"]
 # 次序就是快捷鍵號，只能往後加（已裝的鍵盤送的是舊號）
 ACCENT_STEPS = [("s", 0), ("s", 1), ("s", 2), ("a", 0), ("a", 1), ("m", 0), ("m", 1), ("n", 0), ("n", 1),
                 ("i", 0), ("i", 1), ("u", 0), ("u", 1), ("e", 0), ("e", 1), ("c", 0), ("c", 1), ("c", 2), ("j", 0), ("j", 1), ("j", 2),
@@ -1322,12 +1371,15 @@ ACCENT_STEPS = [("s", 0), ("s", 1), ("s", 2), ("a", 0), ("a", 1), ("m", 0), ("m"
                 ("g", 0), ("g", 1), ("o", 0), ("o", 1), ("b", 0), ("b", 1), ("w", 0), ("w", 1), ("w", 2), ("d", 0), ("d", 1), ("x", 2), ("x", 3), ("x", 4), ("s", 3),
                 ("v", 0), ("v", 1), ("q", 0), ("q", 1), ("c", 3), ("f", 0), ("f", 1),
                 ("p", 0), ("p", 1), ("p", 2), ("E", 0), ("E", 1), ("I", 0), ("I", 1),
-                ("Z", 0), ("Z", 1), ("Z", 2), ("Z", 3)]
+                ("Z", 0), ("Z", 1), ("Z", 2), ("Z", 3),
+                ("T", 0), ("T", 1), ("Y", 0), ("Y", 1), ("N", 0), ("N", 1), ("k", 3),
+                ("K", 0), ("K", 1), ("L", 0), ("L", 1), ("L", 2), ("P", 0), ("P", 1)]
 CHORD_MODS = ["Control+Shift", "Control+Alt", "Shift+Alt", "Control+Shift+Alt"]
 # 滑行輸入（引擎補丁 Kewen.java）送音節前先送這個鍵，Lua 收到就補分隔符；腔調快捷鍵的 Control+Alt＋字母從 a 往後用，別用到 z
 GLIDE_CHORD = "Control+Alt+z"
-# 第 49–73 個用 Control+Alt+a…y（z 是滑行輸入），第 74 個起用 Alt+F1–F12（2026-12-21 字母用完）
-assert len(ACCENT_STEPS) <= 48 + 25 + 12, "腔調快捷鍵用完了：Alt+F12 之後要另想送法"
+# 第 49–73 個用 Control+Alt+a…y（z 是滑行輸入），第 74 個起用 Alt+F1–F12（2026-12-21 字母用完），
+# 再往後 Shift+F9–F12（Shift+F1–F8 是調號鍵）、Control+F1–F12（2026-12-26）
+assert len(ACCENT_STEPS) <= 48 + 25 + 12 + 4 + 12, "腔調快捷鍵用完了：Control+F12 之後要另想送法"
 
 
 def accent_chord(key, val):
@@ -1336,9 +1388,15 @@ def accent_chord(key, val):
     if n < 48:
         return f"{CHORD_MODS[n // 12]}+F{n % 12 + 1}"
     n -= 48
-    if n >= 25:
-        return f"Alt+F{n - 25 + 1}"
-    return f"Control+Alt+{chr(ord('a') + n)}"   # 不能帶 Shift：帶了 Trime 送大寫字母，對不上
+    if n < 25:
+        return f"Control+Alt+{chr(ord('a') + n)}"   # 不能帶 Shift：帶了 Trime 送大寫字母，對不上
+    n -= 25
+    if n < 12:
+        return f"Alt+F{n + 1}"
+    n -= 12
+    if n < 4:
+        return f"Shift+F{n + 9}"
+    return f"Control+F{n - 4 + 1}"
 
 
 # 從來都兩讀的字：另加讀音（含這些字的詞也各出一份）
@@ -1420,13 +1478,64 @@ USER_COMMON = [
     ("遐", "gai", [("箇", "gai")]),                # gai2 那
     # 2026-12-21 用戶：ng／n 打出 嗯、恩；hng／hm 打出 哼
     ("嗯", "ng", [("五", "ng")]),
-    ("恩", "ng", [("嗯", "ng")]),
+    # 恩 ng 2026-12-25 撤：最新字表 恩 只有 en1
     ("哼", "hng", [("哼", "hen")]),
     ("哼", "hm", [("哼", "hen")]),
     # 2026-12-21 用戶：佷 hen 第二人稱代詞（明顯少於“你”，排很後面一位）；𠹵 an 明顯次於咹。第四項＝取比較對象詞頻的幾成（默認八成）
     ("佷", "hen", [("很", "hen")], 0.3),
     ("𠹵", "an", [("咹", "an")], 0.3),
 ]
+
+
+# 數詞（2026-12-28 用戶：數字詞頻太低）：全由數字組成的詞，兩字的至少 LEVEL_WEIGHT[4]、三四字的至少 LEVEL_WEIGHT[3]，
+# 原詞頻的一成加在底數上保留先後；同詞的各打法按原比例一起抬（又讀照樣在後）。
+NUMERAL_CHARS = set("一二三四五六七八九十百千萬兩零廿卅")
+NUMERAL_FLOOR = {2: LEVEL_WEIGHT[4], 3: LEVEL_WEIGHT[3], 4: LEVEL_WEIGHT[3]}
+
+# 只打聲母的兩字詞（2026-12-28 用戶：ss zz cc xx 等憑常識排）：按這裏的先後排在該簡拼所有候選前面。
+# s 也簡拼 sh、z 簡拼 zh、c 簡拼 ch（字 sz 也算 c）；x＝sh 開頭。一詞的權重是全局的，同一詞別放進兩個簡拼
+# （sh+sh 的詞歸 xx，ss 不列，否則 xx 的排法會被 ss 的大權重打亂）。
+ABBREV_TOP = {
+    "ss": "數字 三十 先生 四十 十三 十四 首先 信息 小心 相信 細細 消息 事實 小時 三四 三歲 四歲 十歲 鎖匙 洗身 傞傞 洗衫 "
+          "新手 思想 生水".split(),   # 數字 排第一（2026-12-28 用戶：打 ss 數字要在前面）
+    "zz": "真正 這種 最終 隻隻 真真 總之 組織 姐姐 整整 早早 種子 桌子 豬仔 竹仔 這隻 製作 作者 主張 指正 追蹤 執着 終止".split(),
+    "cc": "清楚 謝謝 齊齊 七千 初七 親戚 從此 自從 就在 賺錢 初次 坐車 車站 從前 出錢 尺寸 親自 層次 漸漸 匆匆 炒菜 "
+          "全程 千千 七七 出錯 深深 重重 長長".split(),
+    "xx": "時常 常常 身上 城市 嘗試 試試 說說 收拾 順手 手上 上手 叔叔 受傷 誠實 熟手 手術 上市 食水 燒水 濕水 實施 時尚 "
+          "常識 時時 上述 水手 世上 樹上".split(),
+}
+
+
+def abbrev_hit(code: str, abbr: str):
+    """詞碼（不帶調、詞庫內部寫法）能否用這串聲母簡拼打出。"""
+    syls = code.split()
+    if len(syls) != len(abbr):
+        return False
+    full = {"x": ("sh",), "j": ("zh",), "q": ("ch",), "c": ("c", "sz")}
+    return all(y.startswith(full.get(a, (a,))) for y, a in zip(syls, abbr))
+
+
+def boost_words(tables):
+    """數詞保底、ABBREV_TOP 排先後。改 tables 裏的權重（同詞各打法按比例縮放）。"""
+    def scale(word, ok, target):
+        keys = [(t, k) for t in tables for k in t if k[0] == word and ok(k[1])]
+        top = max((t[k] for t, k in keys), default=0)
+        if top <= 0 or target <= top:
+            return False
+        for t, k in keys:
+            t[k] = round(t[k] * target / top, 1)
+        return True
+    words = {k[0] for t in tables for k in t}
+    for word in words:
+        if len(word) in NUMERAL_FLOOR and set(word) <= NUMERAL_CHARS:
+            top = max(t.get(k, 0) for t in tables for k in t if k[0] == word)
+            scale(word, lambda c: True, NUMERAL_FLOOR[len(word)] + top / 10)
+    for abbr, order in ABBREV_TOP.items():
+        base = max(w for t in tables for (wd, c), w in t.items() if abbrev_hit(c, abbr))
+        n = len(order)
+        for i, word in enumerate(order):
+            if not scale(word, lambda c: abbrev_hit(c, abbr), base * (1.2 + 0.5 * (n - i) / n)):
+                assert any(k[0] == word and abbrev_hit(k[1], abbr) for t in tables for k in t), f"ABBREV_TOP {abbr}：沒有 {word}"
 
 
 # 用字偏好（2026-12-20 用戶）：(不偏好, 偏好)。
@@ -1528,6 +1637,8 @@ def mark_entries(entries, hakka=False):
             out[(word, c)] = max(out[(word, c)], weight)
         for c, zi_alt in suffix_codes(word, base, hakka):   # 子尾 li、de 只當兼容打法，壓低，免得 屋子 頂掉 屋裏（vug li）
             out[(word, c)] = max(out[(word, c)], alt_weight(weight) if zi_alt else weight)
+        for c in [*extra_codes(word, base), *assim_codes(word, base), *(c for c, _ in suffix_codes(word, base, hakka))]:
+            ORIGIN.setdefault((word, c), (word, code))   # 查聲調用（tone_code）
     return out
 
 
@@ -1645,8 +1756,9 @@ ACCENT_ALGEBRA = """    - xform/[0-9]+$//
     - derive/^i/ri/
     # 魚（自成音節的 ng）都能打 n
     - derive/^ng$/n/
-    # 單打 z／c／s 即 zii／cii／sii
-    - derive/^([zcs])ii$/$1/
+    # 單打 z／c／s 即 zii／cii／sii。要寫成 abbrev（2026-12-28）：寫 derive 的話 s 成了完整拼寫，librime 就不再拿
+    # s 當簡拼，ss 只出 事事 絲絲、打不出 三十 先生。單打 s 先出 sii 的字靠 Lua 濾鏡。keep_tone 不管 abbrev，調號自己帶
+    - abbrev/^([zcs])ii([0-9]?)$/$1$2/
     # 26 鍵：r 打 ng，j q x 打 zh ch sh。鍵送的是原字母，回車提交原始輸入＝英文（right 照樣是 right）
     - derive/^ng/r/
     - derive/^zh/j/
@@ -1658,9 +1770,87 @@ ACCENT_ALGEBRA = """    - xform/[0-9]+$//
     - abbrev/^([a-z]).+$/$1/
     - abbrev/^([zcs]h).+$/$1/"""
 
+# ── 調號、九宮格（2026-12-26 用戶）──
+# 調號可打可不打：上面各條以 $ 結尾的規則都改成把音節末的調號帶着走（([0-9]?)$），最後再派生不帶調的。
+# 調號有三套寫法（設置 Y 調類：0 六調、1 七調陸河型；N 寫法：0 八調號、1 順序號）：
+#   八調號 1 2 3 5 7 8（七調陽去 6）；六調順序號 1 2 3 4 5 6；七調順序號 1 2 3 4（陰去）5（陽去）6 7。
+# 詞庫碼只有梅惠八調號（開尾只帶 1 2 3 5 0，入聲只帶 7 8），所以各套寫法都派生進拼音表，Lua 按設置篩。
+TONE_ALT_RULES = """    # 調號：八調號之外，順序號（去 4、陰入 5／6、陽入 6／7）、七調陽去 6 也收（Lua 按設置 Y N 篩）
+    - derive/5$/4/
+    - derive/5$/6/
+    - derive/7$/5/
+    - derive/7$/6/
+    - derive/8$/6/
+    - derive/8$/7/
+    # 調號可打可不打
+    - derive/[0-9]$//"""
+# 九宮格的調號鍵送 a–i（調號 0–8），和 2–9 的字母鍵分開
+T9_KEYS = "22233344455566677778889999"
+T9_TONE_MARK = "abcdefghi"
+
+
+def keep_tone(rules):
+    """拼寫規則改成帶着調號走：以 $ 結尾的規則多抓一組 ([0-9]?) 接回去；去調那條刪掉。"""
+    out = []
+    for line in rules.splitlines():
+        s = line.strip()
+        if s.startswith("- ") and not s.startswith("- abbrev/"):
+            op, pat, rep, *rest = s[2:].split("/")
+            if op == "xform" and pat == "[0-9]+$":
+                continue
+            if pat.endswith("$"):
+                n = re.compile(pat).groups
+                pat, rep = pat[:-1] + "([0-9]?)$", rep + f"${n + 1}"
+            pat = pat.replace("[^g]", "[^g0-9]")   # 南＝藍 ^n([^g])：別把 n5 的調號當韻母
+            line = line[:line.index("- ")] + "- " + "/".join([op, pat, rep, *rest])
+        out.append(line)
+    return "\n".join(out)
+
+
+def drop_sections(rules, heads):
+    """刪掉以這些註釋開頭的整段規則（到下一條註釋為止）。"""
+    out, skip = [], False
+    for line in rules.splitlines():
+        if line.strip().startswith("#"):
+            skip = any(h in line for h in heads)
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
+# 26 鍵、極速客鍵、混打共用的拼音表（帶調號、可不打）
+TONED_ALGEBRA = keep_tone(ACCENT_ALGEBRA) + "\n" + TONE_ALT_RULES
+# 九宮格：不要 26 鍵的 r j q x 代打、韻尾 r（數字鍵上只會多出撞碼）；調號先換成大寫佔位，字母換數字，佔位再換成 a–i
+T9_ALGEBRA = (keep_tone(drop_sections(ACCENT_ALGEBRA, ("26 鍵：", "韻尾 ng 也打 r"))) + "\n" + TONE_ALT_RULES + "\n"
+              + "    # 九宮格：字母換成 2–9，調號換成 a–i（調號鍵送的字母）\n"
+              + "".join(f"    - xform/{d}$/{chr(65 + d)}/\n" for d in range(9))
+              + f"    - xlit/abcdefghijklmnopqrstuvwxyz/{T9_KEYS}/\n"
+              + "\n".join(f"    - xform/{chr(65 + d)}$/{T9_TONE_MARK[d]}/" for d in range(9)))
+
 
 def lua_val(v):
     return f'"{v}"' if isinstance(v, str) else str(v)
+
+
+def zcs_lua_table():
+    """單字 zii cii sii 讀音（帶調，取詞頻最高的一條），按詞頻排：{z = {{"做", "zii5"}, …}, …}，給濾鏡單打 z c s 用。"""
+    best = {}
+    for f in sorted(DIST.glob("meihui_hakka_*.dict.yaml")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            p = line.split("\t")
+            if len(p) < 3 or len(p[0]) != 1 or not re.fullmatch(r"(sz|[zcs])ii[0-9]", p[1]):
+                continue
+            w = float(p[2] or 0)
+            for letter in (("s", "c") if p[1].startswith("sz") else (p[1][0],)):
+                k = (letter, p[0])
+                if k not in best or w > best[k][0]:
+                    best[k] = (w, p[1])
+    assert best, "詞庫還沒寫出，zcs_lua_table 要在 write_dict 之後"
+    out = []
+    for letter in "zcs":
+        items = sorted(((ch, v) for (l, ch), v in best.items() if l == letter), key=lambda x: (-x[1][0], x[0]))
+        out.append(f"  {letter} = {{" + ", ".join(f'{{"{ch}", "{c}"}}' for ch, (w, c) in items) + "}")
+    return "{\n" + ",\n".join(out) + "\n}"
 
 
 def write_lua():
@@ -1672,8 +1862,79 @@ local KEYS = {{{", ".join(f'"{k}"' for k in ACCENT_KEYS)}}}
 M.CHORDS = {{
 {chords}
 }}
-M.HAKKA = {{[0] = "{SCHEMA_ID}", [1] = "{SCHEMA_K}", [2] = "{SCHEMA_MIX}"}}
+M.HAKKA = {{[0] = "{SCHEMA_ID}", [1] = "{SCHEMA_K}", [2] = "{SCHEMA_MIX}", [3] = "{SCHEMA_T9}", [4] = "{SCHEMA_MIX9}"}}
 M.PUTONG = "{SCHEMA_PT}"
+M.PUTONG9 = "{SCHEMA_PT9}"
+-- k（方案）由 K（0 普客分離、1 普客混打）和 L（客家話佈局 0 26 鍵、1 薪典極速客鍵、2 九宮格）推出
+local K_OF = {{[0] = {{[0] = 0, [1] = 1, [2] = 3}}, [1] = {{[0] = 2, [1] = 2, [2] = 4}}}}
+local KL_OF = {{[0] = {{0, 0}}, [1] = {{0, 1}}, [2] = {{1, 0}}, [3] = {{0, 2}}, [4] = {{1, 2}}}}
+function M.is_t9(k) return k == 3 or k == 4 end
+function M.is_mix(k) return k == 2 or k == 4 end
+-- 分離時按“普”切到的普通話方案（P＝1 九宮格）
+function M.putong(o)
+  o = o or M.get()
+  return o.P == 1 and M.PUTONG9 or M.PUTONG
+end
+function M.is_putong(sid) return sid == M.PUTONG or sid == M.PUTONG9 end
+-- 各客家話方案：k＝哪種鍵盤（3 九宮格），tone＝有調號鍵的版本是六調還是七調鍵盤
+M.INFO = {{}}
+for k, base in pairs(M.HAKKA) do
+  M.INFO[base] = {{k = k}}
+  for _, n in ipairs({{6, 7}}) do M.INFO[base .. "_t" .. n] = {{k = k, tone = n}} end
+end
+-- 調號鍵（{TONE_CHORD_DOC}）：送的是調類（八調號寫法），Lua 按設定換成用戶那套調號再接進輸入
+M.TONE_CHORDS = {{{", ".join(f'{{"{TONE_CHORD.format(n=c)}", "{c}"}}' for c in TONE_CATS)}}}
+M.T9 = "{T9_KEYS}"
+M.T9_TONE = "{T9_TONE_MARK}"
+
+-- 按設定該用的方案：k 鍵盤；T＝1 打調號，就用帶調號鍵的版本（Y＝1 七調鍵盤）
+function M.schema(o)
+  o = o or M.get()
+  local base = M.HAKKA[o.k] or M.HAKKA[0]
+  if o.T == 1 then return base .. "_t" .. (o.Y == 1 and 7 or 6) end
+  return base
+end
+
+-- 調類（八調號寫法）→ 用戶打的調號。N＝1 順序號：六調 1 2 3 4 5 6，七調 1 2 3 4 5 6 7
+local SEQ = {{[0] = {{["1"] = "1", ["2"] = "2", ["3"] = "3", ["5"] = "4", ["6"] = "4", ["7"] = "5", ["8"] = "6", ["0"] = "0"}},
+             [1] = {{["1"] = "1", ["2"] = "2", ["3"] = "3", ["5"] = "4", ["6"] = "5", ["7"] = "6", ["8"] = "7", ["0"] = "0"}}}}
+function M.tone_token(cat, o)
+  if o.N == 1 then return SEQ[o.Y == 1 and 1 or 0][cat] end
+  return cat
+end
+
+-- 七調（陸河型）去聲分陰陽：meihui_qu.txt（字<Tab>5／6／56，make_qu.py 按音典海陸片定），沒收的字 5、6 都認
+local qu
+function M.qu(ch)
+  if not qu then
+    qu = {{}}
+    for _, dir in ipairs({{rime_api.get_user_data_dir(), rime_api.get_shared_data_dir()}}) do
+      local f = io.open(dir .. "/{QU_FILE}", "r")
+      if f then
+        for line in f:lines() do
+          local c, t = line:match("^([^\\t#]+)\\t(%d+)$")
+          if c then qu[c] = t end
+        end
+        f:close()
+        break
+      end
+    end
+  end
+  return qu[ch]
+end
+
+-- 某音節（詞庫碼的調 t，ch＝對應的字）可以打哪些調號、注音怎麼寫
+function M.tones(t, ch, o)
+  if t == nil or t == "" then return {{}}, "" end
+  local cats = t
+  if t == "5" and o.Y == 1 then cats = (ch and M.qu(ch)) or "56" end
+  local toks, shown = {{}}, {{}}
+  for c in cats:gmatch("%d") do
+    local d = M.tone_token(c, o)
+    if d then toks[d] = true; shown[#shown + 1] = d end
+  end
+  return toks, table.concat(shown, "/")
+end
 
 local function path()
   return rime_api.get_user_data_dir() .. "/meihui_accent.txt"
@@ -1690,6 +1951,11 @@ function M.load()
     if not txt:find("Z=", 1, true) and (o.s > 0 or o.n == 1) then o.Z = 1 end
     -- 瓜光官併題（2026-12-21）：丟 u 的（ga）只有 gong gon 一型
     if o.g == 1 then o.o = 1; o.b = 0 end
+    -- 鍵盤設定拆成 K、L（2026-12-26）：舊檔只有 k
+    if not txt:find("K=", 1, true) then
+      local kl = KL_OF[o.k] or KL_OF[0]
+      o.K, o.L = kl[1], kl[2]
+    end
     f:close()
   end
   M.opts = o
@@ -1707,6 +1973,12 @@ end
 function M.set(k, v)
   local o = M.get()
   o[k] = v
+  if k == "k" then   -- 舊快捷鍵直接給 k
+    local kl = KL_OF[v] or KL_OF[0]
+    o.K, o.L = kl[1], kl[2]
+  elseif k == "L" and v == 1 then o.K = 0           -- 極速客鍵只配普客分離
+  elseif k == "K" and v == 1 and o.L == 1 then o.L = 0 end
+  o.k = K_OF[o.K == 1 and 1 or 0][o.L] or 0
   local f = io.open(path(), "w")
   if f then
     for _, kk in ipairs(KEYS) do f:write(kk .. "=" .. o[kk] .. "\\n") end
@@ -1888,6 +2160,12 @@ local spellings = require("meihui_accent_spell")
 --   路過的元音能拼就用上（每個 +200，比頻次重：guain 出 guan、直線 diau 出 diau，要 gun、diu 就繞開）。
 local glide_src, glide_cache = nil, {}
 
+-- 本方案是哪種客家話鍵盤（state.INFO 的 k：0 26 鍵、1 薪典極速客鍵、2 普客混打、3 九宮格、4 普客混打九宮格；普通話方案 nil）
+local function kind(sid)
+  local i = state.INFO[sid]
+  return i and i.k
+end
+
 local function glide_load()
   if glide_src then return glide_src end
   glide_src = {h = {}, p = {}}
@@ -1915,7 +2193,7 @@ local function glide_table(env)
   local key = sid .. table.concat(ks)
   if glide_cache[key] then return glide_cache[key] end
   local src, w = glide_load(), {}
-  if sid ~= state.PUTONG then
+  if not state.is_putong(sid) then
     local r = o.r == 1
     for _, e in ipairs(src.h) do
       local x, xau = state.transform(e[1], o)
@@ -1924,11 +2202,11 @@ local function glide_table(env)
       end
     end
   end
-  if sid == state.PUTONG or sid == state.HAKKA[2] then
+  if state.is_putong(sid) or state.is_mix(kind(sid)) then
     for _, e in ipairs(src.p) do w[e[1]] = (w[e[1]] or 0) + e[2] end
   end
   local t = {}
-  local kj = sid == state.HAKKA[1]
+  local kj = kind(sid) == 1
   for v, n in pairs(w) do
     local m = v
     if kj then m = v:gsub("r", "y"):gsub("zh", "j"):gsub("ch", "q"):gsub("sh", "x"):gsub("ng", "r") end
@@ -1986,7 +2264,7 @@ local function glide_decode(env, seq)
   if #L == 0 then return "" end
   S[1], S[#L] = true, true
   local best, bs = nil, nil
-  local pass = env.engine.schema.schema_id == state.HAKKA[1] and 200 or 0
+  local pass = kind(env.engine.schema.schema_id) == 1 and 200 or 0
   for _, e in ipairs(glide_table(env)) do
     local f = glide_fit(e[1], L, S, pass)
     if f then
@@ -1996,7 +2274,7 @@ local function glide_decode(env, seq)
   end
   if best then return best end
   local out = {}   -- 沒有能打的音節：只留有意字母
-  local back = env.engine.schema.schema_id == state.HAKKA[1] and {j = "zh", q = "ch", x = "sh", r = "ng"} or {}
+  local back = kind(env.engine.schema.schema_id) == 1 and {j = "zh", q = "ch", x = "sh", r = "ng"} or {}
   for k = 1, #L do if S[k] then out[#out + 1] = back[L[k]] or L[k] end end
   return table.concat(out)
 end
@@ -2007,7 +2285,33 @@ local function init(env)
     env.keys[#env.keys + 1] = {KeyEvent(c[1]), c[2], c[3]}
   end
   env.glide = KeyEvent("{GLIDE_CHORD}")
+  env.tones = {}
+  for _, t in ipairs(state.TONE_CHORDS) do env.tones[#env.tones + 1] = {KeyEvent(t[1]), t[2]} end
+  -- 電腦版才讓單按 Shift 切中／西文；手機鍵盤上的 ⇧ 是“打大寫”，照舊不切（見方案 ascii_composer）
+  local ok, name = pcall(function() return rime_api.get_distribution_code_name() end)
+  name = ok and name and name:lower() or ""
+  env.desktop = not name:find("android") and (name:find("squirrel") or name:find("weasel")
+    or name:find("ibus") or name:find("fcitx")) and true or false
   state.load()
+end
+
+-- 單按一下 Shift（中間沒按別的鍵）：切中／西文，正在打的字母原樣上屏
+local function shift_toggle(key, env)
+  local code = key.keycode
+  local shift = code == 0xffe1 or code == 0xffe2
+  if not key:release() then
+    env.shift_alone = shift and not (key:ctrl() or key:alt() or key:super())
+    return false
+  end
+  if not (shift and env.shift_alone) then return false end
+  env.shift_alone = false
+  local ctx = env.engine.context
+  if ctx:is_composing() then
+    env.engine:commit_text(ctx.input)
+    ctx:clear()
+  end
+  ctx:set_option("ascii_mode", not ctx:get_option("ascii_mode"))
+  return true
 end
 
 -- 切到某方案並回到中文狀態；Trime 收到方案變更會換成同名鍵盤
@@ -2021,6 +2325,7 @@ local function go(env, id)
 end
 
 local function func(key, env)
+  if env.desktop and shift_toggle(key, env) then return 1 end
   if key:release() then return 2 end
   if key:eq(env.glide) then
     if not env.gliding then env.gliding = {}; return 1 end
@@ -2039,16 +2344,32 @@ local function func(key, env)
     if c:match("^%l$") then env.gliding[#env.gliding + 1] = c; return 1 end
     env.gliding = nil   -- 送到一半來了別的鍵：作廢
   end
+  -- 調號鍵：送來的是調類（八調號寫法），按設定換成用戶那套調號接到輸入後面（九宮格換成 a–i）；沒在打字就不理
+  for _, t in ipairs(env.tones) do
+    if key:eq(t[1]) then
+      local ctx = env.engine.context
+      local k = kind(env.engine.schema.schema_id)
+      local d = k and ctx:is_composing() and state.tone_token(t[2], state.get())
+      if d then
+        if state.is_t9(k) then d = state.T9_TONE:sub(d + 1, d + 1) end
+        ctx.input = ctx.input .. d
+      end
+      return 1
+    end
+  end
   for _, c in ipairs(env.keys) do
     if key:eq(c[1]) then
       if c[2] == "mode" then
         -- 普客混打本身能打普通話，不再切到普通話鍵盤
-        local mix = state.get().k == 2
-        go(env, c[3] == "putong" and not mix and state.PUTONG or state.HAKKA[state.get().k] or state.HAKKA[0])
+        local mix = state.is_mix(state.get().k)
+        go(env, c[3] == "putong" and not mix and state.putong() or state.schema())
       else
         state.set(c[2], c[3])
         env.engine.context:clear()
-        if c[2] == "k" then go(env, state.HAKKA[c[3]]) end
+        -- 換鍵盤、開關調號、換調類（六調／七調調號鍵）都要換方案
+        local sid = env.engine.schema.schema_id
+        if c[2] == "k" or c[2] == "K" or c[2] == "L" or (c[2] == "T" or c[2] == "Y") and kind(sid) then go(env, state.schema())
+        elseif c[2] == "P" and state.is_putong(sid) then go(env, state.putong()) end
       end
       return 1
     end
@@ -2063,7 +2384,8 @@ local state = require("meihui_accent_state")
 local display = state.display
 
 -- 本腔讀音可以怎麼打；每種打法配一個注音（shows）：簡寫、26 鍵照本音注，兩讀都能打的注用戶打的那個
-local function spellings(x, o, r, xau)
+-- t9：九宮格不要 26 鍵的 r j q x 代打、韻尾 r
+local function spellings(x, o, r, xau, t9)
   local d = display(x, r)
   local list, shows = {x}, {d}
   local function add(v, w) list[#list + 1] = v; shows[#shows + 1] = w end
@@ -2087,6 +2409,7 @@ local function spellings(x, o, r, xau)
     local rest = y:match("^ngu([aoe].*)$")
     if rest then add("ng" .. rest, "ng" .. rest) end
   end
+  if t9 then return {list = list, shows = shows} end
   -- 26 鍵的 r j q x（ng zh ch sh）
   n = #list
   for k = 1, n do
@@ -2106,36 +2429,51 @@ end
 
 return spellings
 """, encoding="utf-8")
-    (DIST / "lua" / "meihui_accent_filter.lua").write_text("""-- 按腔調設定篩候選、改注音。詞庫碼是梅惠音（豪韻記作 ao）。由 gen.py 生成。
+    (DIST / "lua" / "meihui_accent_filter.lua").write_text("""-- 按腔調設定篩候選、改注音。詞庫碼是梅惠音（豪韻記作 ao）、帶八調號。由 gen.py 生成。
 local state = require("meihui_accent_state")
-local transform, display = state.transform, state.display
+local transform = state.transform
 
 local spellings = require("meihui_accent_spell")
 
+-- 單打 z c s 先出 zii cii sii 的字（2026-12-28）：s 現在是簡拼，Rime 會混出兩三千個 s／sh 字，同字只給一個候選
+-- （事 先給 she5、做 先給 zo5），等它排完太慢。這些字由濾鏡自己按這個讀音的詞頻先出，Rime 給的同字跳過。
+-- 字表由 gen.py 從詞庫生成：{字, 讀音}，按詞頻排好。
+local ZCS = """ + zcs_lua_table() + """
+
 -- 輸入能否切成各音節的某種打法；能的話 pick 記下各音節用的那種打法的注音。
+-- 音節後可以跟一個調號（tk＝調號字元的樣式：26 鍵是數字，九宮格是 a–i），要是本音節認的（alts[i].toks）。
 -- 簡拼：一個音節可以只打頭一個字母（zh ch sh 可打兩個），同方案的 abbrev 規則；注音照出全音。
 -- bad 記已知切不通的 (位置, 音節序)，免得長詞反覆回溯。
-local function match(s, pos, alts, idx, pick, bad, abbr)
+local function match(s, pos, alts, idx, pick, bad, abbr, tk)
   if idx > #alts then return pos > #s end
   local key = pos * 64 + idx
   if bad[key] then return false end
-  local list = alts[idx].list
-  for k, v in ipairs(list) do
-    if s:sub(pos, pos + #v - 1) == v and match(s, pos + #v, alts, idx + 1, pick, bad, abbr) then
-      pick[idx] = alts[idx].shows[k]
+  local a = alts[idx]
+  local function rest(np, k)
+    local c = s:sub(np, np)
+    local typed = false
+    if c ~= "" and c:match(tk) then
+      if not a.toks[c] then return false end
+      np = np + 1
+      typed = c
+    end
+    if match(s, np, alts, idx + 1, pick, bad, abbr, tk) then
+      pick[idx] = a.shows[k]
+      -- 打了調號的音節記下調號字元：九宮格的 preedit 要寫出來（2026-12-27 用戶：打的時候都顯示調號）
+      pick.typed = pick.typed or {}
+      pick.typed[idx] = typed
       return true
     end
-  end
-  if not abbr then
-    bad[key] = true
     return false
   end
-  for k, v in ipairs(list) do
-    local n = v:match("^[zcs]h.") and 2 or 1
-    for m = n, 1, -1 do
-      if #v > m and s:sub(pos, pos + m - 1) == v:sub(1, m) and match(s, pos + m, alts, idx + 1, pick, bad, abbr) then
-        pick[idx] = alts[idx].shows[k]
-        return true
+  for k, v in ipairs(a.keys) do
+    if s:sub(pos, pos + #v - 1) == v and rest(pos + #v, k) then return true end
+  end
+  if abbr then
+    for k, v in ipairs(a.keys) do
+      local n = a.list[k]:match("^[zcs]h.") and 2 or 1
+      for m = n, 1, -1 do
+        if #v > m and s:sub(pos, pos + m - 1) == v:sub(1, m) and rest(pos + m, k) then return true end
       end
     end
   end
@@ -2143,44 +2481,123 @@ local function match(s, pos, alts, idx, pick, bad, abbr)
   return false
 end
 
+local T9 = {}
+for i = 1, 26 do T9[string.char(96 + i)] = state.T9:sub(i, i) end
+
 local function init(env)
   state.load()
+  local info = state.INFO[env.engine.schema.schema_id] or {}
+  env.t9 = state.is_t9(info.k)
+  env.tk = env.t9 and "[a-i]" or "%d"
+end
+
+-- 候選詞的各個字（UTF-8），字數和音節數對得上才拿來查七調的陰陽去
+local function chars(text)
+  local t = {}
+  for _, c in utf8.codes(text) do t[#t + 1] = utf8.char(c) end
+  return t
 end
 
 local function func(input, env)
   local o = state.get()
   local r = o.r == 1
   local text = env.engine.context.input
+  local t9 = env.t9
+  local zcs = not t9 and text:match("^([zcs])%d?$")
+  zcs = zcs and ZCS[zcs]
   -- 靠簡拼才對得上的候選壓在同長度的全拼候選後面（只打 s 先出 sii 的字、mhe 先出 m he），最多壓 100 個
   local held = {}
   local function flush()
     for _, c in ipairs(held) do yield(c) end
     held = {}
   end
-  for cand in input:iter() do
+  local function handle(cand)
     local code = cand.comment
     if #held > 0 and cand._end < held[1]._end then flush() end
-    if code == nil or not code:match("^[a-z]+[a-z ]*$") then
+    if code == nil or not code:match("^[a-z]+[a-z0-9 ]*$") then
       yield(cand)
     else
       local seg = text:sub(cand.start + 1, cand._end):gsub("[' ]", "")
-      local alts, shown = {}, {}
-      for syl in code:gmatch("%S+") do
-        local x, xau = transform(syl, o)
-        alts[#alts + 1] = spellings(x, o, r, xau)
+      -- 篩候選用不帶調的讀音，調號另按設定（八調號／順序號、六調／七調）比對、寫注音
+      local alts, shown, tones = {}, {}, {}
+      local syls = {}
+      for syl in code:gmatch("%S+") do syls[#syls + 1] = syl end
+      local hz = o.Y == 1 and chars(cand.text) or {}
+      if #hz ~= #syls then hz = {} end
+      for i, syl in ipairs(syls) do
+        local bare, tone = syl:match("^([a-z]+)(%d*)$")
+        local x, xau = transform(bare, o)
+        local a = spellings(x, o, r, xau, t9)
+        local toks, tshow = state.tones(tone, hz[i], o)
+        if t9 then
+          local m = {}
+          for d in pairs(toks) do m[state.T9_TONE:sub(d + 1, d + 1)] = true end
+          toks = m
+          a.keys = {}
+          for k, v in ipairs(a.list) do a.keys[k] = v:gsub("%l", T9) end
+        else
+          a.keys = a.list
+        end
+        a.toks = toks
+        alts[i], tones[i] = a, tshow
       end
-      if match(seg, 1, alts, 1, shown, {}, false) then
-        yield(ShadowCandidate(cand, cand.type, cand.text, table.concat(shown, " ")))
-      elseif match(seg, 1, alts, 1, shown, {}, true) then
-        held[#held + 1] = ShadowCandidate(cand, cand.type, cand.text, table.concat(shown, " "))
-        if #held >= 100 then flush() end
+      local function note()
+        local t = {}
+        for i, v in ipairs(shown) do t[i] = v .. (tones[i] or "") end
+        return table.concat(t, " ")
+      end
+      local hit = match(seg, 1, alts, 1, shown, {}, false, env.tk)
+      if hit or match(seg, 1, alts, 1, shown, {}, true, env.tk) then
+        -- 九宮格：上面的輸入碼（數字）換成候選的拼音（要設在原候選上，ShadowCandidate 的 preedit 取原候選的）
+        if t9 then
+          local p = {}
+          for i, v in ipairs(shown) do
+            local tc = shown.typed and shown.typed[i]
+            p[i] = v .. (tc and (state.T9_TONE:find(tc, 1, true) - 1) or tones[i] or "")
+          end
+          cand.preedit = table.concat(p, " ")
+        end
+        local c = ShadowCandidate(cand, cand.type, cand.text, note())
+        -- 多音節只打聲母（ss zz cc）：全是簡拼，照詞頻排，不讓 事事 做做 這類 zii 詞搶前（2026-12-28）
+        if hit or (not t9 and #syls > 1 and not seg:find("[aeiou]")) then yield(c) else
+          held[#held + 1] = c
+          if #held >= 100 then flush() end
+        end
       end
     end
+  end
+  if zcs then
+    local seen = {}
+    for _, it in ipairs(zcs) do
+      seen[it[1]] = true
+      handle(Candidate("zcs", 0, #text, it[1], it[2]))   -- 調號對不上的 handle 自己篩掉
+    end
+    for cand in input:iter() do
+      if not seen[cand.text] then handle(cand) end
+    end
+  else
+    for cand in input:iter() do handle(cand) end
   end
   flush()
 end
 
 return {init = init, func = func}
+""", encoding="utf-8")
+    (DIST / "lua" / "meihui_t9_preedit.lua").write_text("""-- 九宮格普通話候選（明月，注音是不帶調的拼音）：上面的輸入碼（數字）換成拼音，注音清空讓 meihui_putong_note 補客拼。
+-- 客家話候選的注音帶調號，不動（meihui_accent_filter 自己換）。由 gen.py 生成。
+local function func(input, env)
+  for cand in input:iter() do
+    local code = cand.comment
+    if code and code:match("^[a-z][a-z ]*$") then
+      -- 都改在原候選上：ShadowCandidate 的 preedit 取原候選的，注音給空字串也會退回原候選的
+      cand.preedit = code
+      cand.comment = ""
+    end
+    yield(cand)
+  end
+end
+
+return func
 """, encoding="utf-8")
     (DIST / "lua" / "meihui_putong_note.lua").write_text(f"""-- 普通話（明月）候選旁注客拼，按腔調設定顯示。由 gen.py 生成。
 -- {NOTE_FILE}：每行“詞<Tab>讀音”，按 UTF-8 位元組排序；讀音音節空格分隔，單字多音用 / 分隔。
@@ -2303,8 +2720,10 @@ def write_putong_note(site_marked, auto_marked):
 
 
 def schema_text(sid, name, description, *, processors, translator, filters, algebra, alphabet=ALPHABET, key_binder_extra="", dependencies=(),
-                translators="    - punct_translator\n    - script_translator"):
+                translators="    - punct_translator\n    - script_translator", initials=None):
     deps = "".join(f"\n    - {d}" for d in dependencies)
+    # initials：能開始打字的鍵（調號、九宮格的調號字母不能起頭：沒在打字時照常上屏數字）
+    ini = f"\n  initials: {initials}" if initials else ""
     deps = f"\n  dependencies:{deps}" if deps else ""
     return f"""# Rime schema
 # encoding: utf-8
@@ -2346,7 +2765,7 @@ engine:
 {filters}
 
 speller:
-  alphabet: {alphabet}
+  alphabet: {alphabet}{ini}
   delimiter: " '"
   algebra:
 {algebra}
@@ -2408,9 +2827,8 @@ LUNA_ALGEBRA = """    - erase/^xx$/
 
 
 def write_schemas():
-    for old in DIST.glob(f"{SCHEMA_ID}*.schema.yaml"):   # 清掉舊版方案檔（含已撤的 meihui_hakka_r）
-        if old.name not in (f"{SCHEMA_ID}.schema.yaml", f"{SCHEMA_K}.schema.yaml"):
-            old.unlink()
+    for old in [*DIST.glob(f"{SCHEMA_ID}*.schema.yaml"), *DIST.glob(f"{SCHEMA_MIX}*.schema.yaml"), *DIST.glob(f"{SCHEMA_PT9}*.schema.yaml")]:
+        old.unlink()   # 清掉舊版方案檔（含已撤的 meihui_hakka_r），下面全部重寫
     (DIST / "meihui_accent.yaml").unlink(missing_ok=True)   # 舊的 i／r 切方案快捷鍵表，改由 Lua 處理
     hakka_translator = f"""  dictionary: {SCHEMA_ID}
   # 各方案共用同一份拼音表
@@ -2421,29 +2839,57 @@ def write_schemas():
   # 不拿半個音節聯想（只打 sa 不出 sab…）；只打聲母頭一個字母靠拼寫規則的簡拼出字
   enable_completion: false"""
     desc = ("    梅惠客家話：明月詞表自動注音＋薪典梅州、惠陽詞表。\n"
-            "    通用客拼，不打聲調，任何 26 鍵鍵盤都能直接輸入。{note}\n"
+            "    通用客拼，調號可打可不打（_t6、_t7 方案多一排調號鍵），任何 26 鍵鍵盤都能直接輸入。{note}\n"
             "    各腔調共用同一份詞庫和拼音表，按使用者目錄 meihui_accent.txt 的設定篩候選、顯示注音；\n"
             "    按鍵盤頂欄的 ⚙（或長按空格）可設置。")
-    for sid, name, note in [(SCHEMA_ID, "梅惠客家話", ""),
-                            (SCHEMA_K, "梅惠客家話·薪典極速客鍵", "本方案只是換成薪典極速客鍵，詞庫、設定與「梅惠客家話」相同。")]:
+    hakka_filters = "    - lua_filter@*meihui_accent_filter\n    - simplifier\n    - uniquifier"
+    mix_note = ("    普通話拼音、通用客拼都能打：客家話詞庫和明月拼音詞庫一起出候選，客家話候選注客拼，普通話候選旁注客拼。\n"
+                "    26 鍵的 r j q x：普通話照用，客家話當 ng zh ch sh。設定與「梅惠客家話」相同。")
+    t9_translator = hakka_translator.replace(f"prism: {SCHEMA_ID}", f"prism: {SCHEMA_T9}").replace(
+        "# 各方案共用同一份拼音表", "# 九宮格另一份拼音表（字母換數字），各九宮格方案共用")
+    # 九宮格的明月：拼音表 meihui_putong_9（LUNA_ALGEBRA 再換數字）；注音要拼音，給 meihui_t9_preedit 換上面的輸入碼
+    pt9_dict = f"dictionary: luna_pinyin\n  prism: {SCHEMA_PT9}\n  spelling_hints: 30\n  always_show_comments: true"
+    t9_filters = "    - lua_filter@*meihui_t9_preedit\n"
+    # 各客家話方案：(方案, 名字, 說明, 翻譯器, 濾鏡, 拼寫規則, 字母表)
+    kinds = [
+        (SCHEMA_ID, "梅惠客家話", desc.format(note=""), hakka_translator, hakka_filters, TONED_ALGEBRA, ALPHABET, None),
+        (SCHEMA_K, "梅惠客家話·薪典極速客鍵",
+         desc.format(note="本方案只是換成薪典極速客鍵，詞庫、設定與「梅惠客家話」相同。"),
+         hakka_translator, hakka_filters, TONED_ALGEBRA, ALPHABET, None),
+        # 普客混打：主翻譯器同客家話方案（同一份詞庫、拼音表、拼寫規則）；明月走 putong 命名空間，
+        # 用 meihui_putong 方案編好的拼音表（所以要依賴它）。先客家話過濾器（只篩有客拼注音的候選），再給普通話候選旁注客拼。
+        (SCHEMA_MIX, "普客混打", mix_note,
+         hakka_translator + "\n\nputong:\n  dictionary: luna_pinyin\n  prism: meihui_putong",
+         "    - lua_filter@*meihui_accent_filter\n    - lua_filter@*meihui_putong_note\n    - simplifier\n    - uniquifier",
+         TONED_ALGEBRA, ALPHABET, "    - punct_translator\n    - script_translator\n    - script_translator@putong"),
+        (SCHEMA_T9, "梅惠客家話·九宮格",
+         desc.format(note="本方案是九宮格：2–9 打字母、1 分音節，詞庫、設定與「梅惠客家話」相同。"),
+         t9_translator, hakka_filters, T9_ALGEBRA, "23456789", None),
+        (SCHEMA_MIX9, "普客混打·九宮格", mix_note.replace("26 鍵的 r j q x：普通話照用，客家話當 ng zh ch sh。", "九宮格：2–9 打字母、1 分音節。"),
+         t9_translator + "\n\nputong:\n  " + pt9_dict,
+         t9_filters + "    - lua_filter@*meihui_accent_filter\n    - lua_filter@*meihui_putong_note\n    - simplifier\n    - uniquifier",
+         T9_ALGEBRA, "23456789", "    - punct_translator\n    - script_translator\n    - script_translator@putong"),
+    ]
+    variants = []
+    for sid, name, note, tr, flt, alg, alpha, trs in kinds:
+        t9 = sid in (SCHEMA_T9, SCHEMA_MIX9)
+        variants.append((sid, name, note, tr, flt, alg, alpha, trs, None))
+        for n in TONE_KBS:   # 帶調號鍵的版本：alphabet 多了調號（九宮格是 a–i），不能起頭
+            tone_alpha = alpha + (T9_TONE_MARK if t9 else "0123456789")
+            variants.append((f"{sid}_t{n}", f"{name}·{'六' if n == 6 else '七'}調調號鍵",
+                             note + f"\n    本方案多一排{'六' if n == 6 else '七'}調的調號鍵（設置裏打開“打調號”才用）。",
+                             tr, flt, alg, tone_alpha, trs, alpha))
+    all_ids = [v[0] for v in variants]
+    for sid, name, note, tr, flt, alg, alpha, trs, initials in variants:
+        extra = {"translators": trs} if trs else {}
+        # 安卓：其他方案靠客家話方案帶着編譯。手機上方案清單沒更新（舊版升級）時，
+        # 只列 meihui_hakka 也會把它們建好；否則切到“普”是空方案，字母直接上屏。
+        deps = ([i for i in all_ids if i != SCHEMA_ID] + [SCHEMA_PT, SCHEMA_PT9]) if sid == SCHEMA_ID else \
+            (SCHEMA_T9, SCHEMA_PT9) if sid.startswith(SCHEMA_MIX9) else \
+            (SCHEMA_ID, SCHEMA_PT) if sid.startswith(SCHEMA_MIX) else ()
         (DIST / f"{sid}.schema.yaml").write_text(schema_text(
-            sid, name, desc.format(note=note), processors=PROCESSORS, translator=hakka_translator,
-            filters="    - lua_filter@*meihui_accent_filter\n    - simplifier\n    - uniquifier",
-            algebra=ACCENT_ALGEBRA,
-            # 安卓：普、薪典極速客鍵兩個方案靠客家話方案帶着編譯。手機上方案清單沒更新（舊版升級）時，
-            # 只列 meihui_hakka 也會把它們建好；否則切到“普”是空方案，字母直接上屏。
-            dependencies=(SCHEMA_K, SCHEMA_PT, SCHEMA_MIX) if sid == SCHEMA_ID else ()), encoding="utf-8")
-    # 普客混打：主翻譯器同客家話方案（同一份詞庫、拼音表、拼寫規則）；明月走 putong 命名空間，
-    # 用 meihui_putong 方案編好的拼音表（所以要依賴它）。先客家話過濾器（只篩有客拼注音的候選），再給普通話候選旁注客拼。
-    (DIST / f"{SCHEMA_MIX}.schema.yaml").write_text(schema_text(
-        SCHEMA_MIX, "普客混打",
-        "    普通話拼音、通用客拼都能打：客家話詞庫和明月拼音詞庫一起出候選，客家話候選注客拼，普通話候選旁注客拼。\n"
-        "    26 鍵的 r j q x：普通話照用，客家話當 ng zh ch sh。設定與「梅惠客家話」相同。",
-        processors=PROCESSORS,
-        translators="    - punct_translator\n    - script_translator\n    - script_translator@putong",
-        translator=hakka_translator + "\n\nputong:\n  dictionary: luna_pinyin\n  prism: meihui_putong",
-        filters="    - lua_filter@*meihui_accent_filter\n    - lua_filter@*meihui_putong_note\n    - simplifier\n    - uniquifier",
-        algebra=ACCENT_ALGEBRA, dependencies=(SCHEMA_ID, SCHEMA_PT)), encoding="utf-8")
+            sid, name, note, processors=PROCESSORS, translator=tr, filters=flt, algebra=alg, alphabet=alpha,
+            initials=initials, dependencies=deps, **extra), encoding="utf-8")
     (DIST / f"{SCHEMA_PT}.schema.yaml").write_text(schema_text(
         SCHEMA_PT, "普通話（明月）",
         "    普通話拼音，用明月拼音詞庫（luna_pinyin）；候選旁注梅惠客拼（按腔調設定顯示）。\n"
@@ -2453,9 +2899,16 @@ def write_schemas():
         # 旁注要在簡化之前查（表裏是繁體）
         filters="    - lua_filter@*meihui_putong_note\n    - simplifier\n    - uniquifier",
         algebra=LUNA_ALGEBRA), encoding="utf-8")
+    (DIST / f"{SCHEMA_PT9}.schema.yaml").write_text(schema_text(
+        SCHEMA_PT9, "普通話（明月）·九宮格",
+        "    普通話拼音九宮格：2–9 打字母、1 分音節，明月拼音詞庫；候選旁注梅惠客拼。\n"
+        "    普客分離時設置裏選普通話九宮格，按“客”鍵切到這裏。",
+        processors=PROCESSORS, translator="  " + pt9_dict,
+        filters=t9_filters + "    - lua_filter@*meihui_putong_note\n    - simplifier\n    - uniquifier",
+        algebra=LUNA_ALGEBRA + "\n    - xlit/" + "abcdefghijklmnopqrstuvwxyz" + "/" + T9_KEYS + "/",
+        alphabet="23456789"), encoding="utf-8")
     lines = ["# 方案清單。由 gen.py 生成。第一個是默認。", "patch:", "  schema_list:",
-             f"    - schema: {SCHEMA_ID}", f"    - schema: {SCHEMA_K}", f"    - schema: {SCHEMA_PT}",
-             f"    - schema: {SCHEMA_MIX}"]
+             *(f"    - schema: {i}" for i in [SCHEMA_ID, SCHEMA_K, SCHEMA_PT, SCHEMA_PT9] + [i for i in all_ids if i not in (SCHEMA_ID, SCHEMA_K)])]
     (DIST / "default.custom.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     write_lua()
 
@@ -2614,8 +3067,8 @@ def _char_codes():
     for f in DIST.glob("meihui_hakka*.dict.yaml"):
         for line in f.read_text(encoding="utf-8").splitlines():
             t = line.split("\t")
-            if len(t) >= 2 and len(t[0]) == 1 and re.fullmatch(r"[a-z]+", t[1]):
-                codes.setdefault(t[0], set()).add(t[1])
+            if len(t) >= 2 and len(t[0]) == 1 and re.fullmatch(r"[a-z]+[0-9]*", t[1]):
+                codes.setdefault(t[0], set()).add(toneless(t[1]))
     return codes
 
 
@@ -2714,7 +3167,7 @@ def settings_trime_lines(keymap):
     print(f"  腔調題選項關聯：{len(VARIANTS)} 個選項按其他題換讀音")
     P = SettingsPages()
     P.presets["Void"] = '  "preset_keys/Void": {label: " ", send: VoidSymbol}'
-    # 1 設置主頁：腔調、鍵盤、App 設置三塊，下面一行“詞頻採集”“詞表更新”“軟件更新”
+    # 1 設置主頁：腔調、鍵盤、調號、App 設置四塊，下面一行“天氣”“詞頻採集”“詞表更新”“軟件更新”
     # 卡片：名字略往上，說明緊貼在名字下面（同設計稿；卡高約 187dp，說明默認在卡底）
     # 更新詞表：打開引擎補丁的 DictUpdate 對話框（rime-android/engine/DictUpdate.java），從網站 /shuru/dict/ 下載新詞表
     P.presets["Dict_update"] = (f'  "preset_keys/Dict_update": {{label: "詞表更新", send: function, command: run, '
@@ -2725,16 +3178,22 @@ def settings_trime_lines(keymap):
                                f'option: "{IME_PACKAGE}/{IME_PACKAGE}.AppUpdate"}}')
     P.presets["Word_freq"] = (f'  "preset_keys/Word_freq": {{label: "詞頻採集", send: function, command: run, '
                               f'option: "{IME_PACKAGE}/{IME_PACKAGE}.WordFreq"}}')
+    # 天氣：打開引擎補丁的 Weather 對話框（rime-android/engine/Weather.java），勾了頂欄“拼”改成天氣、溫度、溼度輪流（2026-12-28 用戶）
+    P.presets["Weather"] = (f'  "preset_keys/Weather": {{label: "天氣", send: function, command: run, '
+                            f'option: "{IME_PACKAGE}/{IME_PACKAGE}.Weather"}}')
     # 卡高 140：名字中心在卡頂下 57dp（text_y −13），說明中心在 80dp（hint 底距 −53，實測 hint 中心＝底上 −hint_up+7）
     P.page("meihui_settings", "設置", [
         P.header("Keyboard_default", "設置"),   # 左上角返回鍵回打字鍵盤，和其他設置頁一致（用戶 2026-12-21）
-        (140, [dict(label="腔調", hint="按口音選讀音", text_y=-13, hint_up=-53, size=16, click=P.go("accent_home"), style=S_CARD, width=34),
-               dict(label="鍵盤", hint="分離 · 混打 · 極速", text_y=-13, hint_up=-53, size=16, click=P.go("kb_choose"), style=S_CARD, width=33),
-               dict(label="App 設置", hint="主題 · 按鍵音 · 振動", text_y=-13, hint_up=-53, size=16, click="Settings", style=S_CARD, width=33)]),
+        # 2026-12-26 加“調號”卡：四張卡，說明兩行
+        (140, [dict(label="腔調", hint="按口音\n選讀音", text_y=-13, hint_up=-45, size=16, click=P.go("accent_home"), style=S_CARD, width=25),
+               dict(label="鍵盤", hint="分離 · 混打\n26 鍵 · 九宮格", text_y=-13, hint_up=-45, size=16, click=P.go("kb_choose"), style=S_CARD, width=25),
+               dict(label="調號", hint="打不打調號\n六調 · 七調", text_y=-13, hint_up=-45, size=16, click=P.go("tone_choose"), style=S_CARD, width=25),
+               dict(label="App 設置", hint="主題 · 按鍵音\n振動", text_y=-13, hint_up=-45, size=16, click="Settings", style=S_CARD, width=25)]),
         # 網站有新詞表／新 App：按鈕字右上角紅點（引擎補丁 Kewen.drawLabel 認 !d !a，⚙ 也掛紅點）
-        (50, [dict(label="詞頻採集", size=15, click="Word_freq", style=S_CARD, width=34),
-              dict(label=COND_ON + "!d" + COND_OFF + "詞表更新", size=15, click="Dict_update", style=S_CARD, width=33),
-              dict(label=COND_ON + "!a" + COND_OFF + "軟件更新", size=15, click="App_update", style=S_CARD, width=33)]),
+        (50, [dict(label="天氣", size=15, click="Weather", style=S_CARD, width=25),
+              dict(label="詞頻採集", size=15, click="Word_freq", style=S_CARD, width=25),
+              dict(label=COND_ON + "!d" + COND_OFF + "詞表更新", size=15, click="Dict_update", style=S_CARD, width=25),
+              dict(label=COND_ON + "!a" + COND_OFF + "軟件更新", size=15, click="App_update", style=S_CARD, width=25)]),
     ])
     # 2 腔調彈窗：全部題目（點一題只改那一題）、恢復默認、從頭逐題
     # 22 題三字一格、每行 7 格太擠（2026-12-21 用戶）：主頁用兩字簡稱（CHIP_SHORT），每行 6 格；單題頁標題仍寫全名
@@ -2795,7 +3254,7 @@ def settings_trime_lines(keymap):
         (46, [dict(label="再看一遍", size=15, click=P.go("accent_home"), style=S_FN, width=40),
               dict(label="完成", size=15, click="Keyboard_default", style=S_PRI, width=60)]),
     ])
-    defaults = [(k, 0) for k in ACCENT_KEYS if k != "k"]
+    defaults = [(k, 0) for k in ACCENT_KEYS if k not in ("k", "T", "Y", "N", "K", "L", "P")]   # 鍵盤、調號設置不動
     P.page("accent_reset", "腔調設置", [
         (34, [dict(label=" ", style=S_PLAIN, width=100)]),
         (40, [dict(label="恢復默認腔調？", size=16, style=S_PLAIN, width=100)]),
@@ -2803,20 +3262,61 @@ def settings_trime_lines(keymap):
         (46, [dict(label="取消", size=15, click=P.go("accent_home"), style=S_FN, width=50),
               dict(label="恢復默認", size=15, click=P.act("A_reset", "恢復默認", defaults, "accent_home"), style=S_PRI, width=50)]),
     ])
-    # 6 鍵盤彈窗：三張卡，每張＝縮略圖（真鍵盤的局部）＋名字＋簡介，點整張卡就選。
-    # 縮略圖連白卡底是一張圖（rime-android/theme/backgrounds/kb_*.png，設計稿截的 136×196dp），當鍵的背景；
-    # 名字、簡介仍用 Trime 的字（label 往下挪到圖下面、hint 兩行在卡底）。
-    kbs = [("普客分離", "客普分開打，\n按語言鍵切換", "kb_sep", 0),
-           ("普客混打", "不用切換，\n客普拼音都出字", "kb_mix", 2),
-           ("薪典極速客鍵", "每個音節\n滑 1 下", "kb_kj", 1)]   # 2026-12-20 用戶：滑行一次一音節，不寫點按平均數
-    picks = [P.act(f"Kb_{v}", name, [("k", v)], None) for name, _, _, v in kbs]
-    for name in picks:   # 選完回到打字鍵盤
+    # 6 鍵盤彈窗（2026-12-26 用戶改兩層）：上面選普客分離／普客混打（K），下面選客家話佈局（L）、普通話佈局（P）。
+    # 紅點＝目前選的。普客混打時：極速客鍵淡掉（點了就改回普客分離），普通話一排淡掉、不畫紅點（混打不用另設）。
+    # 一換方案 Trime 就回打字鍵盤，所以每點一項都回打字鍵盤（同調號頁）。
+    def kb_pick(name, label, steps):
+        n = P.act(name, label, steps, None)
+        P.presets[n] = P.presets[n].replace('"}', '{Keyboard_default}"}')
+        return n
+
+    def kb_card(lab, hint, cond, click, width, faint_if_mix=False):
+        face = (VAR_ON + "K1" + VAR_SEP + FAINT_ON + lab + FAINT_OFF + VAR_ON + VAR_SEP + lab) if faint_if_mix else lab
+        return dict(label=COND_ON + cond + COND_OFF + face, hint=hint, size=15, sub=12, text_y=-8 if hint else None,
+                    hint_up=-10, click=click, style=S_CARD, width=width)
+
+    def kb_label(lab, mix_lab):
+        return dict(label=VAR_ON + "K1" + VAR_SEP + mix_lab + VAR_ON + VAR_SEP + lab, size=12,
+                    style=S_PLAIN + ", " + S_SUB, width=100)
+    P.page("kb_choose", "鍵盤", [
+        P.header("meihui_settings", "鍵盤"),
+        (64, [kb_card("普客分離", "客普分開打，按語言鍵切換", "K0", kb_pick("Kb_K0", "普客分離", [("K", 0)]), 50),
+              kb_card("普客混打", "不用切換，客普拼音都出字", "K1", kb_pick("Kb_K1", "普客混打", [("K", 1)]), 50)]),
+        (24, [kb_label("客家話鍵盤", "普客混打鍵盤")]),
+        (64, [kb_card("26 鍵", "全鍵盤", "L0", kb_pick("Kb_L0", "26 鍵", [("L", 0)]), 33.333),
+              kb_card("九宮格", "數字鍵打拼音", "L2", kb_pick("Kb_L2", "九宮格", [("L", 2)]), 33.333),
+              kb_card("薪典極速客鍵", "只配普客分離", "L1", kb_pick("Kb_L1", "薪典極速客鍵", [("L", 1)]),
+                      33.333, faint_if_mix=True)]),
+        (24, [kb_label("普通話鍵盤（按語言鍵切到“普”時用）", FAINT_ON + "普通話鍵盤（普客混打不用另設）" + FAINT_OFF)]),
+        (56, [kb_card("26 鍵", "", "K0P0", kb_pick("Kb_P0", "普通話 26 鍵", [("P", 0)]), 50, faint_if_mix=True),
+              kb_card("九宮格", "", "K0P1", kb_pick("Kb_P1", "普通話九宮格", [("P", 1)]), 50, faint_if_mix=True)]),
+    ])
+    # 7 調號彈窗（2026-12-26 用戶）：一次選定打不打調號、六調／七調（陸河型）、八調號／順序號。
+    # 開關調號、換調類要換方案（帶調號鍵的鍵盤），Trime 一換方案就回打字鍵盤，所以做成單選、一點三項一起設。
+    # 不打調號時調類、寫法照舊（候選注音照它寫）。快捷鍵次序：N、Y 先，T 最後（少換一次方案）
+    tone_opts = [("不打調號", "注音照樣帶調", [("T", 0)]),
+                 ("六調 · 八調號", "1 2 3 5 7 8", [("N", 0), ("Y", 0), ("T", 1)]),
+                 ("六調 · 順序號", "1 2 3 4 5 6", [("N", 1), ("Y", 0), ("T", 1)]),
+                 ("七調（陸河型）· 八調號", "1 2 3 5 6 7 8", [("N", 0), ("Y", 1), ("T", 1)]),
+                 ("七調（陸河型）· 順序號", "1 2 3 4 5 6 7", [("N", 1), ("Y", 1), ("T", 1)])]
+    tone_picks = []
+    for i, (lab, _, steps) in enumerate(tone_opts):
+        name = P.act(f"Tone_pick_{i}", lab, steps, None)
         P.presets[name] = P.presets[name].replace('"}', '{Keyboard_default}"}')
-    P.page("kb_choose", "客家話鍵盤", [
-        P.header("meihui_settings", "客家話鍵盤"),
-        (190, [dict(label=n, hint=d, size=15, sub=12, hint_up=-32, text_y=30, click=c, width=w,
-                    style=f"key_back_color: {bg}, hilited_key_back_color: {bg}")
-               for (n, d, bg, _), c, w in zip(kbs, picks, (34, 33, 33))]),
+        tone_picks.append(name)
+
+    def tone_card(i, width):
+        lab, hint, steps = tone_opts[i]
+        cond = "T0" if i == 0 else "".join(f"{k}{v}" for k, v in steps)
+        return dict(label=COND_ON + cond + COND_OFF + lab, hint=hint, size=15, sub=12, text_y=-8, hint_up=-10,
+                    click=tone_picks[i], style=S_CARD, width=width)
+    P.page("tone_choose", "調號", [
+        P.header("meihui_settings", "調號"),
+        (60, [tone_card(0, 100)]),
+        (60, [tone_card(1, 50), tone_card(2, 50)]),
+        (60, [tone_card(3, 50), tone_card(4, 50)]),
+        (26, [dict(label="七調的陰去、陽去按漢字音典陸河、海陸腔逐字定", size=11,
+                   style=S_PLAIN + ", " + S_SUB, width=100)]),
     ])
     return P.lines + list(P.presets.values())
 
@@ -2870,7 +3370,7 @@ LOW = "key_text_offset_y: 3"
 def bottom_row(mode):
     m = MODES[mode]
     pop = POPUP if mode != "en" else POPUP_EN
-    out = [f'      - {{label: "?123", click: Keyboard_number, key_text_size: {FN_TEXT_SIZE}, {LOW}, key_back_color: num, key_text_color: ntb, round_corner: 50, hilited_key_back_color: gnb, hilited_key_text_color: tgn, width: 14}}',
+    out = [f'      - {{label: "?123", click: Keyboard_number, key_text_size: {FN_TEXT_SIZE}, {LOW}, key_back_color: num, key_text_color: ntb, hilited_key_back_color: gnb, hilited_key_text_color: tgn, width: 14}}',
            ]
     lang = (f'      - {{click: {m["lang"]}, long_click: IME_switch, label_symbol: "ic@web", '
             f'key_text_size: {FN_TEXT_SIZE}, symbol_text_size: {GLOBE_SIZE}, key_symbol_offset_y: "{GLOBE_DOWN}", {LOW}, {FN_COLORS}, width: 12}}')
@@ -2885,12 +3385,46 @@ def bottom_row(mode):
         punct[k] = (f"      - {{label: {q(label)}, click: {q(send)}, popup: [{', '.join(q(s) for s in items)}], "
                     f"label_symbol: {q(hint)}, {LOW}, {FN_COLORS}, width: 10}}")
     out += [lang, punct["comma"], space, punct["period"]]   # 語言鍵第二，逗號緊貼空格左邊
-    out.append("      - {click: Return, key_back_color: benter, key_text_color: tenter, round_corner: 50, "
+    out.append("      - {click: Return, key_back_color: benter, key_text_color: tenter, "
                "hilited_key_back_color: benter, hilited_key_text_color: tenter, width: 14}")
     return out
 
 
-def qwerty_keyboard(kid, name, mode, ascii_mode, letters=None):
+# ── 調號鍵（2026-12-26 用戶：另加一排）──
+# 鍵送調類快捷鍵（TONE_CHORD，八調號寫法），Lua 按設定換成用戶那套調號；鍵面數字按設定 N 換（引擎 Kewen.drawLabel 認 VAR）。
+TONE_ROW_HEIGHT = None   # 40 太矮：數字和下面的調類名疊在一起（模擬器實測），用默認行高 50，同九宮格
+
+
+def tone_seq(n):
+    """六調／七調鍵盤上各調類的順序號。"""
+    return {c: str(i + 1) for i, c in enumerate(TONE_NAMES[n])}
+
+
+def tone_face(n, cat):
+    """調號鍵鍵面：設定 N＝1 寫順序號，默認寫八調號。"""
+    return VAR_ON + "N1" + VAR_SEP + tone_seq(n)[cat] + VAR_ON + VAR_SEP + cat
+
+
+def tone_key(n, cat, width, height=None):
+    """九宮格的調號鍵（數字鍵已拿來打字母，送調類快捷鍵）。只寫數字、不寫調名（2026-12-26 用戶）。"""
+    h = f", height: {height}" if height else ""
+    return (f"      - {{label: {q(tone_face(n, cat))}, click: Tone_{cat}, "
+            f'key_text_size: "18", width: {width}{h}}}')
+
+
+def tone_row(n):
+    cats = list(TONE_NAMES[n])
+    return [tone_key(n, c, round(100 / len(cats), 3), TONE_ROW_HEIGHT) for c in cats]
+
+
+def digit_row():
+    """26 鍵、薪典極速客鍵的調號排＝數字鍵 1–9、0（2026-12-26 用戶）：打字時數字接在拼音後當調號
+    （用戶自己那套調號，Lua 照設定比），沒在打字時直接上屏數字（方案 initials 不含數字）。"""
+    h = f", height: {TONE_ROW_HEIGHT}" if TONE_ROW_HEIGHT else ""
+    return [f'      - {{label: "{d}", click: "{d}", key_text_size: "18", width: 10{h}}}' for d in "1234567890"]
+
+
+def qwerty_keyboard(kid, name, mode, ascii_mode, letters=None, tones=None):
     letters = letters or {}
     lines = [f'  "preset_keyboards/{kid}":', f"    name: {name}", "    author: 薪典 c.syndict",
              f"    ascii_mode: {ascii_mode}",
@@ -2898,6 +3432,8 @@ def qwerty_keyboard(kid, name, mode, ascii_mode, letters=None):
     if not ascii_mode:
         lines.append("    ascii_keyboard: meihui_en")
     lines += ["    label_transform: none", "    width: 10", "    height: 50", "    keys:"]
+    if tones:
+        lines += digit_row()
     for r, row in enumerate(QWERTY):
         if r == 1:
             lines.append("      - {width: 5}")
@@ -2910,7 +3446,9 @@ def qwerty_keyboard(kid, name, mode, ascii_mode, letters=None):
         for c in row:
             ini = letters.get(c)
             lc = QWERTY_LONG[c]
-            hint = f", hint: {q(ini)}, {INITIAL_HINT}" if ini else ""   # 客家話聲母（淡紅小字）
+            # 客家話聲母（淡紅小字）。加了調號排 Trime 把五排壓進原來四排的高度，偏移跟着按 4/5 縮（不縮小字跑到鍵外）
+            ih = INITIAL_HINT if not tones else INITIAL_HINT.replace(f'"{HINT_UP}"', f'"{round(HINT_UP * 4 / 5)}"')
+            hint = f", hint: {q(ini)}, {ih}" if ini else ""
             lines.append(f"      - {{label: {q(c)}, click: {q(c)}{hint}, long_click: {q(lc)}, swipe_up: {q(lc)}, {SYM_POS}, width: 10}}")
         if r == 1:
             lines.append("      - {width: 5}")
@@ -2939,8 +3477,16 @@ BLOCK_TITLES = {
 }
 # App 內“詞表更新”能換的數據檔（不含方案、Lua：那些改了要出新 APK）。make_dict_update.py 按主詞庫的 import_tables＋這兩個出網站更新包。
 DATA_VERSION_FILE = "meihui_dict_version.txt"
-DATA_TEXT_FILES = ["meihui_putong_note.txt", "meihui_glide.txt"]
+DATA_TEXT_FILES = ["meihui_putong_note.txt", "meihui_glide.txt", QU_FILE]
 UPDATABLE_FILES = ["meihui_hakka.dict.yaml", *(f"{n}.dict.yaml" for n in DICT_LAYOUT), *DATA_TEXT_FILES]
+
+
+def write_qu():
+    """七調（陸河型）陰去／陽去表：data/qu_yinyang.tsv（make_qu.py 從音典生成）→ dist/meihui_qu.txt（字<Tab>5／6／56）。"""
+    rows = [l.split("\t") for l in (DATA / "qu_yinyang.tsv").read_text(encoding="utf-8").splitlines()[2:] if l]
+    (DIST / QU_FILE).write_text("# 七調陰去 5／陽去 6（音典陸河、臺灣海陸腔；音典沒收的按《廣韻》清濁推；沒列的字 5、6 都認），由 gen.py 生成\n"
+                                + "".join(f"{r[0]}\t{r[1]}\n" for r in rows), encoding="utf-8")
+    return len(rows)
 
 
 def write_data_version():
@@ -3019,30 +3565,15 @@ def write_glide(site_marked, auto_marked):
     return len(hakka), len(putong)
 
 
-def write_trime(keymap):
-    hakka = f"{{{accent_chord('mode', 'hakka')}}}"
-    putong = f"{{{accent_chord('mode', 'putong')}}}"
-    lines = [
-        "# Rime trime.custom.yaml",
-        "# 由 gen.py 生成；同文 Trime 及採同文主題格式的 Rime 前端使用。",
-        "#",
-        "# 佈局 ID 等於方案 schema_id，Trime 切到該方案就換該鍵盤：",
-        f"#   {SCHEMA_ID}＝客家話 26 鍵（r→ng，j q x→zh ch sh）；{SCHEMA_K}＝薪典極速客鍵；",
-        f"#   {SCHEMA_MIX}＝普客混打 26 鍵（同客家話 26 鍵）；{SCHEMA_PT}＝普通話（明月）26 鍵；meihui_en＝英文 26 鍵（ascii_mode）。",
-        "# 底排：?123 客／普／混／英 ， 空格 。 回車。語言鍵點＝下一個（客→普→英→客；普客混打只有混→英→混），長按＝選輸入法（鍵上小地球）。",
-        "# 頂欄 ⚙ 與長按空格開設置頁 meihui_settings：腔調設置、客家話鍵盤（普客分離／普客混打／薪典極速客鍵）、輸入法 App 設置。",
-        "# 主題＝仿 Gboard（rime-android/theme），數字九宮格用主題自帶，頂欄、符號頁、emoji 頁由 rime-android/theme/gboard_parts.py 生成。",
-        "patch:",
-    ]
-    lines += qwerty_keyboard(SCHEMA_ID, "客家話·26鍵", "hakka", 0, HAKKA26)
-    lines += qwerty_keyboard(SCHEMA_MIX, "普客混打·26鍵", "mix", 0, HAKKA26)
-    lines += qwerty_keyboard(SCHEMA_PT, "普通話·26鍵", "putong", 0)
-    lines += qwerty_keyboard("meihui_en", "English", "en", 1)
-    # 薪典極速客鍵：keymap 的三排主鍵（oiaue 那套），底排同上
-    lines += [f'  "preset_keyboards/{SCHEMA_K}":', "    name: 薪典極速客鍵", "    author: 薪典 c.syndict",
-              "    ascii_mode: 0", "    reset_ascii_mode: true", "    ascii_keyboard: meihui_en",
-              "    label_transform: none", "    width: 10",
-              "    height: 50", "    keys:"]
+def kj_keyboard(keymap, tones=None):
+    """薪典極速客鍵：keymap 的三排主鍵（oiaue 那套），底排同 26 鍵；tones＝6／7 加一排調號鍵。"""
+    kid = SCHEMA_K + (f"_t{tones}" if tones else "")
+    lines = [f'  "preset_keyboards/{kid}":', "    name: 薪典極速客鍵" + (f"·{tones}調調號" if tones else ""), "    author: 薪典 c.syndict",
+             "    ascii_mode: 0", "    reset_ascii_mode: true", "    ascii_keyboard: meihui_en",
+             "    label_transform: none", "    width: 10",
+             "    height: 50", "    keys:"]
+    if tones:
+        lines += digit_row()
     for row in keymap["cells"][:3]:
         for c in row:
             if c.get("g"):
@@ -3063,7 +3594,74 @@ def write_trime(keymap):
                 lc = LONG_CLICK.get(c["o"])
                 extra = f", long_click: {q(lc)}, swipe_up: {q(lc)}" if lc else ""
                 lines.append(f"      - {{label: {q(c['k'])}, click: {q(c['o'])}{extra}, {SYM_POS}, width: {c['w']}}}")
-    lines += bottom_row("hakka")
+    return lines + bottom_row("hakka")
+
+
+# 九宮格（2026-12-26 用戶）：中間 3×3 數字鍵（1＝分音節 '），左欄標點、右欄退格／重輸；
+# 帶調號的版本上面加一排調號鍵（同 26 鍵；原先放右邊一欄，用戶嫌擠），底排同 26 鍵。
+# 客家話、普客混打、普通話各一塊（mode＝hakka／mix／putong，底排語言鍵跟着換）。
+# 數字鍵送 2–9（九宮格方案的 alphabet），長按不出數字（數字會被當成字母）：數字到 ?123 打。
+T9_LETTERS = ["", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"]
+T9_LEFT = ["、", "？", "！"]
+T9_KB = {"hakka": (SCHEMA_T9, "客家話·九宮格"), "mix": (SCHEMA_MIX9, "普客混打·九宮格"),
+         "putong": (SCHEMA_PT9, "普通話·九宮格")}
+
+
+def t9_keyboard(tones=None, mode="hakka"):
+    base, title = T9_KB[mode]
+    kid = base + (f"_t{tones}" if tones else "")
+    lines = [f'  "preset_keyboards/{kid}":', f"    name: {title}" + (f"·{tones}調調號" if tones else ""), "    author: 薪典 c.syndict",
+             "    ascii_mode: 0", "    reset_ascii_mode: true", "    ascii_keyboard: meihui_en",
+             "    label_transform: none", "    width: 10", "    height: 50", "    keys:"]
+    if tones:
+        lines += tone_row(tones)
+    side, num, right = 15, 23, 16   # 一排：左欄＋三個數字鍵＋右欄
+    for r in range(3):
+        lines.append(f"      - {{label: {q(T9_LEFT[r])}, click: {q(T9_LEFT[r])}, {FN_COLORS}, width: {side}}}")
+        for c in range(3):
+            d = r * 3 + c + 1
+            if d == 1:
+                lines.append(f"      - {{label: \"分詞\", label_symbol: \"1\", click: \"'\", key_text_size: \"16\", width: {num}}}")
+            else:
+                lines.append(f"      - {{label: {q(T9_LETTERS[d - 1])}, label_symbol: \"{d}\", click: \"{d}\", width: {num}}}")
+        if r == 0:
+            lines.append(f'      - {{label: "{ICON_BACK}", click: BackSpace, long_click: Escape, swipe_left: Escape, '
+                         f'label_symbol: " ", {DARK_FN}, width: {right}}}')
+        elif r == 1:
+            lines.append(f'      - {{label: "重輸", click: Escape, key_text_size: "15", {DARK_FN}, width: {right}}}')
+        else:
+            lines.append(f'      - {{label: "：", click: "：", {FN_COLORS}, width: {right}}}')
+    return lines + bottom_row(mode)
+
+
+def write_trime(keymap):
+    hakka = f"{{{accent_chord('mode', 'hakka')}}}"
+    putong = f"{{{accent_chord('mode', 'putong')}}}"
+    lines = [
+        "# Rime trime.custom.yaml",
+        "# 由 gen.py 生成；同文 Trime 及採同文主題格式的 Rime 前端使用。",
+        "#",
+        "# 佈局 ID 等於方案 schema_id，Trime 切到該方案就換該鍵盤：",
+        f"#   {SCHEMA_ID}＝客家話 26 鍵（r→ng，j q x→zh ch sh）；{SCHEMA_K}＝薪典極速客鍵；",
+        f"#   {SCHEMA_MIX}＝普客混打 26 鍵（同客家話 26 鍵）；{SCHEMA_PT}＝普通話（明月）26 鍵；meihui_en＝英文 26 鍵（ascii_mode）。",
+        "# 底排：?123 客／普／混／英 ， 空格 。 回車。語言鍵點＝下一個（客→普→英→客；普客混打只有混→英→混），長按＝選輸入法（鍵上小地球）。",
+        "# 頂欄 ⚙ 與長按空格開設置頁 meihui_settings：腔調設置、客家話鍵盤（普客分離／普客混打／薪典極速客鍵）、輸入法 App 設置。",
+        "# 主題＝仿 Gboard（rime-android/theme），數字九宮格用主題自帶，頂欄、符號頁、emoji 頁由 rime-android/theme/gboard_parts.py 生成。",
+        "patch:",
+    ]
+    lines += qwerty_keyboard(SCHEMA_ID, "客家話·26鍵", "hakka", 0, HAKKA26)
+    lines += qwerty_keyboard(SCHEMA_MIX, "普客混打·26鍵", "mix", 0, HAKKA26)
+    lines += qwerty_keyboard(SCHEMA_PT, "普通話·26鍵", "putong", 0)
+    lines += qwerty_keyboard("meihui_en", "English", "en", 1)
+    for n in TONE_KBS:   # 帶調號鍵的版本（設定 T＝1）
+        lines += qwerty_keyboard(f"{SCHEMA_ID}_t{n}", f"客家話·26鍵·{n}調調號", "hakka", 0, HAKKA26, n)
+        lines += qwerty_keyboard(f"{SCHEMA_MIX}_t{n}", f"普客混打·26鍵·{n}調調號", "mix", 0, HAKKA26, n)
+    for n in (None, *TONE_KBS):
+        lines += kj_keyboard(keymap, n)
+        lines += t9_keyboard(n)
+        lines += t9_keyboard(n, "mix")
+    lines += t9_keyboard(None, "putong")
+    lines += [f'  "preset_keys/Tone_{c}": {{label: "{c}", functional: false, send: {TONE_CHORD.format(n=c)}}}' for c in TONE_CATS]
     # 語言鍵、空格的動作（label＝鍵面字）
     lines += [
         "  # 語言鍵：客→普→英→客。切方案靠 Lua（meihui_accent_processor）收快捷鍵；再補一個“返回”讓 Trime 換回該方案的鍵盤",
@@ -3116,12 +3714,303 @@ def add_both_readings(entries):
     return out
 
 
+# ── 聲調（2026-12-25 用戶：詞表恢復聲調，每個音節都要有調）──────────────
+# 內部（腔調標記、又讀、去重、試打、旁注）一律用不帶調的碼；只在寫詞庫時逐音節補上八調號（tone_code）。
+# 每個音節按下面次序取調，先取到的算（pick_tone；依據寫進 report/聲調判斷.tsv）：
+#   1. 詞：站上說法（meihui_forms 帶調）同詞同碼的，直接用；記了幾個調的（多義）各出一個碼；
+#   2. 梅州／惠陽說法表的源讀音（同位置音節），直接對應（2026-12-25 用戶：網站詞都注好音）：
+#      讀音摺合成梅惠的（how 欄 · 摺），調也摺合成梅惠字表的調；保留源讀法的（留）直接用源讀音的調；
+#   3. 字表裏該字這個音只有一個調；
+#   4. 詞裏含的站上說法（無意思 含 意思 i5 sii5）；
+#   5. 普通話對應（本字）：CC-CEDICT 裏這個字在這個詞（或含它的最長詞）的普通話調（要 yao1→iau1、yao4→iau5），
+#      對應關係拿站上說法訓練（惠陽源讀音不算）；
+#   6. 站上說法裏這個字這個音最常見的調（過 guo5）；
+#   7. 字表取音優先序第一個（同網站翻譯首選）。
+# 盲測（2026-12-25，站上說法裏字表有兩個以上調的字，留一法藏掉本詞）：準確率約 84%，只用字表首選是 73.5%；
+#   普通話對應（本字）87%、站上詞常見調 74%、含站上說法 97%。試過全部字的普通話調類對應（45%），不如字表首選，撤了。
+# 字表沒這個音的（訓讀、腔調另加的打法），候選調先取站上詞裏見過的，再取該字字表的調，都沒有就取全部舒聲／入聲調。
+# 入聲韻（b d g 尾）只配 7 8，舒聲只配 1 2 3 5；0（輕聲）只取第 1 條。
+# 拼寫規則第一條 xform/[0-9]+$// 去掉調號，打法不變；Lua 篩候選前也先去掉，注音照帶調顯示。
+TONE_DIGITS = "123578"
+USER_TONES = {("邇", "le"): "2", ("遐", "gai"): "2",   # 用戶指定（USER_COMMON 那批：邇 le2 這、遐 gai2 那）
+              ("嗯", "ng"): "3"}                       # 2026-12-25 用戶：嗯 同 n3
+SINGLE_TONES = {("要", "iau"): "5"}                    # 單字詞專用（2026-12-25 用戶：要 一般就是 iau5）
+# 按詞指定（含這個詞的也算）：詞 → 各字的 (音, [調…])，第一個是首選、其餘另出一條（詞頻減半）；None＝不管
+WORD_TONE_RULES = {"意思": [None, ("sii", ["5", "1"])],
+                   # 號 默認 hau5（DEFAULT_TONES），哭喊義仍 hau2
+                   "號叫": [("hau", ["2"]), None], "號哭": [("hau", ["2"]), None], "號啕": [("hau", ["2"]), None], "號喪": [("hau", ["2"]), None],
+                   "哀號": [None, ("hau", ["2"])], "呼號": [None, ("hau", ["2"])], "怒號": [None, ("hau", ["2"])], "哭號": [None, ("hau", ["2"])]}   # 2026-12-25 用戶：意思 sii5 首選
+DEFAULT_TONES = {("要", "iau"): "5", ("號", "hau"): "5"}  # 推不出時代替字表首選（重要 iau5；字表首選是 iau1）；號 2026-12-28 用戶：符號 hau5（信號、號碼也是）
+SRC_VS_TABLE = Counter()                               # 源讀音調和字表唯一調不同的（直接用源讀音）
+ORIGIN = {}                          # 標記後的 (詞, 碼) → 標記前的 (詞, 碼)，mark_entries 記
+WORD_TONES = {}                      # (漢字串, 不帶調碼) → [{調}…]（站上說法）
+SRC_TONES = {}                       # 同上（梅州／惠陽說法表源讀音）
+SRC_HOW = {}                         # 同上鍵 → 各音節摺合說明（· 字表同音、摺 按對應摺合、留 保留源讀法）
+TABLE_TONES = {}                     # (字, 音) → [調…]，按字表取音優先序
+SEEN_TONES = defaultdict(Counter)    # (字, 音) → 站上詞、源讀音裏見過的調（只用來湊候選調）
+SITE_SEEN = defaultdict(Counter)     # (字, 音) → 站上說法裏的調次數（梅惠音）
+CHAR_TONES_ALL = {}                  # 字 → [調…]（字表各讀音的調，按優先序）
+SITE_BY_CHAR = defaultdict(list)     # 字 → [(站上說法, [音], [{調}])]（兩字以上）
+MAND, MAND_CHAR = {}, {}             # CC-CEDICT：繁體詞 → [[普通話調…]]；字 → {調}
+TONE_K = defaultdict(Counter)        # (字, 音, 普通話調) → 客家調次數（只用站上說法訓練：惠陽源讀音的調不一定是梅惠的）
+TONE_HOW = Counter()
+# 試過舒聲按普通話調類直接對（1→1 2→2 3→3 4→5）：盲測 45–51%，不如不用，撤了。
+TONE_LOG = {}                        # (詞庫, 依據, 字, 音, 調) → [次數, 例詞…]
+TONE_DICT = [""]                     # 正在寫的詞庫（write_dict 設）
+
+
+def split_tone(syl: str):
+    m = re.fullmatch(r"([a-z]+)([0-9]*)", syl)
+    return (m.group(1), m.group(2)) if m else (syl, "")
+
+
+def checked(syl: str):
+    return bool(re.search(r"[bd]$|[^n]g$", syl))
+
+
+def tone_ok(syl: str, tone: str):
+    return tone == "0" or (len(tone) == 1 and tone in TONE_DIGITS and (tone in "78") == checked(syl))
+
+
+def unmark(syl: str):
+    """mark_hao 等標記（sz、w、x、yu、ny、yen、yau、aeng、ao…）還原成梅惠音，只用來查調。"""
+    s = "s" + syl[2:] if syl.startswith("sz") else syl
+    s = s.replace("w", "i").replace("x", "")
+    s = {"ngyu": "ng"}.get(s, re.sub(r"^(zh|ch|sh)yu$", r"\1u", s))
+    s = re.sub(r"^ny", "ng", s)
+    s = re.sub(r"yen$", "ien", s)
+    s = re.sub(r"yau$", "iau", s)
+    s = re.sub(r"ae(ng|n)$", "ang", s)
+    s = re.sub(r"ae[gd]$", "ag", s)
+    return re.sub(r"ao$", "au", s)
+
+
+def han_align(word: str, n: int):
+    """詞和音節對得上的漢字串：字數＝音節數就是原詞；帶標點的句子（做麼咹子吶？）去掉非漢字再對。"""
+    if len(word) == n:
+        return word
+    h = "".join(ch for ch in word if is_han(ch))
+    return h if len(h) == n else None
+
+
+def _add_word_tones(table, word, toned_syls):
+    h = han_align(word, len(toned_syls))
+    if not h:
+        return
+    pairs = [split_tone(s) for s in toned_syls]
+    key = (h, " ".join(b for b, _ in pairs))
+    old = table.get(key) or [set() for _ in pairs]
+    table[key] = [o | ({t} if tone_ok(b, t) else set()) for o, (b, t) in zip(old, pairs)]
+
+
+def load_mandarin_tones():
+    if not CEDICT_FILE.exists():
+        raise SystemExit(f"缺 {CEDICT_FILE}")
+    for line in open(CEDICT_FILE, encoding="utf-8"):
+        m = re.match(r"(\S+) \S+ \[([^\]]+)\]", line)
+        if not m:
+            continue
+        word, syls = m.group(1), m.group(2).lower().split()
+        if len(word) != len(syls) or not all(re.fullmatch(r"[a-zü:]+[1-5]", x) for x in syls):
+            continue
+        tones = [x[-1] for x in syls]
+        MAND.setdefault(word, []).append(tones)
+        if len(word) == 1:
+            MAND_CHAR.setdefault(word, set()).add(tones[0])
+
+
+def mandarin_tone(h: str, i: int):
+    """h[i] 在這個詞裏的普通話調：含它的最長 CEDICT 詞（輕聲不算，往短的找），再不行看單字只有一個調的。"""
+    for n in range(min(len(h), 8), 1, -1):
+        for st in range(max(0, i - n + 1), min(i, len(h) - n) + 1):
+            rs = MAND.get(h[st:st + n])
+            if rs:
+                ts = {r[i - st] for r in rs} - {"5"}
+                if len(ts) == 1:
+                    return ts.pop()
+                return None   # 該詞普通話多讀，或讀輕聲（意思 si5）：不借單字的調
+    ts = MAND_CHAR.get(h[i], set()) - {"5"}
+    return next(iter(ts)) if len(ts) == 1 else None
+
+
+def init_tones(rows, table_order, char_scores):
+    load_mandarin_tones()
+    for row in rows:
+        if len(row) < 5:
+            continue
+        syls = parse_pinyin(row[3])
+        if syls:
+            _add_word_tones(WORD_TONES, clean_word(row[2]), syls)
+    for forms in (MEIZHOU_FORMS, HUIYANG_FORMS):
+        for line in (DATA / forms).read_text(encoding="utf-8").splitlines():
+            p = line.split("\t")
+            if line.startswith("#") or len(p) < 7 or p[0] == "lemma_key":
+                continue
+            code, src = p[3].split(), p[4].replace("'", "").split()
+            if len(code) == len(src):
+                _add_word_tones(SRC_TONES, clean_word(p[2]), [c + split_tone(x)[1] for c, x in zip(code, src)])
+                h = han_align(clean_word(p[2]), len(code))
+                if h and len(p[5]) == len(code):
+                    key = (h, " ".join(code))
+                    old = SRC_HOW.get(key, p[5])
+                    SRC_HOW[key] = "".join(a if a == b else "留" for a, b in zip(old, p[5]))
+    for ch in set(table_order) | set(char_scores):
+        listed = table_order.get(ch) or sorted(char_scores[ch], key=lambda x: -char_scores[ch][x])
+        for x in listed:
+            bare, t = split_tone(x)
+            if t != "0" and tone_ok(bare, t):
+                TABLE_TONES.setdefault((ch, bare), [])
+                if t not in TABLE_TONES[(ch, bare)]:
+                    TABLE_TONES[(ch, bare)].append(t)
+                CHAR_TONES_ALL.setdefault(ch, [])
+                if t not in CHAR_TONES_ALL[ch]:
+                    CHAR_TONES_ALL[ch].append(t)
+    for table in (WORD_TONES, SRC_TONES):
+        for (h, code), sets in table.items():
+            syls = code.split(" ")
+            for i, (ch, b, ts) in enumerate(zip(h, syls, sets)):
+                if len(ts) != 1 or "0" in ts:
+                    continue
+                t = next(iter(ts))
+                SEEN_TONES[(ch, b)][t] += 1
+                if table is not WORD_TONES:
+                    continue
+                SITE_SEEN[(ch, b)][t] += 1
+                m = mandarin_tone(h, i)
+                if m:
+                    TONE_K[(ch, b, m)][t] += 1
+            if table is WORD_TONES and len(h) >= 2:
+                for ch in set(h):
+                    SITE_BY_CHAR[ch].append((h, syls, sets))
+
+
+def _best(counter, cands):
+    scores = [(counter.get(t, 0), t) for t in cands]
+    top = max(scores)[0] if scores else 0
+    best = [t for c, t in scores if c == top]
+    return best[0] if top > 0 and len(best) == 1 else None
+
+
+def pick_tones(h, i, cs, b, base, wt, st, sh=None):
+    """h[i]（輸出音節 cs、梅惠音 b）的調（站上說法、源讀音記了幾個調的全給）和依據。"""
+    ch = h[i]
+    for w2, spec in WORD_TONE_RULES.items():
+        start = h.find(w2)
+        while start != -1:
+            j = i - start
+            if 0 <= j < len(w2) and spec[j] and spec[j][0] == b:
+                return list(spec[j][1]), "用戶指定"
+            start = h.find(w2, start + 1)
+    if len(h) == 1 and (ch, b) in SINGLE_TONES:
+        return [SINGLE_TONES[(ch, b)]], "用戶指定"
+    if (ch, b) in USER_TONES:
+        return [USER_TONES[(ch, b)]], "用戶指定"
+    ck = checked(cs)
+    ok = lambda t: t == "0" or (t in TONE_DIGITS and (t in "78") == ck)
+    w = sorted(t for t in (wt[i] if wt else ()) if ok(t))
+    if w:
+        return w, "站上說法"
+    s = sorted(t for t in (st[i] if st else ()) if ok(t))
+    if s:
+        # 讀音已摺合成梅惠（·、摺）的，調也用梅惠字表的（毋 惠陽 m1→梅惠 m2）；字表幾個調的在源讀音的調裏挑。
+        # 保留源讀法（留）的直接用源讀音的調。
+        tt = [t for t in TABLE_TONES.get((ch, b), ()) if ok(t)]
+        if sh and sh[i] != "留" and tt:
+            both = [t for t in tt if t in s]
+            if len(tt) == 1 or both:
+                if tt[0] not in s and len(tt) == 1:
+                    SRC_VS_TABLE[(ch, b, "/".join(s), tt[0])] += 1
+                return (tt[:1] if len(tt) == 1 else both), "源讀音摺合梅惠"
+        return s, "源讀音"
+    t, how = pick_tone(h, i, cs, b, base)
+    return [t], how
+
+
+def pick_tone(h, i, cs, b, base):
+    """站上說法、源讀音都沒有時推一個調。"""
+    ch = h[i]
+    ck = checked(cs)
+    ok = lambda t: t == "0" or (t in TONE_DIGITS and (t in "78") == ck)
+    cands = [t for t in TABLE_TONES.get((ch, b), ()) if ok(t)]
+    if not cands:
+        cands = [t for t, _ in SEEN_TONES.get((ch, b), Counter()).most_common() if ok(t)]
+    if not cands:
+        cands = [t for t in CHAR_TONES_ALL.get(ch, ()) if ok(t)]
+    if not cands:
+        cands = [t for t in TONE_DIGITS if ok(t)]
+    if len(cands) == 1:
+        return cands[0], "字表一個調"
+    found = set()
+    for w2, s2, t2 in SITE_BY_CHAR.get(ch, ()):
+        if len(w2) > len(h):
+            continue
+        start = h.find(w2)
+        while start != -1:
+            j = i - start
+            if 0 <= j < len(w2) and base[start:start + len(w2)] == s2 and len(t2[j]) == 1:
+                found |= t2[j] & set(cands)
+            start = h.find(w2, start + 1)
+    if len(found) == 1:
+        return found.pop(), "含站上說法"
+    m = mandarin_tone(h, i)
+    if m:
+        t = _best(TONE_K.get((ch, b, m), {}), cands)
+        if t:
+            return t, "普通話對應（本字）"
+    t = _best(SITE_SEEN.get((ch, b), {}), cands)
+    if t:
+        return t, "站上詞常見調"
+    t = DEFAULT_TONES.get((ch, b))
+    if t in cands:
+        return t, "用戶指定默認"
+    return cands[0], "字表首選"
+
+
+def tone_codes(word: str, code: str):
+    """帶調的碼（站上說法、源讀音同一個詞記了幾個調的，各出一個，最多 4 個）。"""
+    syls = code.split(" ")
+    h = han_align(word, len(syls))
+    if h is None:
+        return [code]
+    oword, ocode = ORIGIN.get((word, code), (word, ""))
+    base = ocode.split(" ") if ocode else []
+    if len(base) != len(syls):
+        base = [unmark(x) for x in syls]
+        ocode = " ".join(base)
+    oh = han_align(oword, len(base)) or h
+    wt = WORD_TONES.get((oh, ocode)) or WORD_TONES.get((h, ocode))
+    st = SRC_TONES.get((oh, ocode)) or SRC_TONES.get((h, ocode))
+    sh = SRC_HOW.get((oh, ocode)) or SRC_HOW.get((h, ocode))
+    opts = []
+    for i, (syl, b) in enumerate(zip(syls, base)):
+        ts, how = pick_tones(h, i, unmark(syl), b, base, wt, st, sh)
+        TONE_HOW[how] += 1
+        if how in ("普通話對應（本字）", "站上詞常見調", "字表首選", "含站上說法", "用戶指定默認"):
+            rec = TONE_LOG.setdefault((TONE_DICT[0], how, h[i], b, ts[0]), [0])
+            rec[0] += 1
+            if len(rec) < 6:
+                rec.append(h)
+        opts.append([syl + t for t in ts])
+    return [" ".join(c) for c in itertools.islice(itertools.product(*opts), 4)]
+
+
+def write_tone_report():
+    total = sum(TONE_HOW.values())
+    print("聲調依據：" + "、".join(f"{k} {v:,}（{v / total:.1%}）" for k, v in TONE_HOW.most_common()))
+    print(f"源讀音調和梅惠字表不同、按摺合用字表調：{sum(SRC_VS_TABLE.values()):,} 處，{len(SRC_VS_TABLE)} 種")
+    write_tsv(REPORT / "聲調-源讀音和字表不同.tsv", ["字", "音", "源讀音調", "梅惠字表調（採用）", "音節數"],
+              [[*k, v] for k, v in SRC_VS_TABLE.most_common()])
+    write_tsv(REPORT / "聲調判斷.tsv", ["詞庫", "依據", "字", "音", "調", "音節數", "例詞"],
+              [[d, how, ch, b, t, rec[0], "、".join(rec[1:])]
+               for (d, how, ch, b, t), rec in sorted(TONE_LOG.items(), key=lambda x: (x[0][0], x[0][1], -x[1][0]))])
+
+
 def write_dict(path: Path, name: str, entries, blocks=None):
     """blocks：[(塊名, entries)…]，分段寫（段頭 “# ── 塊：名 …”，Rime 把 # 開頭的行當註釋）。"""
     lines = [
         "# Rime dictionary",
         "# encoding: utf-8",
-        "# 由 gen.py 生成；請勿手改。編碼為通用客拼，不含聲調。",
+        "# 由 gen.py 生成；請勿手改。編碼為通用客拼，音節帶八調號（依據見 gen.py tone_code）；打字不打調。",
         "---",
         f"name: {name}",
         f'version: "{VERSION}"',
@@ -3130,12 +4019,15 @@ def write_dict(path: Path, name: str, entries, blocks=None):
         "...",
         "",
     ]
+    TONE_DICT[0] = name.replace(SCHEMA_ID + "_", "")
     for block, part in (blocks or [(None, entries)]):
         if block:
             lines += [f"# ── 塊：{block} {BLOCK_TITLES.get(block, '')} {len(part)} 個詞碼", ""]
         part = add_both_readings(part)
         for (word, code), weight in sorted(part.items(), key=lambda x: (-x[1], x[0][0], x[0][1])):
-            lines.append(f"{word}\t{code}\t{weight}")
+            # 同詞幾個調的：第一個（首選）全額，其餘減半
+            lines += [f"{word}\t{c}\t{weight if k == 0 else round(weight / 2, 3)}"
+                      for k, c in enumerate(tone_codes(word, code))]
         if block:
             lines.append("")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -3177,6 +4069,7 @@ def main():
     literary = load_literary(table_order)
     youdu = load_youdu()
     default_changes = refine_defaults(defaults, table_order, char_scores, char_m, mand_map, score, literary)
+    init_tones(rows, table_order, char_scores)
     write_tsv(REPORT / "首選讀音依據.tsv", ["字", "詞表加權首選", "實用首選", "依據"],
               [[ch, o, n, why] for ch, (o, n, why) in sorted(default_changes.items())])
     auto, auto_detail, poly_counts = build_entries(luna_entries, direct, char_scores, defaults, table_order,
@@ -3247,6 +4140,7 @@ def main():
         floor = min(top(k) for k in below)
         assert floor > 1, f"{word} {code}：比較對象 {below} 沒有詞頻"
         site_marked[(word, code)] = round(floor * (frac[0] if frac else 0.8), 1)
+    boost_words(tables)
     # 2026-12-20 用戶：用字 為 要明顯排在 爲 前、吃 在 喫 前（明月詞形用爲、喫）。
     #   同碼的一對取兩邊（各檔）最高詞頻給前者，後者壓到三成；只有後者的詞補出前者寫法，放同一檔。
     pair_top = Counter()
@@ -3276,6 +4170,7 @@ def main():
     HUIYANG_COUNT = len(huiyang_out)
     print(f"惠陽聲詞：{len(huiyang_out):,} 條另收（不合格跳過 {huiyang_bad}），寫出 {len(huiyang_marked):,} 個詞碼")
     print(f"梅州詞表（不帶調部分）：{len(mz_out):,} 條另收（不合格跳過 {mz_bad}），梅州詞表共 {len(meizhou_marked):,} 個詞碼")
+    write_tone_report()
     (DIST / "LICENSE-luna-pinyin.txt").write_bytes((DATA / "LICENSE-luna-pinyin.txt").read_bytes())
     imports = "".join(f"  - {n}\n" for n in DICT_LAYOUT)
     main_dict = f"""# Rime dictionary
@@ -3291,6 +4186,7 @@ import_tables:
     (DIST / "meihui_hakka.dict.yaml").write_text(main_dict, encoding="utf-8")
 
     write_schemas()
+    print(f"七調陰陽去表：{write_qu()} 字")
     write_putong_note(site_marked, auto_marked)
     (HERE / "keymap.json").write_text(json.dumps(keymap, ensure_ascii=False, indent=2), encoding="utf-8")
     write_trime(keymap)
@@ -3358,7 +4254,7 @@ import_tables:
 
     readme = f"""# 梅惠客家話 Rime 輸入方案
 
-使用通用客拼（不打聲調），附安卓版“客文輸入法”（介紹與下載：https://www.syndict.com/shurufa ）。
+使用通用客拼（調號可打可不打），附安卓版“客文輸入法”（介紹與下載：https://www.syndict.com/shurufa ）。
 
 - **進度**：已完成{_nwords("meihui_hakka_meizhou") // 100 * 100}個常用方言詞粗審，4000個常用字音粗審，正在整理3000餘個有音無字正字表、多音字標註，自動標{round(_nwords("meihui_hakka_auto") / 10000)}萬通語詞，歡迎愛好者加入協作。
 - **拼音**：可參考本倉庫的《通用客拼》`syndict-hakka-general-pinyin-2021.pdf` 及 https://syndict.com/bpmf 。
@@ -3390,7 +4286,11 @@ rime install syndict/rime-hakka --deploy --frontend auto
 
 ## 打法
 
-- 通用客拼，不打聲調：“我”打 `ngai`，“水”打 `shui`。
+- 通用客拼，不打聲調：“我”打 `ngai`，“水”打 `shui`。候選旁的注音帶八調號（`ngai2`；1 陰平 2 陽平 3 上 5 去 7 陰入 8 陽入）。
+- 也可以在音節後打調號，只出那個調的字：`ngai2` 出“我”，`ngai3` 出“哪”；打不打、打幾個都行（`ngai2mhe`）。安卓版在設置 → 調號 打開，鍵盤多一排調號鍵。
+  可選六調（去聲不分陰陽）或七調（陸河型，陰去、陽去分開；按漢字音典陸河、臺灣海陸腔逐字定，音典沒收的字兩個都認），調號寫成八調號（1 2 3 5 7 8，七調陽去 6）或順序號（六調 1–6、七調 1–7），候選注音跟着用同一套。
+  電腦版直接用 `meihui_hakka_t6`（或 `_t7`）方案就能打數字調號；調號寫法改用戶目錄 `meihui_accent.txt` 的 `Y=`（1 七調）、`N=`（1 順序號）。
+- 九宮格（安卓版設置 → 鍵盤）：2–9 打字母、1 分音節，上面顯示候選的拼音；也有帶調號鍵的版本。
 - `r` `j` `q` `x` 也可以分別當 `ng` `zh` `ch` `sh` 打：“我”打 `rai`，“水”打 `xui`。按回車上屏的是打的字母本身，句中夾英文（如 right）直接打完按回車。
 - 韻尾 `ng` 也可以打 `r`：“上”打 `xor`，“用”打 `iur`。
 - 簡拼：每個音節只打頭一個字母（`zh` `ch` `sh` 也可打兩個）也出候選，如 `k` 出“看”；單打 `z` `c` `s` 仍先出 `zii` `cii` `sii` 的字。

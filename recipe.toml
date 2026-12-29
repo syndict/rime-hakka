@@ -9,11 +9,13 @@ dependencies = ["prelude", "luna-pinyin"]
 source = [
   "meihui_hakka.schema.yaml",
   "meihui_hakka_k.schema.yaml",
+  "meihui_hakka_t6.schema.yaml",
+  "meihui_hakka_t7.schema.yaml",
   "meihui_putong.schema.yaml",
   "meihui_mix.schema.yaml",
   "meihui_hakka*.dict.yaml",
 ]
-assets = ["lua/*.lua", "meihui_glide.txt", "meihui_putong_note.txt"]
+assets = ["lua/*.lua", "meihui_glide.txt", "meihui_putong_note.txt", "meihui_qu.txt"]
 
 [[steps]]
 add = ["meihui_hakka"]
